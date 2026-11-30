@@ -49,10 +49,10 @@ window.BERNAUNG_DATA = {
     "alamat": ""
   },
   "rsvp": {
-    "mode": "sheet",
+    "mode": "demo",
     "wa": "",
-    "appscript": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
+    "appscript": "https://script.google.com/macros/s/DISABLED/exec",
     "sheet": "",
-    "hide": false
+    "hide": true
   }
 };
