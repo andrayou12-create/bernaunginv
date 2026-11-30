@@ -1,55 +1,35 @@
-FIX TEMA MINANG — Favicon + Footer Bernaung + Gallery
-======================================================
+FIX TEMA MINANG v3 — jQuery + Branding + Gallery
+=================================================
 
-PERUBAHAN:
+MASALAH: tema minang tidak bisa dibuka
+PENYEBAB: regex cleanup hapus SEMUA script tag yang mengandung
+"temuwaktu.unweb.id" — termasuk jQuery, jQuery Migrate, wp-hooks,
+React, dll. Tanpa jQuery, Elementor frontend tidak jalan →
+halaman blank/error.
 
-1. FAVICON
-   SEBELUM: Temu-Waktu-Favicon.webp
-   SESUDAH: /assets.bernaung.id/favicon.png
+FIX:
+1. jQuery 3.7.1 + jQuery Migrate 3.4.1 dari CDN (cdnjs)
+   Ditambah SEBELUM Elementor scripts
+2. Branding Bernaung tetap utuh (favicon, footer, social, copyright)
+3. Gallery 12 items tetap utuh
 
-2. FOOTER LOGO
-   SEBELUM: Temu-Waktu-Logo-Official-White-1x.webp
-   SESUDAH: /assets.bernaung.id/loading-bernaung.jpeg
-
-3. FOOTER TEXT
-   SEBELUM: "Made with ❤️ by Temu Waktu"
-   SESUDAH: "Made with ❤️ by Bernaung Invitation"
-
-4. COPYRIGHT
-   SEBELUM: "© Temu Waktu"
-   SESUDAH: "© Bernaung Invitation"
-
-5. SOCIAL LINKS
-   SEBELUM: WA 628139299911, IG @temu_waktu, TikTok @temu.waktu
-   SESUDAH: WA 6282324137816, IG @bernaung.inv
-
-6. MUSIC CREDIT
-   SEBELUM: "Urang Minang Baralek Gadang..." + link ke temuwaktu
-   SESUDAH: "Musik Undangan" (link dihapus)
-
-7. WP RESIDUAL DIBERSIHKAN
-   - temuwaktu.unweb.id URLs → bernaunginv.my.id
-   - wp-json, xmlrpc, shortlink links → dihapus/diganti
-   - jQuery dari temuwaktu → dihapus (jQuery lokal sudah ada)
-
-8. GALLERY FOTO (12 slot)
-   - 12 e-gallery-item di HTML
-   - 12 fotoGallery entries di theme-map (sudah ada)
-   - Paths MATCH antara HTML dan theme-map:
-     fotoGallery1 → Balinese-1.webp ✓
-     fotoGallery2 → Balinese-2.webp ✓
-     ...sampai fotoGallery12 → Balinese-17.webp ✓
-   - Upload foto galeri via panel admin → auto-replace
-
-TOTAL: 41 replacements (favicon + footer + social + WP residual)
-
-CARA UPLOAD:
+UPLOAD:
 1. Upload tema-minang/index.html ke repo (overwrite)
 2. Commit + Push
-3. Buka bernaunginv.my.id/tema-minang/index.html
-   → Favicon: Bernaung ✓
-   → Footer: "Made with ❤️ by Bernaung Invitation" ✓
-   → Copyright: "© Bernaung Invitation" ✓
-   → Social: WA/IG Bernaung ✓
-   → Gallery: 12 foto slots ready ✓
-======================================================
+3. Test: bernaunginv.my.id/tema-minang/index.html
+   → Halaman harus terbuka normal
+   → Footer: "Made with ❤️ by Bernaung Invitation"
+   → Favicon: Bernaung
+   → Gallery: 12 foto slots
+   → Social: WA/IG Bernaung
+
+TENTANG "EDIT LANGSUNG BERTUMPUKAN":
+Kalau ada elemen yang menutupi saat edit di Edit Langsung,
+coba kasih tahu elemen apa yang bertumpukan (screenshot kalau bisa).
+Kemungkinan penyebab:
+- Music button floating di pojok kanan bawah
+- Element selected outline yang terlalu tebal
+- Tema punya elemen position:fixed yang nutupin
+
+Saya bisa adjust posisi music button dan outline kalau perlu.
+=================================================
