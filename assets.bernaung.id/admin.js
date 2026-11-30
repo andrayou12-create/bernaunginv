@@ -861,6 +861,14 @@ window.__ADMIN_JS_V2 = true;
       vals.akadDayName = pa.dayName; vals.akadDayNum = pa.dayNum;
       vals.akadMonthName = pa.monthName; vals.akadYearNum = pa.yearNum;
       vals.akadMonthYear = pa.monthYear;
+      /* Strip day name prefix dari akadDayDate supaya tidak bertumpuk
+         dengan akadDayName (mis. "Selasa, 19 Januari 2027" -> "19 Januari 2027").
+         Kalau tidak di-strip, heading hari + heading tanggal keduanya
+         menampilkan "Selasa" -> "SELASA SELASA, 19 Januari 2027". */
+      if (vals.akadDayDate) {
+        var dayRe = new RegExp('^' + pa.dayName + '[,\s]*', 'i');
+        vals.akadDayDate = vals.akadDayDate.replace(dayRe, '');
+      }
     }
     var prs = parseDateID(vals.resDayDate || vals.akadDayDate);
     if (prs) {
@@ -868,6 +876,11 @@ window.__ADMIN_JS_V2 = true;
       vals.resDayName = pr.dayName; vals.resDayNum = pr.dayNum;
       vals.resMonthName = pr.monthName; vals.resYearNum = pr.yearNum;
       vals.resMonthYear = pr.monthYear;
+      /* Strip day name dari resDayDate juga */
+      if (vals.resDayDate) {
+        var resDayRe = new RegExp('^' + pr.dayName + '[,\s]*', 'i');
+        vals.resDayDate = vals.resDayDate.replace(resDayRe, '');
+      }
     }
 
     /* --- HITUNG MUNDUR ---
