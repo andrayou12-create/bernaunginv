@@ -378,13 +378,13 @@
       "name": "Yani & Redzlan",
       "title": "Yani & Redzlan",
       "status": "unpaid",
-      "createdAt": "2026-11-27T16:03:27.160Z",
+      "createdAt": "2026-11-30T03:30:40.370Z",
       "eventDate": "Selasa,19 January 2027",
       "rsvp": {
-        "mode": "sheet",
+        "mode": "demo",
         "wa": "",
-        "appscript": "https://script.google.com/macros/s/AKfycby0DdNhIObcG88415m_mEGpu_tIu6uKmrwaQrm7c5VISBTpqXA1LKLrsOv_X9IsLTtD/exec",
-        "sheet": "https://docs.google.com/spreadsheets/d/18tg1qPQOiV_0HrnKWHd7pvU_FLov_6v8yBDYNdtxDvw/edit?usp=sharing"
+        "appscript": "https://script.google.com/macros/s/DISABLED/exec",
+        "sheet": ""
       },
       "values": {
         "title": "Yani & Redzlan",
@@ -413,7 +413,7 @@
         "resMaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
         "address": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
         "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
-        "countdownDate": "19 Januari 2026",
+        "countdownDate": "",
         "gift1Number": "",
         "gift1Name": "",
         "gift1Bank": "",
@@ -423,16 +423,12 @@
         "kadoName": "",
         "kadoPhone": "",
         "kadoAddress": "",
-        "rsvpUrl": "https://script.google.com/macros/s/AKfycby0DdNhIObcG88415m_mEGpu_tIu6uKmrwaQrm7c5VISBTpqXA1LKLrsOv_X9IsLTtD/exec",
+        "rsvpUrl": "https://script.google.com/macros/s/DISABLED/exec",
         "fotoCover": "/customer/redzlan-yani/foto/cover.jpg",
         "fotoCouple": "/customer/redzlan-yani/foto/berdua.jpg",
         "fotoGroom": "/customer/redzlan-yani/foto/mempelai-pria.jpg",
         "fotoBride": "/customer/redzlan-yani/foto/mempelai-wanita.jpg",
-        "heroDateLong": "Selasa,19 January 2027",
-        "countdownUnix": "1768784400",
-        "countdownMs": "1768784400000",
-        "countdownIso": "2026-01-19T08:00:00+07:00",
-        "countdownText": "19 Januari 2026"
+        "heroDateLong": "Selasa,19 January 2027"
       },
       "fotoGallery": "/customer/redzlan-yani/foto/galeri-1.jpg\n/customer/redzlan-yani/foto/galeri-2.jpg\n/customer/redzlan-yani/foto/galeri-3.jpg\n/customer/redzlan-yani/foto/galeri-4.jpg\n/customer/redzlan-yani/foto/galeri-5.jpg\n/customer/redzlan-yani/foto/galeri-6.jpg\n/customer/redzlan-yani/foto/galeri-7.jpg\n/customer/redzlan-yani/foto/galeri-8.jpg\n/customer/redzlan-yani/foto/galeri-9.jpg\n/customer/redzlan-yani/foto/galeri-10.jpg\n/customer/redzlan-yani/foto/galeri-11.jpg\n/customer/redzlan-yani/foto/galeri-12.jpg",
       "extra": "",
