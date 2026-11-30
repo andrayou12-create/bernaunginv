@@ -378,12 +378,12 @@
       "name": "Yani & Redzlan",
       "title": "Yani & Redzlan",
       "status": "unpaid",
-      "createdAt": "2026-11-30T03:30:40.370Z",
+      "createdAt": "2026-11-30T06:19:54.620Z",
       "eventDate": "Selasa,19 January 2027",
       "rsvp": {
-        "mode": "demo",
+        "mode": "sheet",
         "wa": "",
-        "appscript": "https://script.google.com/macros/s/DISABLED/exec",
+        "appscript": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
         "sheet": ""
       },
       "values": {
@@ -413,7 +413,7 @@
         "resMaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
         "address": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
         "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
-        "countdownDate": "",
+        "countdownDate": "19 Januari 2027",
         "gift1Number": "",
         "gift1Name": "",
         "gift1Bank": "",
@@ -423,12 +423,16 @@
         "kadoName": "",
         "kadoPhone": "",
         "kadoAddress": "",
-        "rsvpUrl": "https://script.google.com/macros/s/DISABLED/exec",
+        "rsvpUrl": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
         "fotoCover": "/customer/redzlan-yani/foto/cover.jpg",
         "fotoCouple": "/customer/redzlan-yani/foto/berdua.jpg",
         "fotoGroom": "/customer/redzlan-yani/foto/mempelai-pria.jpg",
         "fotoBride": "/customer/redzlan-yani/foto/mempelai-wanita.jpg",
-        "heroDateLong": "Selasa,19 January 2027"
+        "heroDateLong": "Selasa,19 January 2027",
+        "countdownUnix": "1800320400",
+        "countdownMs": "1800320400000",
+        "countdownIso": "2027-01-19T08:00:00+07:00",
+        "countdownText": "19 Januari 2027"
       },
       "fotoGallery": "/customer/redzlan-yani/foto/galeri-1.jpg\n/customer/redzlan-yani/foto/galeri-2.jpg\n/customer/redzlan-yani/foto/galeri-3.jpg\n/customer/redzlan-yani/foto/galeri-4.jpg\n/customer/redzlan-yani/foto/galeri-5.jpg\n/customer/redzlan-yani/foto/galeri-6.jpg\n/customer/redzlan-yani/foto/galeri-7.jpg\n/customer/redzlan-yani/foto/galeri-8.jpg\n/customer/redzlan-yani/foto/galeri-9.jpg\n/customer/redzlan-yani/foto/galeri-10.jpg\n/customer/redzlan-yani/foto/galeri-11.jpg\n/customer/redzlan-yani/foto/galeri-12.jpg",
       "extra": "",
