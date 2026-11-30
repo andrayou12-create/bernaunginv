@@ -378,12 +378,12 @@
       "name": "Yani & Redzlan",
       "title": "Yani & Redzlan",
       "status": "unpaid",
-      "createdAt": "2026-11-30T03:06:30.670Z",
+      "createdAt": "2026-11-30T03:19:57.593Z",
       "eventDate": "Selasa,19 January 2027",
       "rsvp": {
-        "mode": "demo",
+        "mode": "sheet",
         "wa": "",
-        "appscript": "https://script.google.com/macros/s/DISABLED/exec",
+        "appscript": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
         "sheet": ""
       },
       "values": {
@@ -423,7 +423,7 @@
         "kadoName": "",
         "kadoPhone": "",
         "kadoAddress": "",
-        "rsvpUrl": "https://script.google.com/macros/s/DISABLED/exec",
+        "rsvpUrl": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
         "fotoCover": "/customer/redzlan-yani/foto/cover.jpg",
         "fotoCouple": "/customer/redzlan-yani/foto/berdua.jpg",
         "fotoGroom": "/customer/redzlan-yani/foto/mempelai-pria.jpg",
