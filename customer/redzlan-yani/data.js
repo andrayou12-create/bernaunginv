@@ -49,10 +49,10 @@ window.BERNAUNG_DATA = {
     "alamat": ""
   },
   "rsvp": {
-    "mode": "sheet",
+    "mode": "demo",
     "wa": "",
-    "appscript": "https://script.google.com/macros/s/AKfycby0DdNhIObcG88415m_mEGpu_tIu6uKmrwaQrm7c5VISBTpqXA1LKLrsOv_X9IsLTtD/exec",
-    "sheet": "https://docs.google.com/spreadsheets/d/18tg1qPQOiV_0HrnKWHd7pvU_FLov_6v8yBDYNdtxDvw/edit?usp=sharing",
-    "hide": false
+    "appscript": "https://script.google.com/macros/s/DISABLED/exec",
+    "sheet": "",
+    "hide": true
   }
 };
