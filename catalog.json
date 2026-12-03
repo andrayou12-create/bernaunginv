@@ -375,10 +375,10 @@
     {
       "slug": "redzlan-yani",
       "theme": "tema-minang",
-      "name": "Redzlan & Yani",
-      "title": "Redzlan & Yani",
+      "name": "Yani & Redzlan",
+      "title": "Yani & Redzlan",
       "status": "unpaid",
-      "createdAt": "2026-12-03T13:50:34.317Z",
+      "createdAt": "2026-12-03T13:56:34.860Z",
       "eventDate": "13 Januari 2027",
       "rsvp": {
         "mode": "demo",
@@ -387,8 +387,8 @@
         "sheet": ""
       },
       "values": {
-        "title": "Redzlan & Yani",
-        "heroNames": "Redzlan & Yani",
+        "title": "Yani & Redzlan",
+        "heroNames": "Yani & Redzlan",
         "groomNick": "Redzlan",
         "groomFull": "Redzlan Malindo, S.T.",
         "groomFather": "Bapak Buskamil",
@@ -446,9 +446,9 @@
         "resMonthName": "Januari",
         "resYearNum": "2027",
         "resMonthYear": "Januari 2027",
-        "countdownUnix": "1799848200",
-        "countdownMs": "1799848200000",
-        "countdownIso": "2027-01-13T20:50:00+07:00",
+        "countdownUnix": "1799802000",
+        "countdownMs": "1799802000000",
+        "countdownIso": "2027-01-13T08:00:00+07:00",
         "countdownText": "13 Januari 2027"
       },
       "fotoGallery": "/customer/redzlan-yani/foto/galeri-1.jpg\n/customer/redzlan-yani/foto/galeri-2.jpg\n/customer/redzlan-yani/foto/galeri-3.jpg\n/customer/redzlan-yani/foto/galeri-4.jpg\n/customer/redzlan-yani/foto/galeri-5.jpg\n/customer/redzlan-yani/foto/galeri-6.jpg\n/customer/redzlan-yani/foto/galeri-7.jpg\n/customer/redzlan-yani/foto/galeri-8.jpg\n/customer/redzlan-yani/foto/galeri-9.jpg\n/customer/redzlan-yani/foto/galeri-10.jpg\n/customer/redzlan-yani/foto/galeri-11.jpg\n/customer/redzlan-yani/foto/galeri-12.jpg",
