@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin — Bernaung Invitation</title>
+<link rel="icon" type="image/png" href="/assets.bernaung.id/favicon.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets.bernaung.id/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets.bernaung.id/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets.bernaung.id/footer.css">
+<style>
+  :root { --bg:#141d28; --card:#1d2a3a; --line:#31465e; --text:#eef3f8; --muted:#93a5ba; --gold:#e8c687; --green:#3ecf8e; --red:#ff6b6b; --blue:#6ea8fe; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Poppins','Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+  .hidden { display:none !important; }
+
+  /* ---------- LOGIN ---------- */
+  #login { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+  .login-box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:38px 34px; width:100%; max-width:380px; text-align:center; }
+  .login-box .logo { width:76px; height:76px; border-radius:50%; background-size:cover; border:3px solid #fff; margin:0 auto 14px; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+  .login-box h1 { font-size:17px; letter-spacing:2px; margin-bottom:6px; }
+  .login-box p { color:var(--muted); font-size:12.5px; margin-bottom:20px; }
+  .login-box input { width:100%; text-align:center; font-size:16px; letter-spacing:2px; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+  .login-box input:focus { outline:none; border-color:var(--gold); }
+  .login-box button { width:100%; margin-top:14px; padding:12px; border:0; border-radius:10px; background:var(--gold); color:#16202c; font-weight:700; letter-spacing:1px; cursor:pointer; font-size:14px; }
+  .login-err { color:var(--red); font-size:12.5px; margin-top:12px; min-height:16px; }
+
+  /* ---------- APP ---------- */
+  header.top { display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:40; flex-wrap:wrap; }
+  header.top .logo { width:38px; height:38px; border-radius:50%; background-size:cover; border:2px solid #fff; }
+  header.top h1 { font-size:15px; letter-spacing:1.5px; flex:1; }
+  header.top .btn-out { background:transparent; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:7px 14px; cursor:pointer; font-size:12px; }
+  nav.tabs { display:flex; gap:6px; padding:12px 22px 0; flex-wrap:wrap; }
+  nav.tabs button { background:var(--card); border:1px solid var(--line); border-bottom:none; color:var(--muted); padding:10px 18px; border-radius:10px 10px 0 0; cursor:pointer; font-size:13px; letter-spacing:.5px; }
+  nav.tabs button.active { color:var(--gold); border-color:var(--gold); font-weight:600; }
+  main { padding:22px; max-width:1200px; margin:0 auto 60px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .card h2 { font-size:15px; letter-spacing:1px; margin-bottom:14px; color:var(--gold); }
+  .card .desc { color:var(--muted); font-size:12.5px; line-height:1.65; margin-bottom:14px; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--muted); font-size:11px; letter-spacing:1px; text-transform:uppercase; padding:8px 8px; border-bottom:1px solid var(--line); }
+  td { padding:9px 8px; border-bottom:1px solid rgba(49,70,94,.4); vertical-align:middle; }
+  tr:hover td { background:rgba(232,198,135,.04); }
+  td input, td select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:7px; padding:7px 9px; font-family:inherit; font-size:12.5px; }
+  td input:focus { outline:none; border-color:var(--gold); }
+  .thumb { width:44px; height:44px; border-radius:8px; background:#0f1620; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:9px; color:var(--muted); }
+
+  .btn { cursor:pointer; border:0; border-radius:9px; padding:9px 16px; font-family:inherit; font-weight:600; font-size:12.5px; letter-spacing:.5px; transition:transform .15s; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn-gold { background:var(--gold); color:#16202c; }
+  .btn-line { background:transparent; border:1px solid var(--line); color:var(--text); }
+  .btn-green { background:var(--green); color:#0b2119; }
+  .btn-red { background:transparent; border:1px solid var(--red); color:var(--red); }
+  .btn-sm { padding:6px 11px; font-size:11.5px; }
+  .btn:disabled { opacity:.5; cursor:wait; transform:none; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .grid2,.grid3{grid-template-columns:1fr;} }
+
+  fieldset { border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  legend { padding:0 10px; color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+  /* ---------- ACCORDION (form ringkas) ---------- */
+  details.acc { border:1px solid var(--line); border-radius:12px; margin-bottom:12px; background:rgba(20,29,40,.45); }
+  details.acc summary { list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; gap:10px; user-select:none; }
+  details.acc summary::-webkit-details-marker { display:none; }
+  details.acc summary .no { width:24px; height:24px; flex:0 0 24px; border-radius:50%; background:var(--gold); color:#16202c; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  details.acc summary .ttl { color:var(--gold); font-size:12.5px; letter-spacing:1px; font-weight:600; flex:1; }
+  details.acc summary .tag { font-size:10px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 10px; letter-spacing:.5px; white-space:nowrap; }
+  details.acc summary .chev { color:var(--muted); font-size:11px; transition:transform .2s; }
+  details.acc[open] summary .chev { transform:rotate(90deg); }
+  details.acc[open] summary { border-bottom:1px solid rgba(49,70,94,.5); }
+  details.acc .acc-body { padding:6px 16px 16px; }
+  details.acc.sub-acc summary { padding:10px 14px; }
+  details.acc.sub-acc summary .ttl { font-size:11.5px; }
+  label.f { display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:10px 0 4px; }
+  input.f, select.f, textarea.f { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-family:inherit; font-size:13px; }
+  input.f:focus, textarea.f:focus { outline:none; border-color:var(--gold); }
+  textarea.f { min-height:70px; resize:vertical; }
+  .hint { font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.55; }
+
+  .status { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:700; letter-spacing:.5px; }
+  .st-paid { background:rgba(62,207,142,.15); color:var(--green); border:1px solid var(--green); }
+  .st-unpaid { background:rgba(255,107,107,.12); color:var(--red); border:1px solid var(--red); }
+
+  #toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#0f1720; border:1px solid var(--gold); color:var(--gold); padding:11px 20px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99; max-width:90vw; }
+  #toast.show { opacity:1; }
+  #busy { position:fixed; inset:0; background:rgba(10,15,22,.72); display:flex; align-items:center; justify-content:center; z-index:98; flex-direction:column; gap:14px; }
+  .spin { width:44px; height:44px; border:4px solid var(--line); border-top-color:var(--gold); border-radius:50%; animation:sp 1s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+
+  .dl-list { list-style:none; margin-top:10px; }
+  .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:9px 12px; margin-bottom:8px; font-size:12.5px; }
+  .dl-list code { color:var(--blue); word-break:break-all; }
+  .warn { color:var(--red); font-size:12px; margin-top:8px; }
+  .iframe-prev { width:100%; height:420px; border:1px solid var(--line); border-radius:12px; background:#0f1620; }
+
+  /* ===== EDIT LANGSUNG FULLSCREEN (Canva-style) ===== */
+  /* Saat tab Edit aktif, #tab-edit menjadi fixed full-viewport.
+     Header, nav, main utama tertutup. Hanya topbar compact + panel kiri
+     + iframe preview yang terlihat — seperti Canva. */
+  body.edit-active { overflow: hidden; } /* lock scroll page */
+  body.edit-active header.top,
+  body.edit-active nav.tabs { display: none !important; }
+  /* main TIDAK di-hide karena #tab-edit ada di dalamnya — display:none
+     parent akan hide anak walau position:fixed. #tab-edit fixed z-index:200
+     akan menutupi main kokoh. */
+  body.edit-active main { padding: 0; max-width: none; margin: 0; }
+  #tab-edit.edit-full {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--bg);
+    display: flex !important;
+    flex-direction: column;
+  }
+  /* Topbar compact (toggleable) */
+  #edit_topbar {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  body.edit-top-hidden #edit_topbar { display: none; }
+  body.edit-top-hidden #edit_topbarHidden { display: flex !important; }
+  #edit_topbarHidden {
+    display: none;
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+    gap: 8px;
+  }
+  #edit_main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #edit_leftPanel {
+    flex: 0 0 320px;
+    max-width: 360px;
+    min-width: 260px;
+    overflow-y: auto;
+    background: var(--card);
+    border-right: 1px solid var(--line);
+    padding: 12px;
+  }
+  body.edit-panel-hidden #edit_leftPanel { display: none; }
+  #edit_previewWrap {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+    background: #0f1620;
+    overflow: hidden;
+  }
+  #edit_frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0f1620;
+    display: block;
+  }
+  .edit-icon-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .edit-icon-btn:hover { color: var(--gold); border-color: var(--gold); }
+  .edit-divider { width: 1px; height: 22px; background: var(--line); margin: 0 3px; }
+  .edit-label { font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+  .edit-info-compact {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: monospace;
+    background: var(--bg);
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <div class="login-box">
+    <div class="logo" style="background-image:url('/assets.bernaung.id/loading-bernaung.jpeg')"></div>
+    <h1>BERNAUNG INVITATION</h1>
+    <p>Panel Admin &mdash; khusus admin. Masukkan PIN untuk melanjutkan.</p>
+    <input type="password" id="pin" placeholder="PIN Admin" autocomplete="current-password">
+    <button id="pinBtn">MASUK</button>
+    <div class="login-err" id="pinErr"></div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="logo" style="background-image:url('/assets.bernaung.id/loading-bernaung.jpeg')"></div>
+    <h1>PANEL ADMIN &mdash; BERNAUNG INVITATION</h1>
+    <span id="modeBadge" class="status st-unpaid"></span>
+    <button class="btn-out" id="logout">Keluar</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="katalog" class="active">Katalog &amp; Harga</button>
+    <button data-tab="baru">Customer Baru</button>
+    <button data-tab="daftar">Daftar Customer</button>
+    <button data-tab="edit">Edit Langsung</button>
+    <button data-tab="set">Pengaturan</button>
+  </nav>
+
+  <main>
+    <!-- ============ TAB KATALOG ============ -->
+    <section id="tab-katalog">
+      <div class="card">
+        <h2>KLASIFIKASI, HARGA &amp; TAMPILAN TEMA</h2>
+        <p class="desc">Ubah nama, klasifikasi (pemisah katalog otomatis mengikuti kolom ini), harga, urutan, dan tampilkan/sembunyikan tema. 1 jenis undangan = 1 entri katalog. Jangan lupa klik <b>Simpan Katalog</b>.</p>
+        <div style="overflow-x:auto">
+          <table id="themeTable">
+            <thead><tr><th>Pratinjau</th><th>Nama Tema</th><th>Klasifikasi</th><th>Harga (Rp)</th><th>Urutan</th><th>Tampil</th><th>Path</th><th>Mapping</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="saveCatalog">SIMPAN KATALOG</button>
+          <button class="btn btn-line" id="addTheme">+ TAMBAH TEMA BARU</button>
+        </div>
+        <p class="hint" id="catalogInfo"></p>
+      </div>
+    </section>
+
+    <!-- ============ TAB CUSTOMER BARU ============ -->
+    <section id="tab-baru" class="hidden">
+      <div class="card">
+        <h2>BUAT UNDANGAN CUSTOMER BARU</h2>
+        <p class="desc">Pilih tema, isi detail acara, lalu klik <b>Buat Undangan</b>. Form kini berbentuk langkah yang bisa dilipat — wajib diisi hanya <b>1&#8211;4</b>; bagian lain (foto, amplop, love story, musik, dsb.) opsional dan tinggal dibuka saat perlu. Sistem akan menyalin tema, mengganti seluruh data demo dengan data customer, menautkan RSVP pusat otomatis (tanpa isi URL per customer), dan mencatatnya ke daftar customer dalam <b>satu commit</b>.</p>
+
+        <details class="acc" open>
+          <summary><span class="no">1</span><span class="ttl">IDENTITAS UNDANGAN</span><span class="tag">wajib</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div class="grid2">
+            <div><label class="f">Nama Customer / Folder (slug)</label><input class="f" id="c_slug" placeholder="mis. budi-sari"><div class="hint">Otomatis terisi dari nama panggilan mempelai (pria-wanita). Jadi alamat undangan: <code>/customer/&lt;slug&gt;/index.html</code>. Huruf kecil &amp; tanda minus.</div></div>
+            <div><label class="f">Tema Undangan</label><select class="f" id="c_theme"></select></div>
+          </div>
+          <div class="grid2" style="margin-top:12px">
+            <div><label class="f">Jenis Undangan</label>
+              <select class="f" id="c_fotoMode">
+                <option value="all" selected>Semua Jenis</option>
+                <option value="dengan">Dengan Foto</option>
+                <option value="tanpa">Tanpa Foto</option>
+              </select>
+              <div class="hint">Memfilter daftar tema sesuai jenis undangan yang diinginkan customer.</div>
+            </div>
+            <div><label class="f">Nama Pasangan (hero)</label><input class="f" id="c_heroNames" placeholder="Budi &amp; Sari"><div class="hint">Otomatis terisi dari nama panggilan mempelai pria &amp; wanita — tidak perlu mengisi manual. Sekaligus menjadi <b>Judul Situs</b> (tab browser) dan nama customer.</div></div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary><span class="no">2</span><span class="ttl">MEMPELAI WANITA</span><span class="tag">wajib</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div class="grid2">
+            <div><label class="f">Nama Panggilan</label><input class="f" id="c_brideNick" placeholder="Sari"></div>
+            <div><label class="f">Nama Lengkap</label><input class="f" id="c_brideFull" placeholder="Sari Amelia Putri"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Nama Ayah</label><input class="f" id="c_brideFather" placeholder="Bapak Budi"></div>
+            <div><label class="f">Nama Ibu</label><input class="f" id="c_brideMother" placeholder="Ibu Sari"></div>
+          </div>
+          <div class="hint" style="margin-top:6px">Cukup diisi sekali — teks &ldquo;Putri dari Bapak ... dan Ibu ...&rdquo; untuk semua jenis tema disusun otomatis dari nama ayah &amp; ibu di atas.</div>
+          <div style="margin-top:10px">
+            <div><label class="f">Instagram (tanpa @)</label><input class="f" id="c_brideIg" placeholder="instagram_wanita"></div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary><span class="no">3</span><span class="ttl">MEMPELAI PRIA</span><span class="tag">wajib</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div class="grid2">
+            <div><label class="f">Nama Panggilan</label><input class="f" id="c_groomNick" placeholder="Budi"></div>
+            <div><label class="f">Nama Lengkap</label><input class="f" id="c_groomFull" placeholder="Budi Santoso"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Nama Ayah</label><input class="f" id="c_groomFather" placeholder="Bapak Andi"></div>
+            <div><label class="f">Nama Ibu</label><input class="f" id="c_groomMother" placeholder="Ibu Rina"></div>
+          </div>
+          <div class="hint" style="margin-top:6px">Cukup diisi sekali — teks &ldquo;Putra dari Bapak ... dan Ibu ...&rdquo; untuk semua jenis tema disusun otomatis dari nama ayah &amp; ibu di atas.</div>
+          <div style="margin-top:10px">
+            <div><label class="f">Instagram (tanpa @)</label><input class="f" id="c_groomIg" placeholder="instagram_pria"></div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary><span class="no">4</span><span class="ttl">ACARA</span><span class="tag">wajib</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div class="grid3">
+            <div><label class="f">Akad — Hari &amp; Tanggal</label><input class="f" id="c_akadDayDate" placeholder="Minggu, 05 Desember 2026"></div>
+            <div><label class="f">Akad — Jam</label><input class="f" id="c_akadTime" placeholder="08.00 WIB"></div>
+            <div><label class="f">Akad — Tempat</label><input class="f" id="c_akadPlace" placeholder="Masjid Al-Ikhlas"></div>
+          </div>
+          <div class="grid3" style="margin-top:10px">
+            <div><label class="f">Resepsi — Hari &amp; Tanggal</label><input class="f" id="c_resDayDate" placeholder="Minggu, 05 Desember 2026"></div>
+            <div><label class="f">Resepsi — Jam</label><input class="f" id="c_resTime" placeholder="11.00 - 14.00 WIB"></div>
+            <div><label class="f">Resepsi — Tempat</label><input class="f" id="c_resPlace" placeholder="Gedung Serbaguna"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Alamat Lengkap (umum)</label><input class="f" id="c_address" placeholder="Jl. Merdeka No. 10, Yogyakarta"></div>
+            <div><label class="f">Link Google Maps (umum)</label><input class="f" id="c_gmaps" placeholder="https://maps.app.goo.gl/..."></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Akad — Alamat Lengkap (opsional)</label><input class="f" id="c_akadAddress" placeholder="Kosongkan = pakai Alamat Lengkap umum"></div>
+            <div><label class="f">Akad — Link Google Maps (opsional)</label><input class="f" id="c_akadMaps" placeholder="Kosongkan = pakai Link Google Maps umum"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Resepsi — Alamat Lengkap (opsional)</label><input class="f" id="c_resAddress" placeholder="Kosongkan = pakai Alamat Lengkap umum"></div>
+            <div><label class="f">Resepsi — Link Google Maps (opsional)</label><input class="f" id="c_resMaps" placeholder="Kosongkan = pakai Link Google Maps umum"></div>
+          </div>
+          <div class="hint" style="margin-top:8px">Acara Akad &amp; Resepsi dibuat terpisah (2 bulatan) — lokasi, alamat, dan Google Maps masing-masing bisa berbeda. Kolom opsional kosong otomatis mengikuti Alamat/Maps umum, dan bagian yang tidak diisi tidak muncul di undangan.</div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Tanggal &amp; Jam Hitung Mundur (opsional)</label><input class="f" id="c_countdown" type="datetime-local">
+              <div class="hint">Kosongkan = otomatis dari tanggal Akad jam 08.00 WIB. Diisi = hitung mundur tema &amp; slide pembuka mengikuti tanggal ini.</div>
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <div class="hint">Hitung mundur, judul situs (tab browser), tanggal layar pembuka, dan angka hari/jam/bulan pada tema (mis. Tema Jawa Tanpa Foto) terisi otomatis dari data akad/resepsi di atas.</div>
+            </div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">5</span><span class="ttl">FOTO UNDANGAN</span><span class="tag">opsional — tema dengan foto</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <p class="desc">Isi URL foto, atau lebih mudah: klik <b>Pilih File</b> untuk mengunggah langsung ke folder customer <code>customer/&lt;slug&gt;/foto/</code> (butuh Token GitHub terpasang di tab Pengaturan; tanpa token foto di-embed langsung ke dalam halaman).</p>
+          <div class="grid2">
+            <div><label class="f">Foto Cover / Latar</label><input class="f" id="c_fotoCover" placeholder="URL atau kosongkan"><input type="file" id="c_fotoCoverFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            <div><label class="f">Foto Berdua</label><input class="f" id="c_fotoCouple" placeholder="URL atau kosongkan"><input type="file" id="c_fotoCoupleFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Foto Mempelai Pria</label><input class="f" id="c_fotoGroom" placeholder="URL atau kosongkan"><input type="file" id="c_fotoGroomFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            <div><label class="f">Foto Mempelai Wanita</label><input class="f" id="c_fotoBride" placeholder="URL atau kosongkan"><input type="file" id="c_fotoBrideFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">Foto Pembatas / Dekor (di bawah QS. Ar-Rum)</label><input class="f" id="c_dividerImage" placeholder="URL atau kosongkan"><input type="file" id="c_dividerImageFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            <div style="display:flex;align-items:flex-end"><div class="hint">Foto dekorasi/pembatas yang tampil di bawah kutipan QS. Ar-Rum: 21 dan di section penutup. Kosongkan = pakai bunga default tema.</div></div>
+          </div>
+          <div style="margin-top:10px">
+            <label class="f">Foto Cerita (Our Story — 3 slot)</label>
+            <div class="grid3" style="margin-top:6px">
+              <div><input class="f" id="c_storyPhoto1" placeholder="Story 1 URL"><input type="file" id="c_storyPhoto1File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><input class="f" id="c_storyPhoto2" placeholder="Story 2 URL"><input type="file" id="c_storyPhoto2File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><input class="f" id="c_storyPhoto3" placeholder="Story 3 URL"><input type="file" id="c_storyPhoto3File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            </div>
+            <div class="hint" style="margin-top:6px">3 foto untuk section Our Story (Perkenalan, Lamaran, Pernikahan). Kosongkan = pakai foto demo tema.</div>
+          </div>
+          <div style="margin-top:10px">
+            <label class="f">Foto Galeri (satu URL per baris, sesuai jumlah slot tema)</label>
+            <textarea class="f" id="c_fotoGallery" placeholder="https://.../foto1.jpg&#10;https://.../foto2.jpg"></textarea>
+            <input type="file" id="c_fotoGalleryFiles" accept="image/*" multiple style="margin-top:6px;font-size:12px;color:var(--muted)">
+            <div class="hint" id="gallerySlots">Pilih tema untuk melihat jumlah slot galeri.</div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">6</span><span class="ttl">AMPLOP DIGITAL / KADO</span><span class="tag">opsional</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div class="grid3">
+            <div><label class="f">Rekening 1 — Nomor</label><input class="f" id="c_gift1Number" placeholder="1234567890"></div>
+            <div><label class="f">Rekening 1 — a.n.</label><input class="f" id="c_gift1Name" placeholder="Nama Pemilik"></div>
+            <div><label class="f">Rekening 1 — Bank (teks khusus)</label><input class="f" id="c_gift1Bank" placeholder="mis. SeaBank (kosongkan bila pakai penggantian tambahan)"></div>
+          </div>
+          <div class="grid3" style="margin-top:10px">
+            <div><label class="f">Rekening 2 — Nomor</label><input class="f" id="c_gift2Number"></div>
+            <div><label class="f">Rekening 2 — a.n.</label><input class="f" id="c_gift2Name"></div>
+            <div><label class="f">Rekening 3 — Nomor</label><input class="f" id="c_gift3Number"></div>
+          </div>
+          <div class="grid3" style="margin-top:10px">
+            <div><label class="f">Rekening 1 — Logo Bank</label><input class="f" id="c_gift1Logo" list="bankLogoList" placeholder="mis. BCA, SeaBank, atau URL logo"><datalist id="bankLogoList"></datalist>
+              <div class="hint">Ketik nama bank (otomatis pakai logo di <code>assets.bernaung.id/bank/</code>) atau tempel URL logo sendiri. Nama bank ikut terisi otomatis bila kolom Bank kosong.</div></div>
+            <div><label class="f">Rekening 2 — Logo Bank</label><input class="f" id="c_gift2Logo" list="bankLogoList" placeholder="mis. BRI, Mandiri, atau URL logo"></div>
+            <div><label class="f">Rekening 3 — Logo Bank</label><input class="f" id="c_gift3Logo" list="bankLogoList" placeholder="mis. BSI, Jago, atau URL logo"></div>
+          </div>
+          <div class="grid3" style="margin-top:10px">
+            <div><label class="f">Penerima Kado — Nama</label><input class="f" id="c_kadoName" placeholder="Budi"></div>
+            <div><label class="f">Penerima Kado — No. HP</label><input class="f" id="c_kadoPhone" placeholder="+6281234567890"></div>
+            <div><label class="f">Penerima Kado — Alamat</label><input class="f" id="c_kadoAddress" placeholder="Jl. ..."></div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">7</span><span class="ttl">LOVE STORY (DINAMIS)</span><span class="tag">opsional</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <p class="desc">Tambahkan cerita perjalanan cinta — jumlah bebas. Isi <b>Teks di tema</b> (kalimat demo yang mau diganti, bisa disalin dari pratinjau tema) dan <b>Cerita baru</b> sebagai penggantinya.</p>
+          <div id="loveStoryList"></div>
+          <button type="button" class="btn btn-line btn-sm" id="btnAddStory">+ TAMBAH CERITA</button>
+          <div class="hint">Contoh: teks tema <code>Episode 1: Pertemuan tak terduga</code> diganti <code>Episode 1: Dipertemukan di kampus</code>.</div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">8</span><span class="ttl">MUSIK UNDANGAN</span><span class="tag">opsional</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <label class="f">Pilih Lagu Tersedia (tanpa upload — hemat memori)</label>
+          <select class="f" id="c_musicPick"></select>
+          <div class="hint">Daftar lagu yang sudah ada di server. Dipakai langsung sebagai musik undangan tanpa perlu unggah file.</div>
+          <div class="grid2" style="margin-top:10px">
+            <div><label class="f">atau Unggah Musik (mp3)</label><input type="file" id="c_musicFile" accept="audio/*" class="f" style="padding:7px"><div class="hint">Prioritas tertinggi. Dengan Token: tersimpan ke <code>customer/&lt;slug&gt;/music.mp3</code>. Tanpa token: disematkan langsung ke halaman (maks 4 MB).</div></div>
+            <div>
+              <label class="f">atau URL Musik</label>
+              <div style="display:flex;gap:6px;align-items:stretch">
+                <input class="f" id="c_musicUrl" placeholder="https://.../lagu.mp3" style="flex:1">
+                <button type="button" class="btn btn-line btn-sm" id="c_musicPlay" title="Putar / hentikan musik untuk pratinjau" style="white-space:nowrap">▶ PLAY</button>
+              </div>
+              <div class="hint" id="c_musicInfo" style="font-size:11px;color:var(--blue);margin-top:4px;word-break:break-all"></div>
+            </div>
+          </div>
+          <div class="hint">Urutan prioritas: <b>Unggah</b> &gt; <b>URL</b> &gt; <b>Pilihan lagu tersedia</b>.</div>
+          </div>
+        </details>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="btnGenerate">BUAT UNDANGAN</button>
+          <button class="btn btn-green" id="btnLiveView">PRATINJAU UNDANGAN (SESUAI DATA)</button>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><input type="checkbox" id="liveAuto" checked> Auto-perbarui saat mengisi form</label>
+        </div>
+        <div id="genReport"></div>
+        <div id="liveWrap" class="hidden" style="margin-top:14px">
+          <div class="card" style="margin:0">
+            <h2>PRATINJAU UNDANGAN — DATA FORM SAAT INI</h2>
+            <p class="desc">Tampilan persis mengikuti data yang Anda isi di form (belum disimpan). Aktifkan <b>Auto-perbarui</b> agar pratinjau ikut berubah setiap kali data berubah.</p>
+            <iframe class="iframe-prev" id="liveFrame" style="height:640px"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB DAFTAR CUSTOMER ============ -->
+    <section id="tab-daftar" class="hidden">
+      <div class="card">
+        <h2>DAFTAR CUSTOMER</h2>
+        <p class="desc">Tandai <b>Terbayar</b> untuk otomatis membuat halaman <b>Generator Link Tamu</b> (<code>tamu.html</code>) di folder customer. Gunakan <b>Edit</b> untuk mengubah data lalu membuat ulang file undangan. Klik <b>RSVP</b> untuk melihat daftar ucapan customer, mengunduhnya sebagai Excel, atau membackupnya ke repo. Customer terbaru selalu berada di atas.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">
+          <div><label class="f">Filter Nama</label><input class="f" id="f_nama" placeholder="nama pasangan / slug..."></div>
+          <div><label class="f">Filter Tanggal Acara</label><input class="f" id="f_tanggal" placeholder="mis. Desember 2026"></div>
+          <div><label class="f">Filter Tema</label><select class="f" id="f_tema"></select></div>
+          <div><label class="f">Filter Status</label><select class="f" id="f_status"><option value="">Semua Status</option><option value="paid">Terbayar</option><option value="unpaid">Belum Bayar</option></select></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn btn-gold btn-sm" id="btnRsvpAll">UNDUH SEMUA RSVP (1 FILE EXCEL, 1 SHEET PER CUSTOMER)</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table id="custTable">
+            <thead><tr><th>Customer</th><th>Tema</th><th>Acara</th><th>RSVP</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB EDIT LANGSUNG (FULLSCREEN CANVA-STYLE) ============ -->
+    <section id="tab-edit" class="hidden">
+      <!-- Topbar compact (toggleable like MS Word ribbon) -->
+      <div id="edit_topbar">
+        <button type="button" class="edit-icon-btn" id="edit_toggleTop" title="Sembunyikan toolbar">&ndash;</button>
+        <button type="button" class="btn btn-line btn-sm" id="edit_exit" title="Keluar ke daftar customer">&larr; EXIT</button>
+        <div class="edit-divider"></div>
+        <span class="edit-label">Customer:</span>
+        <select class="f" id="edit_custSelect" style="font-size:12px;padding:5px 8px;max-width:200px"><option value="">&mdash; pilih &mdash;</option></select>
+        <button type="button" class="btn btn-line btn-sm" id="edit_reload">MUAT ULANG</button>
+        <button type="button" class="btn btn-line btn-sm" id="edit_open">BUKA TAB</button>
+        <div class="edit-divider"></div>
+        <button type="button" class="btn btn-gold btn-sm" id="edit_save">SIMPAN</button>
+        <button type="button" class="btn btn-line btn-sm" id="edit_undo">UNDO</button>
+        <button type="button" class="btn btn-red btn-sm" id="edit_reset">RESET</button>
+        <div class="edit-divider"></div>
+        <button type="button" class="edit-icon-btn" id="edit_togglePanel" title="Sembunyikan/tampilkan panel kiri">&#9664; PANEL</button>
+        <span class="edit-info-compact" id="edit_infoCompact">M:&mdash; T:0 S:0 F:0 H:0</span>
+        <span id="edit_status" class="status st-unpaid" style="font-size:11px">BERSIH</span>
+      </div>
+      <!-- Thin bar shown when topbar is hidden (so user can show it again) -->
+      <div id="edit_topbarHidden">
+        <button type="button" class="edit-icon-btn" id="edit_showTop" title="Tampilkan toolbar">&#9650;</button>
+        <span class="edit-label">Toolbar tersembunyi &mdash; klik &uarr; untuk tampilkan</span>
+        <span id="edit_status2" class="status st-unpaid" style="font-size:11px;margin-left:auto">BERSIH</span>
+      </div>
+
+      <!-- Main: left panel + iframe preview -->
+      <div id="edit_main">
+        <!-- LEFT PANEL: properties, scrollable -->
+        <div id="edit_leftPanel">
+          <div id="edit_noSelection" style="text-align:center;padding:30px 10px;color:var(--muted);font-size:12px;line-height:1.7">
+            <div style="font-size:28px;margin-bottom:10px">&#9656;</div>
+            Klik elemen apa pun di pratinjau (kanan) untuk mulai mengedit.<br><br>
+            <span style="font-size:11px">Tip: tekan ESC untuk deselect.</span>
+          </div>
+          <div id="edit_propsPanel" class="hidden">
+            <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px">ELEMEN TERPILIH</div>
+            <code id="edit_selInfo" style="font-size:10px;color:var(--blue);word-break:break-all;display:block;margin-bottom:10px;font-family:monospace"></code>
+            <div id="edit_tagInfo" style="font-size:11px;color:var(--muted);margin-bottom:10px"></div>
+
+            <fieldset id="edit_textSection">
+              <legend>TEKS</legend>
+              <label class="f">Isi Teks</label>
+              <textarea id="edit_propText" class="f" rows="2" style="font-size:12px"></textarea>
+              <label class="f" style="margin-top:8px">Font Family</label>
+              <select id="edit_propFont" class="f" style="font-size:12px">
+                <option value="">&mdash; default tema &mdash;</option>
+                <optgroup label="Serif (klasik)">
+                  <option value="'Playfair Display', serif">Playfair Display</option>
+                  <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+                  <option value="'EB Garamond', serif">EB Garamond</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="'Times New Roman', serif">Times New Roman</option>
+                  <option value="Lora, serif">Lora</option>
+                  <option value="Merriweather, serif">Merriweather</option>
+                </optgroup>
+                <optgroup label="Sans (modern)">
+                  <option value="Poppins, sans-serif">Poppins</option>
+                  <option value="Montserrat, sans-serif">Montserrat</option>
+                  <option value="'Open Sans', sans-serif">Open Sans</option>
+                  <option value="Roboto, sans-serif">Roboto</option>
+                  <option value="Lato, sans-serif">Lato</option>
+                  <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                </optgroup>
+                <optgroup label="Script (kaligrafi)">
+                  <option value="'Playball', cursive">Playball</option>
+                  <option value="'Great Vibes', cursive">Great Vibes</option>
+                  <option value="'Dancing Script', cursive">Dancing Script</option>
+                  <option value="Sacramento, cursive">Sacramento</option>
+                  <option value="Pacifico, cursive">Pacifico</option>
+                  <option value="Allura, cursive">Allura</option>
+                  <option value="Cookie, cursive">Cookie</option>
+                </optgroup>
+                <optgroup label="Display">
+                  <option value="'Aston Script', cursive">Aston Script</option>
+                  <option value="'Cinzel', serif">Cinzel</option>
+                </optgroup>
+              </select>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+                <div><label class="f">Font Size (px)</label><input id="edit_propFontSize" class="f" type="number" min="6" max="200" placeholder="auto"></div>
+                <div><label class="f">Line Height</label><input id="edit_propLineHeight" class="f" type="number" step="0.1" min="0.5" max="5" placeholder="auto"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+                <div><label class="f">Warna Teks</label><input id="edit_propColor" type="color" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg)"></div>
+                <div><label class="f">Align</label><select id="edit_propAlign" class="f"><option value="">&mdash;</option><option value="left">Kiri</option><option value="center">Tengah</option><option value="right">Kanan</option><option value="justify">Rata Kanan-Kiri</option></select></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:8px;font-size:12px">
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="edit_propBold"> Bold</label>
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="edit_propItalic"> Italic</label>
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="edit_propUnderline"> Underline</label>
+              </div>
+              <label class="f" style="margin-top:6px">Transform</label>
+              <select id="edit_propTransform" class="f" style="font-size:12px">
+                <option value="">&mdash;</option>
+                <option value="uppercase">UPPERCASE</option>
+                <option value="lowercase">lowercase</option>
+                <option value="capitalize">Capitalize Each Word</option>
+              </select>
+            </fieldset>
+
+            <fieldset style="margin-top:10px">
+              <legend>BACKGROUND</legend>
+              <label class="f">Warna Background</label>
+              <input id="edit_propBg" type="color" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg)">
+              <label class="f" style="margin-top:8px">Opasitas Background: <span id="edit_opVal" style="color:var(--gold)">1.00</span></label>
+              <input id="edit_propOpacity" type="range" min="0" max="1" step="0.05" value="1" style="width:100%;accent-color:var(--gold)">
+              <div class="hint" style="font-size:11px;margin-top:4px">0 = transparan, 1 = penuh. Geser ke 0 untuk bikin textbox transparan.</div>
+            </fieldset>
+
+            <fieldset style="margin-top:10px">
+              <legend>BORDER</legend>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div><label class="f">Warna</label><input id="edit_propBorder" type="color" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg)"></div>
+                <div><label class="f">Lebar (px)</label><input id="edit_propBorderWidth" type="number" min="0" max="20" value="0" class="f"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+                <div><label class="f">Style</label><select id="edit_propBorderStyle" class="f"><option value="none">none</option><option value="solid">solid</option><option value="dashed">dashed</option><option value="dotted">dotted</option><option value="double">double</option></select></div>
+                <div><label class="f">Radius (px)</label><input id="edit_propRadius" type="number" min="0" max="100" value="0" class="f"></div>
+              </div>
+            </fieldset>
+
+            <fieldset style="margin-top:10px">
+              <legend>SPACING</legend>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div><label class="f">Padding (px)</label><input id="edit_propPadding" type="number" min="0" max="100" class="f" placeholder="0"></div>
+                <div><label class="f">Margin (px)</label><input id="edit_propMargin" type="number" min="-50" max="100" class="f" placeholder="0"></div>
+              </div>
+            </fieldset>
+
+            <fieldset style="margin-top:10px">
+              <legend>AKSI</legend>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <button type="button" id="edit_propImgBtn" class="btn btn-line btn-sm" style="display:none">GANTI FOTO</button>
+                <button type="button" id="edit_propHideBtn" class="btn btn-red btn-sm">SEMBUNYIKAN BAGIAN INI</button>
+                <button type="button" id="edit_propDeselect" class="btn btn-line btn-sm">DESELECT (ESC)</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Bagian tersembunyi (di left panel) -->
+          <fieldset style="margin-top:12px">
+            <legend>BAGIAN TERSEMBUNYI</legend>
+            <div id="edit_hiddenList" style="font-size:11px;color:var(--muted)">Belum ada.</div>
+          </fieldset>
+
+          <!-- Bagian opsional terdeteksi (di left panel) -->
+          <div id="edit_sectionsBox" class="hidden" style="margin-top:12px;background:rgba(110,168,254,.08);border:1px solid var(--line);border-radius:10px;padding:10px">
+            <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px">BAGIAN OPSIONAL <span style="color:var(--blue)">(klik = sembunyikan)</span></div>
+            <div id="edit_sectionsList" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: iframe preview, fills remaining space -->
+        <div id="edit_previewWrap">
+          <iframe id="edit_frame"></iframe>
+          <div id="edit_loading" class="hidden" style="position:absolute;inset:0;background:rgba(20,29,40,.88);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:13px;letter-spacing:1px;z-index:50;pointer-events:none">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="spin" style="width:26px;height:26px;border-width:3px"></div>
+              <span id="edit_loadingText">MEMUAT...</span>
+            </div>
+          </div>
+          <div id="edit_musicFloat" style="position:absolute;bottom:14px;right:14px;background:rgba(110,168,254,.95);color:#fff;font-size:12px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:Poppins,sans-serif;font-weight:700;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.5);letter-spacing:.5px">Ganti Musik</div>
+        </div>
+      </div>
+
+      <input type="file" id="edit_imgPicker" accept="image/*" class="hidden">
+      <input type="file" id="edit_musicPicker" accept="audio/*" class="hidden">
+    </section>
+
+    <!-- ============ TAB PENGATURAN ============ -->
+    <section id="tab-set" class="hidden">
+      <div class="card">
+        <h2>PENYIMPANAN LANGSUNG (GITHUB)</h2>
+        <p class="desc">Agar tombol simpan langsung mengubah repo dari browser, buat <b>GitHub Personal Access Token (fine-grained)</b>: buka github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; Generate. Beri akses <b>Contents: Read and write</b> hanya untuk repo <code>bernaunginv</code>. Token disimpan <b>hanya di browser Anda</b> (localStorage) dan tidak pernah dikirim ke tempat lain.</p>
+        <div class="grid2">
+          <div><label class="f">Repo (owner/nama)</label><input class="f" id="s_repo" placeholder="andrayou12-create/bernaunginv"></div>
+          <div><label class="f">Branch</label><input class="f" id="s_branch" placeholder="main"></div>
+        </div>
+        <div style="margin-top:10px"><label class="f">GitHub Token (PAT)</label><input class="f" id="s_token" type="password" placeholder="github_pat_... (kosongkan untuk mode unduh manual)"></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-line" id="btnEditSettings">UBAH PENGATURAN</button>
+          <button class="btn btn-gold" id="saveSettings">SIMPAN PENGATURAN</button>
+          <button class="btn btn-line" id="testToken">TES KONEKSI</button>
+        </div>
+        <p class="hint">Kolom pengaturan <b>terkunci</b> agar tidak berubah saat salah pencet. Klik <b>UBAH PENGATURAN</b> untuk membuka, lalu <b>SIMPAN PENGATURAN</b> untuk menyimpan sekaligus mengunci kembali.</p>
+        <p class="hint">Tanpa token: panel tetap bisa dipakai &mdash; hasil perubahan/undangan akan <b>diunduh sebagai file</b> untuk Anda unggah manual ke GitHub (Add file &rarr; Upload files).</p>
+      </div>
+
+      <div class="card">
+        <h2>GANTI PIN ADMIN</h2>
+        <p class="desc">PIN saat ini tersimpan sebagai hash di <code>assets.bernaung.id/admin-auth.js</code>. Dengan token terpasang, panel bisa menggantinya otomatis. Tanpa token, unduh file baru lalu unggah manual menggantikan file lama.</p>
+        <div class="grid3">
+          <div><label class="f">PIN Baru</label><input class="f" id="p1" type="password"></div>
+          <div><label class="f">Ulangi PIN Baru</label><input class="f" id="p2" type="password"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn btn-gold" id="btnPin" style="width:100%">GANTI PIN</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>RSVP PUSAT (SATU SPREADSHEET UNTUK SEMUA CUSTOMER)</h2>
+        <p class="desc">Sekarang <b>tidak perlu setup Google per customer</b>. Cukup <b>satu</b> Spreadsheet + <b>satu</b> Apps Script untuk semua undangan: RSVP tiap customer otomatis masuk ke <b>tab terpisah</b> bernama slug customer (mis. <code>nasirin-mila</code>), dibuat otomatis saat RSVP pertama masuk.</p>
+        <p class="desc">
+          1. Buat Spreadsheet baru di sheets.google.com &rarr; Extensions &rarr; Apps Script.<br>
+          2. Hapus kode bawaan, tempel isi file <code>assets.bernaung.id/Code.gs</code> (versi pusat, tersedia juga di panel ini), Save.<br>
+          3. Deploy &rarr; New deployment &rarr; Web app &rarr; Execute as: <b>Me</b>, Who has access: <b>Anyone</b> &rarr; Deploy &rarr; Allow.<br>
+          4. Salin URL berakhiran <b>/exec</b> &rarr; tempel di kolom <b>URL Apps Script</b> di bawah, dan tempel juga alamat spreadsheetnya di kolom <b>Link Google Spreadsheet</b>.<br>
+          5. Simpan Pengaturan &rarr; URL ini otomatis dipakai <b>semua customer</b> (baru maupun saat diedit ulang) — tidak perlu mengisi lagi di form Customer Baru.<br>
+          6. Selesai &mdash; RSVP semua customer terkumpul di satu spreadsheet, terpisah per tab customer.
+        </p>
+        <div class="grid2">
+          <div><label class="f">URL Apps Script RSVP Pusat (berakhiran /exec)</label><input class="f" id="s_rsvpCenter" placeholder="https://script.google.com/macros/s/AKfyc.../exec"></div>
+          <div><label class="f">Link Google Spreadsheet RSVP Pusat (untuk tombol Lihat RSVP)</label><input class="f" id="s_rsvpSheet" placeholder="https://docs.google.com/spreadsheets/..."></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-line" id="dlCode">UNDUH Code.gs</button>
+        </div>
+        <p class="hint">Data RSVP lama yang masuk tanpa slug tetap terkumpul di tab <code>RSVP</code>. Deploy ulang akan terjadi otomatis di tab-tab berikutnya jika URL di atas berubah.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal RSVP customer -->
+  <div id="rsvpModal" class="hidden" style="position:fixed;inset:0;background:rgba(8,12,18,.8);z-index:89;display:flex;align-items:center;justify-content:center;padding:20px">
+    <div class="card" style="max-width:880px;width:100%;max-height:85vh;overflow:auto">
+      <h2>RSVP &mdash; <span id="rsvpTitle"></span></h2>
+      <p class="desc" id="rsvpMeta"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-gold btn-sm" id="rsvpExcel">UNDUH EXCEL (.xlsx)</button>
+        <button class="btn btn-line btn-sm" id="rsvpBackup">BACKUP KE REPO (rsvp/&lt;slug&gt;.json)</button>
+        <button class="btn btn-line btn-sm" id="rsvpRefresh">MUAT ULANG</button>
+        <button class="btn btn-red btn-sm" id="rsvpClose">TUTUP</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="rsvpTable">
+          <thead><tr><th>Waktu</th><th>Nama</th><th>Kehadiran</th><th>Ucapan</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal edit mapping tema -->
+  <div id="mapEditorModal" class="hidden" style="position:fixed;inset:0;background:rgba(8,12,18,.85);z-index:91;display:flex;align-items:center;justify-content:center;padding:20px">
+    <div class="card" style="max-width:920px;width:100%;max-height:90vh;overflow:auto">
+      <h2>EDIT MAPPING &mdash; <span id="mapEditorTitle"></span></h2>
+      <p class="desc">Panel ini membaca file <code>&lt;tema&gt;/index.html</code>, mendeteksi frasa demo &amp; path foto, lalu memetakan ke field form admin. Hasil tersimpan ke <code>assets.bernaung.id/theme-map.json</code>. Tidak menyentuh file tema apa pun.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-line btn-sm" id="mapEditorRefresh">MUAT ULANG DETEKSI</button>
+        <button class="btn btn-line btn-sm" id="mapEditorRaw">UNDUH JSON MAPPING SAAT INI</button>
+      </div>
+      <div id="mapEditorStatus" class="hint" style="margin-bottom:10px"></div>
+
+      <fieldset>
+        <legend>TEKS DEMO &rarr; FIELD</legend>
+        <p class="hint" style="margin-bottom:8px">Setiap baris = frasa demo yang terdeteksi di HTML tema. Pilih field form yang akan menggantikan frasa itu saat generate customer. Prefix opsional (mis. "Pukul " untuk jam).</p>
+        <div id="mapEditorTextList" style="display:grid;gap:6px;max-height:280px;overflow:auto;padding-right:6px"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>FOTO DEMO &rarr; SLOT</legend>
+        <p class="hint" style="margin-bottom:8px">Path foto demo di HTML tema. Pilih slot (fotoCover/fotoGroom/fotoBride/fotoGalleryN) supaya upload foto customer otomatis menggantinya saat generate.</p>
+        <div id="mapEditorFotoList" style="display:grid;gap:6px;max-height:200px;overflow:auto;padding-right:6px"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>BAGIAN OPSIONAL &rarr; HIDE RULE</legend>
+        <p class="hint" style="margin-bottom:8px">Frasa seperti &ldquo;Amplop Digital&rdquo;/&ldquo;Love Story&rdquo; terdeteksi otomatis. Centang &rarr; bagian disembunyikan saat field terkait kosong. Field usulan sudah diisi, bisa diubah di theme-map.json setelahnya.</p>
+        <div id="mapEditorHideList" style="display:grid;gap:6px;max-height:200px;overflow:auto;padding-right:6px"></div>
+      </fieldset>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-gold" id="mapEditorSave">SIMPAN MAPPING</button>
+        <button class="btn btn-red btn-sm" id="mapEditorClose">TUTUP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal unduhan manual -->
+  <div id="manualModal" class="hidden" style="position:fixed;inset:0;background:rgba(8,12,18,.8);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px">
+    <div class="card" style="max-width:640px;width:100%;max-height:80vh;overflow:auto">
+      <h2>MODE MANUAL — UNGGAH FILE INI KE GITHUB</h2>
+      <p class="desc">Token GitHub belum terpasang, jadi berikut file hasil proses. Klik unduh lalu unggah ke repo (Add file &rarr; Upload files, pertahankan struktur folder). Setelah selesai, GitHub Pages akan diperbarui otomatis.</p>
+      <ul class="dl-list" id="dlList"></ul>
+      <button class="btn btn-line" id="closeManual" style="margin-top:8px">TUTUP</button>
+    </div>
+  </div>
+</div>
+
+<div id="busy" class="hidden"><div class="spin"></div><div id="busyText" style="color:var(--gold);font-size:13px;letter-spacing:1px">MEMPROSES...</div></div>
+<div id="toast"></div>
+
+<script src="/assets.bernaung.id/admin-auth.js"></script>
+<script src="/assets.bernaung.id/bng-xlsx.js"></script>
+<script src="/assets.bernaung.id/admin.js?v=18"></script>
+</body>
+</html>

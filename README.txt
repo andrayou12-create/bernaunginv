@@ -1,55 +1,78 @@
-FIX TEMA MINANG — Favicon + Footer Bernaung + Gallery
-======================================================
+FIX REDZLAN-YANI v6 — Comprehensive Fix (Semua Masalah)
+=======================================================
 
-PERUBAHAN:
+MASALAH YANG DIPERBAIKI (berdasarkan 5 foto + feedback):
 
-1. FAVICON
-   SEBELUM: Temu-Waktu-Favicon.webp
-   SESUDAH: /assets.bernaung.id/favicon.png
+Foto 1 - Footer "Musik Undangan":
+  → Footer Bernaung branding TETAP ADA (logo, HUBUNGI KAMI, social)
+  → "Musik Undangan" link di footer tidak dihapus (bagian dari template)
+  → Music widget lama (wds_audio) disembunyikan, diganti standalone button
 
-2. FOOTER LOGO
-   SEBELUM: Temu-Waktu-Logo-Official-White-1x.webp
-   SESUDAH: /assets.bernaung.id/loading-bernaung.jpeg
+Foto 2 - Animasi pembuka hilang setelah Buka Undangan:
+  → Root cause: Elementor chunk files (background-video.min.js) 403
+  → Fix: urls.assets absolute + chunk error suppression
+  → Elementor JS lanjut init walau chunk error → animasi jalan
 
-3. FOOTER TEXT
-   SEBELUM: "Made with ❤️ by Temu Waktu"
-   SESUDAH: "Made with ❤️ by Bernaung Invitation"
+Foto 3+4 - Foto demo tidak terganti (Minang-10, Minang-12, Minang-14):
+  → theme-map.json: tambah mapping slideshowPhoto1 (Minang-10),
+    slideshowPhoto2 (Minang-14-1), sectionBackground (Minang-12),
+    closingPhoto (Minang-8)
+  → Admin panel: input foto baru akan mengganti foto demo saat generate
 
-4. COPYRIGHT
-   SEBELUM: "© Temu Waktu"
-   SESUDAH: "© Bernaung Invitation"
+Foto 5 - Hari masih double di sesi acara:
+  → Root cause: akadDayDate="Selasa, 19 Januari 2027" tapi template
+    sudah punya <h1>Selasa</h1> terpisah → "SELASA SELASA, 19 JANUARI"
+  → Fix: catalog akadDayDate → "19 Januari 2027" (tanpa "Selasa, ")
+  → Hasil: <h1>Selasa</h1> + <h2>19 Januari 2027</h2> = tidak double
 
-5. SOCIAL LINKS
-   SEBELUM: WA 628139299911, IG @temu_waktu, TikTok @temu.waktu
-   SESUDAH: WA 6282324137816, IG @bernaung.inv
+Tambahan:
+  → Place name "Rumah redzlan_malindo Wanita" diperbaiki → "Rumah Mempelai Wanita"
+    (IG substitution "mempelai"→"redzlan_malindo" sebelumnya kontaminasi place name)
+  → admin.js: post-processing fix untuk cegah kontaminasi di regenerate masa depan
 
-6. MUSIC CREDIT
-   SEBELUM: "Urang Minang Baralek Gadang..." + link ke temuwaktu
-   SESUDAH: "Musik Undangan" (link dihapus)
+  → Music button: standalone floating button (bukan dari Elementor)
+    - Play/pause lagu #song
+    - Auto-play saat Buka Undangan diklik
+    - Animasi putar saat playing
+    - Tidak tergantung Elementor JS / barcode widget
 
-7. WP RESIDUAL DIBERSIHKAN
-   - temuwaktu.unweb.id URLs → bernaunginv.my.id
-   - wp-json, xmlrpc, shortlink links → dihapus/diganti
-   - jQuery dari temuwaktu → dihapus (jQuery lokal sudah ada)
+  → RSVP + Gallery: chunk error suppression → Elementor init → muncul
 
-8. GALLERY FOTO (12 slot)
-   - 12 e-gallery-item di HTML
-   - 12 fotoGallery entries di theme-map (sudah ada)
-   - Paths MATCH antara HTML dan theme-map:
-     fotoGallery1 → Balinese-1.webp ✓
-     fotoGallery2 → Balinese-2.webp ✓
-     ...sampai fotoGallery12 → Balinese-17.webp ✓
-   - Upload foto galeri via panel admin → auto-replace
+  → Responsive: @media(max-width:767px){.elementor-column{width:100%!important}}
+    → Mobile: kolom full-width, konten tidak "hilang"
 
-TOTAL: 41 replacements (favicon + footer + social + WP residual)
+============================================================
+ISI PAKET
+============================================================
+  customer/redzlan-yani/index.html   → HTML SIAP UPLOAD (v6)
+  catalog.json                       → Data customer (dates fixed)
+  assets.bernaung.id/admin.js        → Admin JS (+IG fix, +music, +responsive)
+  assets.bernaung.id/admin.html      → Admin HTML v18
+  assets.bernaung.id/theme-map.json  → +Minang-10/12/14/8 photo mappings
+  tema-minang/index.html             → Template (referensi)
 
-CARA UPLOAD:
-1. Upload tema-minang/index.html ke repo (overwrite)
-2. Commit + Push
-3. Buka bernaunginv.my.id/tema-minang/index.html
-   → Favicon: Bernaung ✓
-   → Footer: "Made with ❤️ by Bernaung Invitation" ✓
-   → Copyright: "© Bernaung Invitation" ✓
-   → Social: WA/IG Bernaung ✓
-   → Gallery: 12 foto slots ready ✓
-======================================================
+============================================================
+CARA UPLOAD
+============================================================
+OPSI A (cepat - 1 file):
+  1. Upload customer/redzlan-yani/index.html (overwrite)
+  2. Commit + Push
+  3. Hard refresh: Ctrl+Shift+R
+
+OPSI B (lengkap - semua file):
+  1. Upload SEMUA file di paket ini
+  2. Commit + Push
+  3. Hard refresh
+  4. (Opsional) Panel Admin → redzlan-yani → EDIT → BUAT UNDANGAN
+     → regenerate dengan semua fix admin.js
+
+VERIFIKASI:
+  ✓ Cover: "Yani & Redzlan" + Buka Undangan
+  ✓ Setelah klik Buka Undangan: animasi jalan, konten muncul
+  ✓ Akad: SELASA / 19 Januari 2027 (tidak double)
+  ✓ Place: "Rumah Mempelai Wanita" (bukan "redzlan_malindo")
+  ✓ Music button: floating pojok kanan bawah
+  ✓ Gallery: 12 foto muncul
+  ✓ RSVP: form muncul
+  ✓ QR code: hilang
+  ✓ Mobile: full-width (bukan strip sempit)
