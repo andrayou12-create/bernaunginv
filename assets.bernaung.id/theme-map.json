@@ -2281,7 +2281,7 @@
         },
         {
           "k": "address",
-          "f": "Jalan Raya Bojongsari No.5,"
+          "f": "Jalan Raya Bojongsari No.5, <br />\nGunung Putri, Citeureup, Bogor, <br />\nJawa Barat"
         },
         {
           "k": "countdownDate",
@@ -2366,6 +2366,22 @@
         {
           "k": "fotoGallery12",
           "f": "assets/hi.inviee.id/wp-content/uploads/jet-form-builder/84cb229c89ffc48c997467fdcc5c262d/2025/02/Balinese-17.webp"
+        },
+        {
+          "k": "resPlace",
+          "f": "Auditorium Masjid"
+        },
+        {
+          "k": "akadAddress",
+          "f": "Jalan Raya Bojongsari No.5, <br />\nGunung Putri, Citeureup, Bogor, <br />\nJawa Barat"
+        },
+        {
+          "k": "resAddress",
+          "f": "Jalan Raya Bojongsari No.5, <br />\nGunung Putri, Citeureup, Bogor, <br />\nJawa Barat"
+        },
+        {
+          "k": "dividerImage",
+          "f": "assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp"
         }
       ],
       "hide": [
@@ -2419,6 +2435,24 @@
           "f": [
             "Live Streaming"
           ]
+        },
+        {
+          "k": [
+            "ewfBarcode"
+          ],
+          "f": [
+            "ewf-barcode"
+          ],
+          "selector": "[data-widget_type=\"ewf-barcode.default\"]"
+        },
+        {
+          "k": [
+            "waForm"
+          ],
+          "f": [
+            "Confirm via WhatsApp"
+          ],
+          "selector": "[id^=\"wdp-wa-form-\"]"
         }
       ]
     }

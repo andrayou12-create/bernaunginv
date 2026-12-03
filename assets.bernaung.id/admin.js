@@ -82,18 +82,6 @@ window.__ADMIN_JS_V2 = true;
     try { return JSON.parse(localStorage.getItem('bng_admin_set') || '{}'); }
     catch (e) { return {}; }
   }
-  
-  function lockSettings() {
-    ['s_repo','s_branch','s_token','s_rsvpCenter','s_rsvpSheet'].forEach(function(id){
-      var el = $(id); if (el) el.disabled = true;
-    });
-  }
-  function unlockSettings() {
-    ['s_repo','s_branch','s_token','s_rsvpCenter','s_rsvpSheet'].forEach(function(id){
-      var el = $(id); if (el) el.disabled = false;
-    });
-  }
-
   function saveSettingsLocal() {
     localStorage.setItem('bng_admin_set', JSON.stringify(S.settings));
     renderModeBadge();
@@ -767,7 +755,8 @@ window.__ADMIN_JS_V2 = true;
     var BULAN = { januari: 0, februari: 1, maret: 2, april: 3, mei: 4, juni: 5, juli: 6,
       agustus: 7, september: 8, oktober: 9, november: 10, desember: 11,
       jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, agu: 7, agt: 7, sep: 8, okt: 9, nov: 10, des: 11,
-      may: 4, aug: 7, oct: 9, dec: 11 };
+      may: 4, aug: 7, oct: 9, dec: 11,
+      january: 0, february: 1, march: 2, july: 6, september: 8, november: 10 };
     var m = String(text || '').match(/(\d{1,2})\s*\.?\s*([A-Za-z]+)\.?\s*(\d{4})/);
     if (!m) return null;
     var mo = BULAN[m[2].toLowerCase()];
@@ -803,13 +792,10 @@ window.__ADMIN_JS_V2 = true;
       gift1Number: v('c_gift1Number'), gift1Name: v('c_gift1Name'), gift1Bank: v('c_gift1Bank'),
       gift2Number: v('c_gift2Number'), gift2Name: v('c_gift2Name'), gift3Number: v('c_gift3Number'),
       kadoName: v('c_kadoName'), kadoPhone: v('c_kadoPhone'), kadoAddress: v('c_kadoAddress'),
-      /* RSVP pusat: URL Apps Script dari Pengaturan dipakai otomatis untuk
-         SEMUA customer (field per-customer c_appscript sudah dihapus dari
-         admin.html — v('c_appscript') selalu kosong, itulah sebabnya link
-         spreadsheet/URL Apps Script tidak pernah masuk ke data.js). */
-      rsvpUrl: v('c_appscript') || String(S.settings.rsvpCenter || '').trim(),
+      rsvpUrl: v('c_appscript'),
       fotoCover: v('c_fotoCover'), fotoCouple: v('c_fotoCouple'),
-      fotoGroom: v('c_fotoGroom'), fotoBride: v('c_fotoBride')
+      fotoGroom: v('c_fotoGroom'), fotoBride: v('c_fotoBride'),
+      dividerImage: v('c_dividerImage')
     };
     /* metode RSVP WhatsApp sudah dihapus — data.wa tidak lagi dipakai */
 
@@ -817,12 +803,12 @@ window.__ADMIN_JS_V2 = true;
        tetapi frasa gabungan tema kosong — supaya bagian detail pengantin
        selalu sesuai tema */
     if (!vals.groomParents && (vals.groomFather || vals.groomMother)) {
-      vals.groomParents = 'Putra dari ' + [vals.groomFather, vals.groomMother]
-        .filter(function (x) { return x; }).join(' dan ');
+      vals.groomParents = [vals.groomFather, vals.groomMother]
+        .filter(function (x) { return x; }).join(' & ');
     }
     if (!vals.brideParents && (vals.brideFather || vals.brideMother)) {
-      vals.brideParents = 'Putri dari ' + [vals.brideFather, vals.brideMother]
-        .filter(function (x) { return x; }).join(' dan ');
+      vals.brideParents = [vals.brideFather, vals.brideMother]
+        .filter(function (x) { return x; }).join(' & ');
     }
 
     /* turunan tanggal untuk slot hero/countdown tema:
@@ -861,14 +847,6 @@ window.__ADMIN_JS_V2 = true;
       vals.akadDayName = pa.dayName; vals.akadDayNum = pa.dayNum;
       vals.akadMonthName = pa.monthName; vals.akadYearNum = pa.yearNum;
       vals.akadMonthYear = pa.monthYear;
-      /* Strip day name prefix dari akadDayDate supaya tidak bertumpuk
-         dengan akadDayName (mis. "Selasa, 19 Januari 2027" -> "19 Januari 2027").
-         Kalau tidak di-strip, heading hari + heading tanggal keduanya
-         menampilkan "Selasa" -> "SELASA SELASA, 19 Januari 2027". */
-      if (vals.akadDayDate) {
-        var dayRe = new RegExp('^' + pa.dayName + '[,\s]*', 'i');
-        vals.akadDayDate = vals.akadDayDate.replace(dayRe, '');
-      }
     }
     var prs = parseDateID(vals.resDayDate || vals.akadDayDate);
     if (prs) {
@@ -876,11 +854,6 @@ window.__ADMIN_JS_V2 = true;
       vals.resDayName = pr.dayName; vals.resDayNum = pr.dayNum;
       vals.resMonthName = pr.monthName; vals.resYearNum = pr.yearNum;
       vals.resMonthYear = pr.monthYear;
-      /* Strip day name dari resDayDate juga */
-      if (vals.resDayDate) {
-        var resDayRe = new RegExp('^' + pr.dayName + '[,\s]*', 'i');
-        vals.resDayDate = vals.resDayDate.replace(resDayRe, '');
-      }
     }
 
     /* --- HITUNG MUNDUR ---
@@ -927,10 +900,8 @@ window.__ADMIN_JS_V2 = true;
       name: v('c_heroNames') || (v('c_groomNick') + ' & ' + v('c_brideNick')),
       values: vals,
       fotoGallery: v('c_fotoGallery'),
-      /* link spreadsheet + metode RSVP: fallback ke Pengaturan (RSVP pusat).
-         Metode 'sheet' bila URL Apps Script pusat terpasang, selain itu demo. */
-      sheet: v('c_sheet') || String(S.settings.rsvpSheet || '').trim(),
-      rsvpMode: String(S.settings.rsvpCenter || '').trim() ? 'sheet' : 'demo',
+      sheet: v('c_sheet'),
+      rsvpMode: $('c_rsvpMode').value,
       wa: '',
       extra: v('c_extra'),
       musicUrl: v('c_musicUrl'),
@@ -1177,6 +1148,16 @@ window.__ADMIN_JS_V2 = true;
     /* --- aturan khusus --- */
     /* URL-encoded variant per rule dipindah ke PASS 0 (sebelum DOM). */
 
+
+    /* --- SPECIAL: Hide QR code widget and WhatsApp gift form ---
+       These elements are removed per user request. The CSS hides them
+       regardless of theme-map.json hide rules. */
+    html = html.replace('</head>',
+      '<style id="bng-hide-qr-wa">' +
+      '[data-widget_type="ewf-barcode.default"]{display:none !important;}' +
+      '#wdp-wa-form-147090,.wdp-wa-form{display:none !important;}' +
+      '</style></head>');
+
     /* RSVP URL (semua tema; no-op bila tidak ada) */
     if (data.values.rsvpUrl && /^https:\/\/script\.google\.com\/macros\/s\//.test(data.values.rsvpUrl)) {
       html = html.replace(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+/g, data.values.rsvpUrl);
@@ -1194,6 +1175,34 @@ window.__ADMIN_JS_V2 = true;
       });
       html = html.replace(/https:\/\/www\.google\.com\/maps\/\?hl=[A-Za-z]+/g, data.values.gmaps);
     }
+
+    /* --- SPECIAL: Multi-line address replacement (HTML-level) ---
+       The tema-minang template has the demo address split across 3 lines with <br/>:
+         "Jalan Raya Bojongsari No.5, <br />\nGunung Putri, Citeureup, Bogor, <br />\nJawa Barat"
+       DOM-level replacement (PASS 1) can't match across <br/> boundaries, so we do
+       an HTML-level regex replacement here. The customer's address (which may contain
+       newlines) gets its newlines converted to <br /> tags. */
+    function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function replaceMultiLineAddress(htmlText, customerAddr) {
+      if (!customerAddr) return htmlText;
+      /* Match the full 3-line demo address with flexible <br> variants and whitespace */
+      var re = /Jalan Raya Bojongsari No\.5,?\s*<br\s*\/?>\s*Gunung Putri, Citeureup, Bogor,?\s*<br\s*\/?>\s*Jawa Barat/g;
+      /* Convert customer address newlines to " <br /> " for HTML display */
+      var replacement = String(customerAddr).replace(/\r?\n/g, ' <br /> ');
+      return htmlText.replace(re, replacement);
+    }
+    if (data.values.akadAddress) {
+      html = replaceMultiLineAddress(html, data.values.akadAddress);
+    } else if (data.values.address) {
+      html = replaceMultiLineAddress(html, data.values.address);
+    }
+    /* Also handle the kado address variant (no space before <br/>) */
+    if (data.values.kadoAddress) {
+      var kadoRe = /Jalan Raya Bojongsari No\.5,<br\s*\/?>\s*Gunung Putri, Citeureup, Bogor,<br\s*\/?>\s*Jawa Barat/g;
+      var kadoRep = String(data.values.kadoAddress).replace(/\r?\n/g, ' <br /> ');
+      html = html.replace(kadoRe, kadoRep);
+    }
+
     /* Simpan tanggal kalender */
     var cal = calDates(data.values.akadDayDate || data.values.resDayDate);
     if (cal) {
@@ -1572,7 +1581,10 @@ window.__ADMIN_JS_V2 = true;
       return s.length <= 60 && !/putra|putri/i.test(s) && s.split(' ').length <= 6;
     }
     if (k === 'groomParents' || k === 'brideParents') {
-      return /^putra dari|^putri dari/i.test(s) && s.length <= 220;
+      /* Allow values with or without 'Putra dari'/'Putri dari' prefix.
+         Template already has 'Putra Kedua dari'/'Putri Pertama dari' label. */
+      var stripped = s.replace(/^putra dari\s+/i, '').replace(/^putri dari\s+/i, '');
+      return stripped.length > 0 && s.length <= 220 && !/akad|resepsi/i.test(s);
     }
     if (/^gift\dNumber$/.test(k) || k === 'kadoPhone') {
       var digits = s.replace(/^no\. ?hp :?/i, '').replace(/\D/g, '');
@@ -2075,22 +2087,14 @@ window.__ADMIN_JS_V2 = true;
   });
 
   /* ================= TAB PENGATURAN ================= */
-  $('btnEditSettings').addEventListener('click', function () {
-    unlockSettings();
-    toast('Pengaturan terbuka — klik SIMPAN PENGATURAN setelah selesai.');
-  });
   $('saveSettings').addEventListener('click', function () {
     S.settings.repo = $('s_repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
     S.settings.branch = $('s_branch').value.trim() || 'main';
     S.settings.token = $('s_token').value.trim();
     S.settings.rsvpCenter = $('s_rsvpCenter').value.trim();
-    /* simpan juga Link Google Spreadsheet RSVP Pusat (dulu tidak pernah
-       tersimpan — hilang setelah halaman direfresh) */
-    S.settings.rsvpSheet = $('s_rsvpSheet') ? $('s_rsvpSheet').value.trim() : (S.settings.rsvpSheet || '');
     saveSettingsLocal();
     renderModeBadge();
-    lockSettings();
-    toast('Pengaturan disimpan & terkunci. Klik UBAH PENGATURAN untuk mengubah.');
+    toast('Pengaturan disimpan di browser ini.');
   });
   $('testToken').addEventListener('click', async function () {
     if (!S.settings.token || !S.settings.repo) { toast('Isi repo dan token dulu.'); return; }
@@ -2766,7 +2770,7 @@ window.__ADMIN_JS_V2 = true;
   var MAP_EDITOR_KEYS = [
     'title', 'heroNames', 'heroDateLong', 'heroDateShort', 'heroDateShort2',
     'groomFull', 'groomNick', 'groomParents', 'groomFather', 'groomMother', 'groomIg',
-    'brideFull', 'brideNick', 'brideParents', 'brideFather', 'brideMother', 'brideIg',
+    'brideFull', 'brideNick', 'brideParents', 'brideFather', 'brideMother', 'brideIg', 'dividerImage',
     'akadDayDate', 'akadTime', 'akadPlace', 'akadAddress', 'akadMaps',
     'akadDayName', 'akadDayNum', 'akadMonthName', 'akadYearNum', 'akadMonthYear',
     'resDayDate', 'resTime', 'resPlace', 'resAddress', 'resMaps',
@@ -3108,9 +3112,7 @@ window.__ADMIN_JS_V2 = true;
     $('s_branch').value = S.settings.branch || 'main';
     $('s_token').value = S.settings.token || '';
     $('s_rsvpCenter').value = S.settings.rsvpCenter || '';
-    if ($('s_rsvpSheet')) $('s_rsvpSheet').value = S.settings.rsvpSheet || '';
     renderModeBadge();
-    lockSettings(); /* kunci pengaturan saat load — klik UBAH untuk buka */
 
     busy(true, 'MEMUAT DATA...');
     try {
