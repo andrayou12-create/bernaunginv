@@ -13,14 +13,14 @@ window.BERNAUNG_DATA = {
   },
   "acara": {
     "akad": {
-      "kapan": "19 Januari 2027",
+      "kapan": "13 Januari 2027",
       "jam": "08.00 WIB",
       "tempat": "Rumah Mempelai Wanita",
       "alamat": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
       "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac"
     },
     "resepsi": {
-      "kapan": "19 Januari 2027",
+      "kapan": "13 Januari 2027",
       "jam": "10.00 - Selesai",
       "tempat": "Rumah Mempelai Pria",
       "alamat": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
@@ -49,10 +49,10 @@ window.BERNAUNG_DATA = {
     "alamat": ""
   },
   "rsvp": {
-    "mode": "sheet",
+    "mode": "demo",
     "wa": "",
-    "appscript": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
+    "appscript": "https://script.google.com/macros/s/DISABLED/exec",
     "sheet": "",
-    "hide": false
+    "hide": true
   }
 };
