@@ -795,7 +795,8 @@ window.__ADMIN_JS_V2 = true;
       rsvpUrl: v('c_appscript'),
       fotoCover: v('c_fotoCover'), fotoCouple: v('c_fotoCouple'),
       fotoGroom: v('c_fotoGroom'), fotoBride: v('c_fotoBride'),
-      dividerImage: v('c_dividerImage')
+      dividerImage: v('c_dividerImage'),
+      storyPhoto1: v('c_storyPhoto1'), storyPhoto2: v('c_storyPhoto2'), storyPhoto3: v('c_storyPhoto3')
     };
     /* metode RSVP WhatsApp sudah dihapus — data.wa tidak lagi dipakai */
 
