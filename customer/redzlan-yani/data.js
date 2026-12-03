@@ -13,15 +13,15 @@ window.BERNAUNG_DATA = {
   },
   "acara": {
     "akad": {
-      "kapan": "19 Januari 2027",
+      "kapan": "Rabu, 13 Januari 2027",
       "jam": "08.00 WIB",
       "tempat": "Rumah Mempelai Wanita",
       "alamat": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
       "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac"
     },
     "resepsi": {
-      "kapan": "19 Januari 2027",
-      "jam": "10.00 - Selesai",
+      "kapan": "Rabu, 13 Januari 2027",
+      "jam": "10.00 WIB",
       "tempat": "Rumah Mempelai Pria",
       "alamat": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
       "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac"
@@ -31,16 +31,14 @@ window.BERNAUNG_DATA = {
   },
   "gift": [
     {
-      "bank": "",
-      "nomor": "",
-      "atasNama": ""
+      "bank": "BCA",
+      "nomor": "7112121237",
+      "atasNama": "Redzlan Malindo"
     },
     {
-      "nomor": "",
-      "atasNama": ""
-    },
-    {
-      "nomor": ""
+      "bank": "BCA",
+      "nomor": "7112125160",
+      "atasNama": "Sri Handayani"
     }
   ],
   "kado": {

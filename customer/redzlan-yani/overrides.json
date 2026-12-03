@@ -16,7 +16,7 @@
     },
     {
       "sel": "[data-id=\"83546e9\"] div:nth-child(1) > h2:nth-child(1)",
-      "val": "19 . 01 . 2027"
+      "val": "13 . 01 . 2027"
     },
     {
       "sel": "[data-id=\"caa6a5c\"] div:nth-child(1) > h2:nth-child(1)",
@@ -91,10 +91,9 @@
   "hiddenSections": [
     "[data-id=\"8e3eaa6\"]",
     "[data-id=\"431f80e\"]",
-    "[data-id=\"3c81c59\"]",
     "[data-id=\"50e05d1e\"]",
     "[data-id=\"d001602\"]"
   ],
   "music": null,
-  "updatedAt": "2026-11-26T13:43:11.938Z"
+  "updatedAt": "2026-12-04T00:00:00.000Z"
 }
