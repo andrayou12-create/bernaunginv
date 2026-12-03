@@ -1,78 +1,69 @@
-FIX REDZLAN-YANI v6 — Comprehensive Fix (Semua Masalah)
-=======================================================
+FIX REDZLAN-YANI v7 — FINAL COMPREHENSIVE FIX
+==============================================
 
-MASALAH YANG DIPERBAIKI (berdasarkan 5 foto + feedback):
+SEMUA MASALAH DIPERBAIKI:
 
-Foto 1 - Footer "Musik Undangan":
-  → Footer Bernaung branding TETAP ADA (logo, HUBUNGI KAMI, social)
-  → "Musik Undangan" link di footer tidak dihapus (bagian dari template)
-  → Music widget lama (wds_audio) disembunyikan, diganti standalone button
+1. LAGU TERDOUBLE (root cause ditemukan!):
+   Ada 2 elemen <audio id="song"> di HTML:
+   - Audio 1: /tema-jawa/music/Kasetyan Jati.mpeg (SALAH! lagu tema jawa)
+   - Audio 2: /tema-minang/.../Urang-Minang-Baralek-Gadang.mp3 (BENAR)
+   → Fix: hapus audio tema-jawa, sisakan 1 audio minang saja
 
-Foto 2 - Animasi pembuka hilang setelah Buka Undangan:
-  → Root cause: Elementor chunk files (background-video.min.js) 403
-  → Fix: urls.assets absolute + chunk error suppression
-  → Elementor JS lanjut init walau chunk error → animasi jalan
+2. FOTO BACKGROUND KIRI KOSONG:
+   post-79781.css punya background-image yang menunjuk ke
+   https://hi.inviee.id/... → 403 (Cloudflare block)
+   Gambar yang missing: Opening-Minang-Final-Fix.webp,
+   minang-background-nama, minang-cover-buka-undangan
+   → Fix: CSS override pakai gambar yang TERSEDIA lokal:
+     - Cover left → Minang-12.webp (200 OK)
+     - Buka Undangan bg → Minang-8.webp (200 OK)
+     - Names bg → Minang-12.webp
 
-Foto 3+4 - Foto demo tidak terganti (Minang-10, Minang-12, Minang-14):
-  → theme-map.json: tambah mapping slideshowPhoto1 (Minang-10),
-    slideshowPhoto2 (Minang-14-1), sectionBackground (Minang-12),
-    closingPhoto (Minang-8)
-  → Admin panel: input foto baru akan mengganti foto demo saat generate
+3. SLIDESHOW KOSONG (Minang-10, Minang-14-1 = 403):
+   → Fix: ganti dengan Minang-12.webp + Minang-8.webp (available)
 
-Foto 5 - Hari masih double di sesi acara:
-  → Root cause: akadDayDate="Selasa, 19 Januari 2027" tapi template
-    sudah punya <h1>Selasa</h1> terpisah → "SELASA SELASA, 19 JANUARI"
-  → Fix: catalog akadDayDate → "19 Januari 2027" (tanpa "Selasa, ")
-  → Hasil: <h1>Selasa</h1> + <h2>19 Januari 2027</h2> = tidak double
+4. RSVP + GALLERY + ANIMASI:
+   → Fix: chunk error suppression + unhandledrejection handler
+   → Animation fallback: kolomPertama force-show setelah 2 detik
+   → elementor-invisible di motionSection force-reveal setelah 5 detik
 
-Tambahan:
-  → Place name "Rumah redzlan_malindo Wanita" diperbaiki → "Rumah Mempelai Wanita"
-    (IG substitution "mempelai"→"redzlan_malindo" sebelumnya kontaminasi place name)
-  → admin.js: post-processing fix untuk cegah kontaminasi di regenerate masa depan
+5. MUSIC BUTTON:
+   → Standalone floating button (tidak tergantung Elementor/barcode)
+   → Auto-play saat Buka Undangan diklik
+   → Play/pause toggle dengan animasi putar
 
-  → Music button: standalone floating button (bukan dari Elementor)
-    - Play/pause lagu #song
-    - Auto-play saat Buka Undangan diklik
-    - Animasi putar saat playing
-    - Tidak tergantung Elementor JS / barcode widget
+6. PANEL ADMIN (untuk order tema yang sama ke depan):
+   → Input baru ditambahkan: Slideshow Save The Date 1 & 2,
+     Background "We Found Love", Foto Section Penutup
+   → theme-map.json: 52 field mapping (lengkap)
+   → admin.js: IG contamination fix + semua substitution
 
-  → RSVP + Gallery: chunk error suppression → Elementor init → muncul
-
-  → Responsive: @media(max-width:767px){.elementor-column{width:100%!important}}
-    → Mobile: kolom full-width, konten tidak "hilang"
-
-============================================================
-ISI PAKET
-============================================================
-  customer/redzlan-yani/index.html   → HTML SIAP UPLOAD (v6)
-  catalog.json                       → Data customer (dates fixed)
-  assets.bernaung.id/admin.js        → Admin JS (+IG fix, +music, +responsive)
-  assets.bernaung.id/admin.html      → Admin HTML v18
-  assets.bernaung.id/theme-map.json  → +Minang-10/12/14/8 photo mappings
-  tema-minang/index.html             → Template (referensi)
+7. Fix sebelumnya tetap ada:
+   → Tanggal 19 Januari 2027 (tanpa doubling)
+   → Rumah Mempelai Wanita/Pria (bukan redzlan_malindo)
+   → Parents: Bapak/Ibu gelar
+   → Calendar: 20270119
+   → QR + WA form hidden
+   → Responsive mobile full-width
+   → elbtnAmplop dummy
 
 ============================================================
 CARA UPLOAD
 ============================================================
-OPSI A (cepat - 1 file):
-  1. Upload customer/redzlan-yani/index.html (overwrite)
-  2. Commit + Push
-  3. Hard refresh: Ctrl+Shift+R
+OPSI A (1 file — paling cepat):
+  Upload customer/redzlan-yani/index.html → overwrite → push
 
-OPSI B (lengkap - semua file):
-  1. Upload SEMUA file di paket ini
-  2. Commit + Push
-  3. Hard refresh
-  4. (Opsional) Panel Admin → redzlan-yani → EDIT → BUAT UNDANGAN
-     → regenerate dengan semua fix admin.js
+OPSI B (semua file):
+  Upload semua → overwrite → push
+  Untuk regenerasi masa depan via Panel Admin.
 
-VERIFIKASI:
-  ✓ Cover: "Yani & Redzlan" + Buka Undangan
-  ✓ Setelah klik Buka Undangan: animasi jalan, konten muncul
-  ✓ Akad: SELASA / 19 Januari 2027 (tidak double)
-  ✓ Place: "Rumah Mempelai Wanita" (bukan "redzlan_malindo")
-  ✓ Music button: floating pojok kanan bawah
+VERIFIKASI SETELAH UPLOAD:
+  ✓ Lagu: hanya 1 (Urang Minang Baralek Gadang)
+  ✓ Music button: pojok kanan bawah, play/pause berfungsi
+  ✓ Background kiri: terlihat (Minang pattern)
+  ✓ Slideshow: berjalan dengan 2 gambar
+  ✓ Setelah Buka Undangan: animasi + konten muncul
+  ✓ RSVP form: muncul
   ✓ Gallery: 12 foto muncul
-  ✓ RSVP: form muncul
-  ✓ QR code: hilang
-  ✓ Mobile: full-width (bukan strip sempit)
+  ✓ Akad: SELASA / 19 Januari 2027 (tidak double)
+  ✓ Place: Rumah Mempelai Wanita / Pria
