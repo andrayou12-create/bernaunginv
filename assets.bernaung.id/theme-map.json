@@ -2233,7 +2233,12 @@
         },
         {
           "k": "brideIg",
-          "f": "mempelai"
+          "f": "https://www.instagram.com/mempelai",
+          "p": "https://www.instagram.com/"
+        },
+        {
+          "k": "brideIg",
+          "f": "@mempelai-wanita"
         },
         {
           "k": "groomNick",
@@ -2249,7 +2254,12 @@
         },
         {
           "k": "groomIg",
-          "f": "mempelai"
+          "f": "https://www.instagram.com/mempelai",
+          "p": "https://www.instagram.com/"
+        },
+        {
+          "k": "groomIg",
+          "f": "@mempelai-pria"
         },
         {
           "k": "akadDayName",

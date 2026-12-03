@@ -528,6 +528,20 @@ window.__ADMIN_JS_V2 = true;
     var res = applyReplacements(raw, themeCfg, data);
     var html = remapPaths(res.html, data.theme);
     html = applyMusic(html, musicVal);
+    /* BNG v15: pratinjau hidup — data inline + edit-overrides agar RSVP dan
+       override Edit Langsung tampil di pratinjau */
+    try {
+      var prevData = '<script>' + buildDataJS(data) + '<\/script>';
+      var prevOv = '<script src="/assets.bernaung.id/edit-overrides.js"><\/script>';
+      var prevRsvp = '<script src="/assets.bernaung.id/rsvp.js">';
+      if (html.indexOf('window.BERNAUNG_DATA') === -1) {
+        if (html.indexOf(prevRsvp) !== -1) {
+          html = html.replace(prevRsvp, prevData + '\n' + prevOv + '\n<script src="/assets.bernaung.id/rsvp.js">');
+        } else {
+          html = html.replace('</body>', prevData + '\n' + prevOv + '\n</body>');
+        }
+      }
+    } catch (e) {}
     /* <base> agar path absolut (/tema/..., /_cdn/...) termuat dari server */
     if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + '\n<base href="/">'; });
     return html;
@@ -1406,7 +1420,11 @@ window.__ADMIN_JS_V2 = true;
       var editOvTag = '<script src="/assets.bernaung.id/edit-overrides.js"><\/script>';
       var rsvpTag = '<script src="/assets.bernaung.id/rsvp.js">';
       if (html.indexOf(rsvpTag) !== -1) {
-        html = html.replace(rsvpTag, dataTag + '\n' + editOvTag + '\n' + rsvpTag);
+        /* BNG v15: template sudah memuat tag integrasi — injeksi hanya yang belum ada */
+        var injectTags = '';
+        if (html.indexOf(dataTag) === -1) injectTags += dataTag + '\n';
+        if (html.indexOf(editOvTag) === -1) injectTags += editOvTag + '\n';
+        if (injectTags) html = html.replace(rsvpTag, injectTags + rsvpTag);
       } else {
         html = html.replace('</body>', dataTag + '\n' + editOvTag + '\n</body>');
       }
