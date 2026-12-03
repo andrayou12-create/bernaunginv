@@ -1150,13 +1150,17 @@ window.__ADMIN_JS_V2 = true;
     /* URL-encoded variant per rule dipindah ke PASS 0 (sebelum DOM). */
 
 
-    /* --- SPECIAL: Hide QR code widget and WhatsApp gift form ---
-       These elements are removed per user request. The CSS hides them
-       regardless of theme-map.json hide rules. */
+    /* --- SPECIAL: Hide QR code widget, WhatsApp gift form, + mobile responsive ---
+       QR code widget and WA form are removed per user request.
+       Mobile responsive: Elementor WordPress normally adds elementor-sm-100
+       class to columns via PHP backend for mobile full-width. Our static HTML
+       doesn't have these classes, so we add a CSS rule to make all columns
+       100% width on mobile. This is standard Elementor responsive behavior. */
     html = html.replace('</head>',
       '<style id="bng-hide-qr-wa">' +
       '[data-widget_type="ewf-barcode.default"]{display:none !important;}' +
       '#wdp-wa-form-147090,.wdp-wa-form{display:none !important;}' +
+      '@media(max-width:767px){.elementor-column{width:100% !important}}' +
       '</style></head>');
 
     /* RSVP URL (semua tema; no-op bila tidak ada) */
