@@ -286,23 +286,32 @@ window.addEventListener("unhandledrejection",function(e){
 
 
 <style id="bng-foto-customer">
-/* === BNG v12: struktur tema asli utuh; foto pasangan customer menggantikan
-   foto demo tema (Minang-12/Minang-8) pada slot foto mempelai.
-   Posisi, ukuran, dan overlay mengikuti persis CSS tema asli. === */
+/* === BNG v17: struktur tema asli utuh. Foto pasangan hanya pada slot foto
+   (kartu cover & fallback video hero). Slot background lain kembali ke desain
+   tema asli — sama dengan referensi. Latar "Buka Undangan" dan "Nama Tamu"
+   memakai URL desain hi.inviee.id yang dipertahankan, dengan fallback lokal
+   otomatis (CSS multi-layer: bila layer atas gagal dimuat, layer di bawah
+   digambar). === */
+/* Kartu cover: foto pasangan customer */
 .elementor-79781 .elementor-element-4fa2f33c:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
-.elementor-79781 .elementor-element-4fa2f33c > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer,
-.elementor-79781 .elementor-element-7a3cb75:not(.elementor-motion-effects-element-type-background),
-.elementor-79781 .elementor-element-7a3cb75 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+.elementor-79781 .elementor-element-4fa2f33c > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer{
   background-image:url("/customer/redzlan-yani/foto/cover.jpg") !important;
 }
+/* Cover "Buka Undangan" (sisi kiri, ikut menutup sisi kiri tampilan PC) */
 .elementor-79781 .elementor-element-2a2c9842:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
-.elementor-79781 .elementor-element-2a2c9842 > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer,
-.elementor-79781 .elementor-element-446a84af:not(.elementor-motion-effects-element-type-background),
-.elementor-79781 .elementor-element-446a84af > .elementor-motion-effects-container > .elementor-motion-effects-layer,
-.elementor-element-36aa160:not(.elementor-motion-effects-element-type-background),
-.elementor-element-36aa160 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/customer/redzlan-yani/foto/berdua.jpg") !important;
+.elementor-79781 .elementor-element-2a2c9842 > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+  background-image:url("https://hi.inviee.id/wp-content/uploads/2025/07/minang-cover-buka-undangan-lzKzdZ.webp"),url("https://hi.inviee.id/wp-content/uploads/2025/07/fallback-minang-fix-lHWhZB.webp"),url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-8.webp") !important;
+  background-position:center center;background-size:cover;background-repeat:no-repeat;
 }
+/* Layar "Nama Tamu" (sisi kanan cover) */
+.elementor-79781 .elementor-element-446a84af:not(.elementor-motion-effects-element-type-background),
+.elementor-79781 .elementor-element-446a84af > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+  background-image:url("https://hi.inviee.id/wp-content/uploads/2025/07/minang-background-nama-VdFX9r.webp"),url("https://hi.inviee.id/wp-content/uploads/2025/07/fallback-minang-fix-lHWhZB.webp"),url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-8.webp") !important;
+  background-position:center center;background-size:cover;background-repeat:no-repeat;
+}
+/* Save The Date, strip We Found Love, kartu amplop digital, section penutup:
+   tanpa override → memakai background desain tema asli dari post-79781.css
+   (Minang-12 / Minang-8), sama dengan referensi. */
 /* Inisial Y | R rapat di tengah seperti tema referensi (semua viewport) */
 .elementor-79781 .elementor-element-5b501de > .elementor-container{justify-content:center !important;}
 .elementor-79781 .elementor-element-4c8d0e02,
@@ -317,21 +326,7 @@ window.addEventListener("unhandledrejection",function(e){
 .elementor-79781 .elementor-element-e1cc96d > .elementor-motion-effects-container > .elementor-motion-effects-layer{
   background-image:url("/customer/redzlan-yani/foto/cover.jpg") !important;
 }
-/* Slot foto pasangan lainnya (mengikuti pemakaian Minang-12/Minang-8 pada tema):
-   We Found Love, kartu amplop digital, dan section penutup */
-.elementor-79781 .elementor-element-2b1a4e6 > .elementor-widget-wrap,
-.elementor-79781 .elementor-element-2b1a4e6 > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/customer/redzlan-yani/foto/berdua.jpg") !important;
-}
-.elementor-79781 .elementor-element-c0b357f:not(.elementor-motion-effects-element-type-background),
-.elementor-79781 .elementor-element-c0b357f > .elementor-motion-effects-container > .elementor-motion-effects-layer,
-.elementor-79781 .elementor-element-5115e54:not(.elementor-motion-effects-element-type-background),
-.elementor-79781 .elementor-element-5115e54 > .elementor-motion-effects-container > .elementor-motion-effects-layer,
-.elementor-79781 .elementor-element-1312f71e:not(.elementor-motion-effects-element-type-background),
-.elementor-79781 .elementor-element-1312f71e > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/customer/redzlan-yani/foto/cover.jpg") !important;
-}
-/* Foto customer juga dipakai di slot foto mempelai, Our Gallery, love story, dan kartu QR */
+/* Foto customer dipakai di slot foto mempelai, Our Gallery, love story, dan kartu QR */
 /* Footer Bernaung: selaras dengan tema lain (latar solid di atas backdrop fixed) */
 .elementor-element-d2bd4c8 .elementor-icon-list-items{display:none !important;}
 [data-elementor-id="370686"] .elementor-element-aa6fb47{background-color:#5D0505 !important;}
@@ -349,6 +344,72 @@ footer.py-10{position:relative !important;z-index:1000 !important;}
 </head>
 <body class="wp-singular post-template-default single single-post postid-79780 single-format-standard wp-embed-responsive wp-theme-weddingsaas-wp wp-child-theme-weddingsaas-wp-child elementor-default elementor-template-canvas elementor-kit-1235 elementor-page-79781">
 			<div data-elementor-type="single-post" data-elementor-id="79781" class="elementor elementor-79781 elementor-location-single post-79780 post type-post status-publish format-standard has-post-thumbnail hentry category-motion tag-demo el-motion-minang-elegance" data-elementor-post-type="elementor_library">
+		<section class="elementor-section elementor-top-section elementor-element elementor-element-6f21f9 elementor-section-height-min-height elementor-section-items-stretch wdp-sticky-section-positon--top elementor-section-full_width elementor-section-content-middle elementor-section-height-default" data-id="6f21f9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-30fa00fa elementor-hidden-mobile" data-id="30fa00fa" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-4534913 elementor-section-full_width elementor-section-height-min-height elementor-section-content-middle elementor-section-height-default" data-id="4534913" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-2a2c9842" data-id="2a2c9842" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+					<div class="elementor-background-overlay"></div>
+						<div class="elementor-element elementor-element-7292538 elementor-widget-divider--view-line_icon animated-slow elementor-view-default elementor-widget-divider--element-align-center elementor-invisible elementor-widget elementor-widget-divider" data-id="7292538" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+							<div class="elementor-icon elementor-divider__element">
+					<i aria-hidden="true" class="fas fa-leaf"></i></div>
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-902d665 elementor-invisible elementor-widget elementor-widget-heading" data-id="902d665" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">The Wedding of</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-04ab9cf elementor-invisible elementor-widget elementor-widget-heading" data-id="04ab9cf" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Yani &amp; Redzlan</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-1f1b57c elementor-invisible elementor-widget elementor-widget-heading" data-id="1f1b57c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">13 . 01 . 2027</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-3edfa7e elementor-widget-divider--view-line_icon animated-slow elementor-view-default elementor-widget-divider--element-align-center elementor-invisible elementor-widget elementor-widget-divider" data-id="3edfa7e" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+							<div class="elementor-icon elementor-divider__element">
+					<i aria-hidden="true" class="fas fa-leaf"></i></div>
+						</span>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-27d22774" data-id="27d22774" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-446a84af elementor-section-full_width elementor-section-height-min-height elementor-section-height-default" data-id="446a84af" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-7177c889" data-id="7177c889" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5cf9c37 elementor-absolute elementor-align-center elementor-widget elementor-widget-lottie" data-id="5cf9c37" data-element_type="widget" data-e-type="widget" data-settings="{&quot;source_json&quot;:{&quot;url&quot;:&quot;https:\/\/hi.inviee.id\/wp-content\/uploads\/2024\/12\/bird-hitam.json&quot;,&quot;id&quot;:4723,&quot;size&quot;:&quot;&quot;},&quot;loop&quot;:&quot;yes&quot;,&quot;play_speed&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.5,&quot;sizes&quot;:[]},&quot;_position&quot;:&quot;absolute&quot;,&quot;source&quot;:&quot;media_file&quot;,&quot;caption_source&quot;:&quot;none&quot;,&quot;link_to&quot;:&quot;none&quot;,&quot;trigger&quot;:&quot;arriving_to_viewport&quot;,&quot;viewport&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:{&quot;start&quot;:0,&quot;end&quot;:100}},&quot;start_point&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;end_point&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:100,&quot;sizes&quot;:[]},&quot;renderer&quot;:&quot;svg&quot;}" data-widget_type="lottie.default">
+				<div class="elementor-widget-container">
+					<div class="e-lottie__container"><div class="e-lottie__animation"></div></div>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+
 					<section class="elementor-section elementor-top-section elementor-element elementor-element-20bfe3ef elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="20bfe3ef" data-element_type="section" data-e-type="section">
 						<div class="elementor-container elementor-column-gap-no">
 					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-2e5b4432 elementor-hidden-mobile" data-id="2e5b4432" data-element_type="column" data-e-type="column">
@@ -3181,72 +3242,7 @@ var WdsAudio = {"source":"url","audio_link":"\/customer\/redzlan-yani\/music.mp3
 					</div>
 		</section>
 				
-</div>
-		<section class="elementor-section elementor-top-section elementor-element elementor-element-6f21f9 elementor-section-height-min-height elementor-section-items-stretch wdp-sticky-section-positon--top elementor-section-full_width elementor-section-content-middle elementor-section-height-default" data-id="6f21f9" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-30fa00fa elementor-hidden-mobile" data-id="30fa00fa" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<section class="elementor-section elementor-inner-section elementor-element elementor-element-4534913 elementor-section-full_width elementor-section-height-min-height elementor-section-content-middle elementor-section-height-default" data-id="4534913" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-2a2c9842" data-id="2a2c9842" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-					<div class="elementor-background-overlay"></div>
-						<div class="elementor-element elementor-element-7292538 elementor-widget-divider--view-line_icon animated-slow elementor-view-default elementor-widget-divider--element-align-center elementor-invisible elementor-widget elementor-widget-divider" data-id="7292538" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-							<div class="elementor-icon elementor-divider__element">
-					<i aria-hidden="true" class="fas fa-leaf"></i></div>
-						</span>
-		</div>
-						</div>
-				</div>
-				<div class="elementor-element elementor-element-902d665 elementor-invisible elementor-widget elementor-widget-heading" data-id="902d665" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">The Wedding of</h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-04ab9cf elementor-invisible elementor-widget elementor-widget-heading" data-id="04ab9cf" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">Yani &amp; Redzlan</h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-1f1b57c elementor-invisible elementor-widget elementor-widget-heading" data-id="1f1b57c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 . 01 . 2027</h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-3edfa7e elementor-widget-divider--view-line_icon animated-slow elementor-view-default elementor-widget-divider--element-align-center elementor-invisible elementor-widget elementor-widget-divider" data-id="3edfa7e" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-							<div class="elementor-icon elementor-divider__element">
-					<i aria-hidden="true" class="fas fa-leaf"></i></div>
-						</span>
-		</div>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-27d22774" data-id="27d22774" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<section class="elementor-section elementor-inner-section elementor-element elementor-element-446a84af elementor-section-full_width elementor-section-height-min-height elementor-section-height-default" data-id="446a84af" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-7177c889" data-id="7177c889" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-5cf9c37 elementor-absolute elementor-align-center elementor-widget elementor-widget-lottie" data-id="5cf9c37" data-element_type="widget" data-e-type="widget" data-settings="{&quot;source_json&quot;:{&quot;url&quot;:&quot;https:\/\/hi.inviee.id\/wp-content\/uploads\/2024\/12\/bird-hitam.json&quot;,&quot;id&quot;:4723,&quot;size&quot;:&quot;&quot;},&quot;loop&quot;:&quot;yes&quot;,&quot;play_speed&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.5,&quot;sizes&quot;:[]},&quot;_position&quot;:&quot;absolute&quot;,&quot;source&quot;:&quot;media_file&quot;,&quot;caption_source&quot;:&quot;none&quot;,&quot;link_to&quot;:&quot;none&quot;,&quot;trigger&quot;:&quot;arriving_to_viewport&quot;,&quot;viewport&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:{&quot;start&quot;:0,&quot;end&quot;:100}},&quot;start_point&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;end_point&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:100,&quot;sizes&quot;:[]},&quot;renderer&quot;:&quot;svg&quot;}" data-widget_type="lottie.default">
-				<div class="elementor-widget-container">
-					<div class="e-lottie__container"><div class="e-lottie__animation"></div></div>				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-					</div>
-		</div>
-					</div>
-		</section>
+		
 				
 		
         <script>
