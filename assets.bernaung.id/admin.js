@@ -2814,6 +2814,7 @@ window.__ADMIN_JS_V2 = true;
   var MAP_EDITOR_FOTO_KEYS = (function () {
     var a = ['fotoCover', 'fotoGroom', 'fotoBride', 'fotoCouple'];
     for (var i = 1; i <= 20; i++) a.push('fotoGallery' + i);
+    a.push('slideshowPhoto1', 'slideshowPhoto2', 'sectionBackground', 'closingPhoto');
     return a;
   })();
   var MAP_EDITOR_OPTIONAL = [

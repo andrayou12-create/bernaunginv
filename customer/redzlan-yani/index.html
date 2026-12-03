@@ -262,120 +262,74 @@ var EvGlobal = {"ajaxurl":"#","isAdmin":""};
 <link rel="icon" href="/assets.bernaung.id/favicon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets.bernaung.id/favicon.png">
 <meta name="msapplication-TileImage" content="/assets.bernaung.id/favicon.png">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style id="bng-fix">[data-widget_type="ewf-barcode.default"]{display:none !important}#wdp-wa-form-147090{display:none !important}.elementor-widget-wds_audio{display:none !important}@media(max-width:767px){.elementor-column{width:100% !important}}#bng-music-btn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:rgba(120,20,20,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99999;box-shadow:0 2px 10px rgba(0,0,0,0.3)}#bng-music-btn.playing{animation:bng-spin 3s linear infinite}@keyframes bng-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style><script>window.addEventListener("error",function(e){if(e&&e.message&&e.message.indexOf("chunk")!==-1){e.preventDefault();return true}},true);<script>function bngToggleMusic(){var a=document.getElementById("song"),b=document.getElementById("bng-music-btn");if(!a)return;if(a.paused){a.play().then(function(){b.classList.add("playing")}).catch(function(){})}else{a.pause();b.classList.remove("playing")}}(function(){var btn=document.createElement("div");btn.id="bng-music-btn";btn.onclick=bngToggleMusic;btn.innerHTML="<svg width=22 height=22 viewBox=0 0 24 24 fill=currentColor><path d=M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z/></svg>";document.body.appendChild(btn);var c=document.getElementById("wds-button-cover");if(c){var o=c.onclick;c.onclick=function(){if(typeof o==="function")o.call(this);setTimeout(function(){var a=document.getElementById("song");if(a&&a.paused){a.play().then(function(){btn.classList.add("playing")}).catch(function(){})}},300)}}})();</script><style>
-/* Hide QR barcode widget */
-[data-widget_type="ewf-barcode.default"]{display:none!important}
-/* Hide WhatsApp form */
-#wdp-wa-form-147090{display:none!important}
-/* Hide old Elementor music widget (replaced by standalone) */
-.elementor-widget-wds_audio{display:none!important}
-/* Mobile responsive: columns 100% width */
-@media(max-width:767px){.elementor-column{width:100%!important}}
-/* Standalone music button */
-#bng-music-btn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:rgba(120,20,20,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99999;box-shadow:0 2px 10px rgba(0,0,0,0.3);transition:all 0.3s}
-#bng-music-btn:hover{background:rgba(120,20,20,1);transform:scale(1.1)}
-#bng-music-btn.playing{animation:bng-spin 3s linear infinite}
-@keyframes bng-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-
-/* === BNG: Override broken hi.inviee.id backgrounds (403) with available local images === */
-/* Cover/Opening left background → use Minang-12 (available) */
-.elementor-element-4fa2f33c > .elementor-widget-wrap,
-.elementor-element-4fa2f33c > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-12.webp") !important;
-  background-position:center center !important;
-  background-repeat:no-repeat !important;
-  background-size:cover !important;
-}
-/* Opening section (7a3cb75) → use Minang-12 */
-.elementor-element-7a3cb75,
-.elementor-element-7a3cb75 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-12.webp") !important;
-  background-position:top center !important;
-  background-size:cover !important;
-}
-/* Names background (2b1a4e6) → use Minang-12 */
-.elementor-element-2b1a4e6 > .elementor-widget-wrap,
-.elementor-element-2b1a4e6 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
-  background-image:url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-12.webp") !important;
-  background-position:center center !important;
-  background-repeat:no-repeat !important;
-  background-size:cover !important;
-}
-/* Buka Undangan background (7e6dd3b) → use Minang-8 (available) */
-.elementor-element-7e6dd3b > .elementor-widget-wrap{
-  background-image:url("/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-8.webp") !important;
-  background-position:center center !important;
-  background-repeat:no-repeat !important;
-  background-size:cover !important;
-}
-/* ATM/Gift background → use CSS gradient (dark red theme) */
-[class*="Background-atm"], .elementor-element-14a40e5{
-  background-image:linear-gradient(135deg, #5D0505 0%, #8B1A1A 50%, #5D0505 100%) !important;
-}
-
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style id="bng-fix">
+/* QR barcode & form WA default disembunyikan (diset admin) */
+[data-widget_type="ewf-barcode.default"]{display:none !important}
+#wdp-wa-form-147090{display:none !important}
+/* Layar penuh pada layar mobile (Elementor PHP tidak menambah kelas ini) */
+@media(max-width:767px){.elementor-column{width:100% !important}}
+/* Widget musik lama bawaan WeddingPress (duplikat) disembunyikan —
+   tombol musik resmi memakai widget Elementor wds_audio (4dd2719) */
+#wds-audio-container{display:none !important}
 </style>
 <script>
-// Chunk error suppression (Elementor chunks don't exist on static host)
-window.addEventListener('error',function(e){if(e&&e.message&&e.message.indexOf('chunk')!==-1){e.preventDefault();return true}},true);
-// Suppress unhandled promise rejections from chunk loading
-window.addEventListener('unhandledrejection',function(e){if(e&&e.reason&&String(e.reason).indexOf('chunk')!==-1){e.preventDefault()}});
-// Standalone music play/pause button
-function bngToggleMusic(){
-  var a=document.getElementById('song'),b=document.getElementById('bng-music-btn');
-  if(!a)return;
-  if(a.paused){a.play().then(function(){b.classList.add('playing')}).catch(function(){})}
-  else{a.pause();b.classList.remove('playing')}
-}
-(function(){
-  // Create music button
-  var btn=document.createElement('div');
-  btn.id='bng-music-btn';
-  btn.onclick=bngToggleMusic;
-  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
-  document.body.appendChild(btn);
-  // Auto-play when Buka Undangan clicked (hook into existing handler)
-  var cover=document.getElementById('wds-button-cover');
-  if(cover){
-    var orig=cover.onclick;
-    cover.onclick=function(){
-      if(typeof orig==='function')orig.call(this);
-      setTimeout(function(){
-        var a=document.getElementById('song');
-        if(a&&a.paused){a.play().then(function(){btn.classList.add('playing')}).catch(function(){})}
-      },300)
-    }
-  }
-  // ALSO hook tombol-buka (the actual <a> inside cover)
-  var buka=document.getElementById('tombol-buka');
-  if(buka){
-    buka.addEventListener('click',function(){
-      setTimeout(function(){
-        var a=document.getElementById('song');
-        if(a&&a.paused){a.play().then(function(){btn.classList.add('playing')}).catch(function(){})}
-      },300)
-    });
-  }
-})();
-// Ensure kolomPertama becomes visible after Buka Undangan (animation fallback)
-document.addEventListener('DOMContentLoaded',function(){
-  var bukaBtn=document.getElementById('tombol-buka')||document.getElementById('wds-button-cover');
-  if(bukaBtn){
-    bukaBtn.addEventListener('click',function(){
-      // kolomPertama is hidden by the cover script, shown after delaySection
-      // If the delay script fails, force show after 2 seconds
-      setTimeout(function(){
-        var kp=document.querySelector('.kolomPertama');
-        if(kp&&kp.style.display==='none'){kp.style.display='block'}
-      },2000);
-      // Reveal any elementor-invisible elements in the motion section after 5s
-      setTimeout(function(){
-        var inv=document.querySelectorAll('.motionSection .elementor-invisible, .kolomPertama .elementor-invisible');
-        inv.forEach(function(el){el.classList.remove('elementor-invisible')});
-      },5000);
-    });
-  }
+/* Redam error chunk Elementor & video yang tidak tersedia di hosting statis —
+   tidak boleh menghentikan inisialisasi widget lain. */
+window.addEventListener("error",function(e){
+  if(e&&e.message&&/chunk|Loading chunk|no supported sources|play\(\) failed/i.test(e.message)){e.preventDefault();return true;}
+},true);
+window.addEventListener("unhandledrejection",function(e){
+  var m=e&&e.reason&&(e.reason.message||String(e.reason))||"";
+  if(/chunk|play\(\) failed|no supported sources|interrupted/i.test(m)){e.preventDefault();}
 });
 </script>
+
+
+<style id="bng-foto-customer">
+/* === BNG v8: foto customer untuk slot desain === */
+/* Kartu cover (artwork pembuka hilang 403) -> foto cover customer */
+.elementor-element-4fa2f33c:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
+.elementor-element-4fa2f33c > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer,
+.elementor-element-7a3cb75:not(.elementor-motion-effects-element-type-background),
+.elementor-element-7a3cb75 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+  background-image:url("/customer/redzlan-yani/foto/cover.jpg") !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+}
+/* Backdrop kiri PC + kolom kanan backdrop -> foto berdua customer */
+.elementor-element-2a2c9842:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
+.elementor-element-2a2c9842 > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer,
+.elementor-element-446a84af:not(.elementor-motion-effects-element-type-background),
+.elementor-element-446a84af > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+  background-image:url("/customer/redzlan-yani/foto/berdua.jpg") !important;
+  background-position:center 30% !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+}
+/* Strip "We Found Love" (36aa160) -> foto berdua customer */
+.elementor-element-36aa160:not(.elementor-motion-effects-element-type-background),
+.elementor-element-36aa160 > .elementor-motion-effects-container > .elementor-motion-effects-layer{
+  background-image:url("/customer/redzlan-yani/foto/berdua.jpg") !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+}
+/* Kartu amplop digital disembunyikan via overrides.json — pastikan gradasi ATM ikut tertutup */
+/* Footer Bernaung: di atas backdrop fixed (z-99) + latar solid maroon agar selaras dengan tema lain */
+.elementor-element-d2bd4c8 .elementor-icon-list-items{display:none !important;}
+[data-elementor-id="370686"] .elementor-element-aa6fb47{background-color:#5D0505 !important;}
+[data-elementor-id="370686"]{position:relative !important;z-index:1000 !important;}
+footer.py-10{position:relative !important;z-index:1000 !important;}
+/* Kredit lagu di footer: ikuti palet tema (krem) bukan biru default */
+.elementor-element-7b2afa79 .elementor-icon{color:#F2EADE !important;}
+.elementor-element-7b2afa79 .elementor-icon-box-title a,
+.elementor-element-7b2afa79 .elementor-icon-box-title{color:#F2EADE !important;font-size:13px !important;}
+.elementor-element-7b2afa79 .elementor-icon-box-icon,
+.elementor-element-7b2afa79 .elementor-icon-box-wrapper{display:flex;flex-direction:column;align-items:center;text-align:center;}
+</style>
+
+ <link rel="stylesheet" href="/_cdn/the.invisimple.id/wp-content/uploads/elementor/css/post-370686.css">
 </head>
 <body class="wp-singular post-template-default single single-post postid-79780 single-format-standard wp-embed-responsive wp-theme-weddingsaas-wp wp-child-theme-weddingsaas-wp-child elementor-default elementor-template-canvas elementor-kit-1235 elementor-page-79781">
 			<div data-elementor-type="single-post" data-elementor-id="79781" class="elementor elementor-79781 elementor-location-single post-79780 post type-post status-publish format-standard has-post-thumbnail hentry category-motion tag-demo el-motion-minang-elegance" data-elementor-post-type="elementor_library">
@@ -578,11 +532,11 @@ function playAudio() {
 				</div>
 				<div class="elementor-element elementor-element-e4d73f0 elementor-invisible elementor-widget elementor-widget-heading" data-id="e4d73f0" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1400}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">Yani &amp; Redzlan</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">Yani</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-851f9c3 elementor-invisible elementor-widget elementor-widget-heading" data-id="851f9c3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1500}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default"></h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">&amp;</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-d7081b6 elementor-invisible elementor-widget elementor-widget-heading" data-id="d7081b6" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1800}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
@@ -601,7 +555,7 @@ function playAudio() {
 				</div>
 				<div class="elementor-element elementor-element-83546e9 elementor-invisible elementor-widget elementor-widget-heading" data-id="83546e9" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:2000}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 . 01 . 2027</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">19 . 01 . 2027</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-1f63a8d elementor-widget__width-auto elementor-widget-mobile__width-auto elementor-invisible elementor-widget elementor-widget-html" data-id="1f63a8d" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:2000}" data-widget_type="html.default">
 				<div class="elementor-widget-container">
@@ -623,11 +577,9 @@ function playAudio() {
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -717,7 +669,6 @@ function playAudio() {
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -912,7 +863,7 @@ function playAudio() {
 					
 	<div class="wpkoi-elements-countdown-wrapper">
 		<div class="wpkoi-elements-countdown-container wpkoi-elements-countdown-label-block ">		
-			<ul id="wpkoi-elements-countdown-12a1cab" class="wpkoi-elements-countdown-items" data-date="13 Januari 2027">
+			<ul id="wpkoi-elements-countdown-12a1cab" class="wpkoi-elements-countdown-items" data-date="19 Januari 2027">
 			    <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-days"><span data-days="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Days</span></div></li>			    <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-hours"><span data-hours="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Hours</span></div></li>			   			   			</ul>
 			<div class="clearfix"></div>
 		</div>
@@ -933,7 +884,7 @@ function playAudio() {
 					
 	<div class="wpkoi-elements-countdown-wrapper">
 		<div class="wpkoi-elements-countdown-container wpkoi-elements-countdown-label-block ">		
-			<ul id="wpkoi-elements-countdown-b7a3610" class="wpkoi-elements-countdown-items" data-date="13 Januari 2027">
+			<ul id="wpkoi-elements-countdown-b7a3610" class="wpkoi-elements-countdown-items" data-date="19 Januari 2027">
 			    			    			   <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-minutes"><span data-minutes="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Minutes</span></div></li>			   <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-seconds"><span data-seconds="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Seconds</span></div></li>			</ul>
 			<div class="clearfix"></div>
 		</div>
@@ -962,7 +913,7 @@ function playAudio() {
 				<div class="elementor-element elementor-element-d7cdfb2 elementor-mobile-align-center zoom-in elementor-align-center elementor-widget elementor-widget-weddingpress-datekit2" data-id="d7cdfb2" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="weddingpress-datekit2.default">
 				<div class="elementor-widget-container">
 							<div class="elementor-button-wrapper">
-			<a href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=The+Wedding+of+Yani+and+Redzlan&amp;dates=20270113T010000Z%2F20270114T010000Z&amp;ctz=Asia/Jakarta" class="elementor-button-link elementor-button elementor-size-sm" target="_blank" rel="nofollow" role="button">
+			<a href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=The+Wedding+of+Yani+and+Redzlan&amp;dates=20270119T010000Z%2F20270120T010000Z&amp;ctz=Asia/Jakarta" class="elementor-button-link elementor-button elementor-size-sm" target="_blank" rel="nofollow" role="button">
 				<span class="elementor-button-content-wrapper wdp-flexbox">
 								<span class="elementor-button-icon">
 					<i aria-hidden="true" class="far fa-bookmark"></i>				</span>
@@ -976,7 +927,6 @@ function playAudio() {
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -1011,11 +961,11 @@ function playAudio() {
 				</div>
 				<div class="elementor-element elementor-element-d465c42 zoom-out elementor-widget elementor-widget-heading" data-id="d465c42" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h1 class="elementor-heading-title elementor-size-default">Rabu</h1>				</div>
+					<h1 class="elementor-heading-title elementor-size-default">Selasa</h1>				</div>
 				</div>
 				<div class="elementor-element elementor-element-939dce8 zoom-out elementor-widget elementor-widget-heading" data-id="939dce8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">19 Januari 2027</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-396fa4f zoom-out elementor-widget elementor-widget-heading" data-id="396fa4f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
@@ -1089,11 +1039,11 @@ function playAudio() {
 				</div>
 				<div class="elementor-element elementor-element-513c866 zoom-out elementor-widget elementor-widget-heading" data-id="513c866" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h1 class="elementor-heading-title elementor-size-default">Rabu</h1>				</div>
+					<h1 class="elementor-heading-title elementor-size-default">Selasa</h1>				</div>
 				</div>
 				<div class="elementor-element elementor-element-f7e50c2 zoom-out elementor-widget elementor-widget-heading" data-id="f7e50c2" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">19 Januari 2027</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-3e4afb3 zoom-out elementor-widget elementor-widget-heading" data-id="3e4afb3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
@@ -1167,11 +1117,11 @@ function playAudio() {
 				</div>
 				<div class="elementor-element elementor-element-85d74f6 zoom-out elementor-widget elementor-widget-heading" data-id="85d74f6" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h1 class="elementor-heading-title elementor-size-default">Rabu</h1>				</div>
+					<h1 class="elementor-heading-title elementor-size-default">Selasa</h1>				</div>
 				</div>
 				<div class="elementor-element elementor-element-b59c103 zoom-out elementor-widget elementor-widget-heading" data-id="b59c103" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">19 Januari 2027</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-84e7716 zoom-out elementor-widget elementor-widget-heading" data-id="84e7716" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
@@ -1220,7 +1170,6 @@ Kebumen</h2>				</div>
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -1311,7 +1260,7 @@ Kebumen</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-28dafa1b elementor-widget__width-auto muncul-kiri elementor-widget elementor-widget-heading" data-id="28dafa1b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<span class="elementor-heading-title elementor-size-default">13 Januari 2027</span>				</div>
+					<span class="elementor-heading-title elementor-size-default">19 Januari 2027</span>				</div>
 				</div>
 				<div class="elementor-element elementor-element-5d480d64 muncul-kanan2 elementor-widget elementor-widget-heading" data-id="5d480d64" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
@@ -1321,7 +1270,6 @@ Kebumen</h2>				</div>
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -2610,7 +2558,6 @@ Jalan Raya Bojongsari No.5,">
 		</div>
 					</div>
 		</section>
-					</div>
 		</div>
 					</div>
 		</section>
@@ -2625,291 +2572,7 @@ Jalan Raya Bojongsari No.5,">
 		</div>
 						</div>
 				</div>
-				<div class="elementor-element elementor-widget elementor-widget-template"><div class="elementor-widget-container"><div class="elementor-template"><footer data-elementor-type="footer" data-elementor-id="370686" class="elementor elementor-370686 elementor-location-single" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="elementor_library">
-					<section class="elementor-section elementor-top-section elementor-element elementor-element-aa6fb47 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="aa6fb47" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-d2bd4c8" data-id="d2bd4c8" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<section class="elementor-section elementor-inner-section elementor-element elementor-element-2ce6c4c elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2ce6c4c" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-07d627f" data-id="07d627f" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-0f864e4 elementor-widget__width-auto elementor-widget elementor-widget-image" data-id="0f864e4" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
-				<div class="elementor-widget-container">
-															<img loading="lazy" width="1995" height="2000" src="/assets.bernaung.id/loading-bernaung.jpeg" class="attachment-full size-full wp-image-327620" alt="">															</div>
-				</div>
-				<div data-dce-title-color="#FFFFFF" class="elementor-element elementor-element-2bb9a84 elementor-widget__width-auto elementor-widget elementor-widget-heading" data-id="2bb9a84" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">Bernaung Invitation</h2>				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<div data-dce-text-color="#FFFFFF" class="elementor-element elementor-element-41defac elementor-icon-list--layout-inline elementor-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="41defac" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-							<ul class="elementor-icon-list-items elementor-inline-items">
-							<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.instagram.com/bernaung.inv/" target="_blank" rel="nofollow">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-instagram"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo,+saya+ingin+tanya+mengenai+Undangan+Website,+saya+mendapatkan+WA+dari+undangan+yang+telah+disebar." target="_blank" rel="nofollow">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-whatsapp"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.tiktok.com/@bernaing_inv/" target="_blank" rel="nofollow">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-tiktok"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-						</ul>
-						</div>
-				</div>
-				<div data-dce-title-color="#FFFFFF" class="elementor-element elementor-element-6883180 elementor-widget elementor-widget-heading" data-id="6883180" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default"><a href="https://api.whatsapp.com/send/?phone=6282324137816#038;text=Halo,+saya+ingin+tanya+mengenai+Undangan+Website,+saya+mendapatkan+WA+dari+undangan+yang+telah+disebar." target="_blank" rel="nofollow">HUBUNGI KAMI</a></h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-73703ab elementor-absolute wdsdv-enabled--yes elementor-view-default elementor-shape-circle elementor-widget elementor-widget-ams-audio" data-id="73703ab" data-element_type="widget" data-e-type="widget" data-settings="{&quot;audio_loop&quot;:&quot;yes&quot;,&quot;_position&quot;:&quot;absolute&quot;}" data-widget_type="ams-audio.default">
-				<div class="elementor-widget-container">
-					
-        <style>
-            #wds-audio-container {
-                transition: transform .75s ease-in-out;
-            }
-
-            #mute-sound {
-                -webkit-animation: rotating 8s linear infinite;
-            }
-
-            #mute-sound {
-                -moz-animation: rotating 8s linear infinite;
-                -ms-animation: rotating 8s linear infinite;
-                -o-animation: rotating 8s linear infinite;
-            }
-
-            #mute-sound {
-                animation: rotating 8s linear infinite;
-            }
-
-            @keyframes rotating {
-                from {
-                    -ms-transform: rotate(0deg);
-                    -moz-transform: rotate(0deg);
-                    -webkit-transform: rotate(0deg);
-                    -o-transform: rotate(0deg);
-                    transform: rotate(0deg);
-                }
-
-                to {
-                    -ms-transform: rotate(360deg);
-                    -moz-transform: rotate(360deg);
-                    -webkit-transform: rotate(360deg);
-                    -o-transform: rotate(360deg);
-                    transform: rotate(360deg);
-                }
-            }
-
-            [class~=slide-right] {
-                transform: translateX(150%);
-            }
-
-            [class~=slide-left] {
-                transform: translateX(0);
-            }
-        </style>
-
-        
-            <div id="wds-audio-container" class="wds-audio-box" style="position:fixed;z-index:50;bottom:0;right:0;">
-
-                
-                                        
-                    
-
-                
-                <div class="elementor-icon-wrapper" id="unmute-sound" style="display: block; line-height: 0;">
-                    <div class="elementor-icon" style="cursor: pointer;">
-                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45.75 45.75"><defs><style>.b088c895-30ef-4b38-8bef-465c79cceef2{stroke:#000;stroke-miterlimit:10;stroke-width:0.25px;fill:url(#add51f77-6c43-4e92-98c1-48c56afe77db);}.a95d47f6-75cd-4161-8b64-9641bbc2a22b{fill:url(#fe3aecdf-9a06-4e57-bc62-aff2babc5340);}.ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35{fill:#fff;fill-rule:evenodd;}</style><linearGradient id="add51f77-6c43-4e92-98c1-48c56afe77db" x1="0.13" y1="22.87" x2="50.96" y2="22.87" gradientUnits="userSpaceOnUse"><stop offset="0.09" stop-color="#0c0c0c"></stop><stop offset="0.17" stop-color="#101010"></stop><stop offset="0.26" stop-color="#1d1e1e"></stop><stop offset="0.35" stop-color="#313434"></stop><stop offset="0.44" stop-color="#4b4f4f"></stop><stop offset="0.54" stop-color="#333636"></stop><stop offset="0.68" stop-color="#151616"></stop><stop offset="0.76" stop-color="#0a0a0a"></stop></linearGradient><linearGradient id="fe3aecdf-9a06-4e57-bc62-aff2babc5340" x1="12.8" y1="27.1" x2="33.91" y2="18.24" gradientUnits="userSpaceOnUse"><stop offset="0.46" stop-color="#00928b"></stop><stop offset="0.77" stop-color="#00736d"></stop><stop offset="1" stop-color="#00625d"></stop></linearGradient></defs><title>Asset 2</title><g id="a0582147-efb1-4ecf-91cf-63f6669d9ac9" data-name="Layer 2"><g id="ae69d7be-e777-4282-9194-3cadb6813425" data-name="Layer 1"><circle class="b088c895-30ef-4b38-8bef-465c79cceef2" cx="22.87" cy="22.87" r="22.75"></circle><circle class="a95d47f6-75cd-4161-8b64-9641bbc2a22b" cx="22.87" cy="22.87" r="11.21"></circle><path class="ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35" d="M20.16,16A1.27,1.27,0,1,1,18.9,17.3,1.27,1.27,0,0,1,20.16,16Zm1.27,13.25A5.41,5.41,0,0,1,18.9,24.7V19.29h0a2.51,2.51,0,0,1,2.5,2.5v7.5Z"></path><path class="ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35" d="M25.58,16.46a1.27,1.27,0,1,1-1.26,1.26,1.26,1.26,0,0,1,1.26-1.26Zm1.27,13.25a5.42,5.42,0,0,1-2.53-4.59V19.7h0a2.51,2.51,0,0,1,2.5,2.5v7.51Z"></path></g></g></svg>                    </div>
-                </div>
-
-                <div class="elementor-icon-wrapper" id="mute-sound" style="display: none; line-height: 0;">
-                    <div class="elementor-icon" style="cursor: pointer;">
-                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="a23e99a7-4f9a-4212-82bf-846542e15be3" data-name="Layer 1" viewBox="0 0 45.74686 45.74686"><defs><style>      .e6b615f0-3a34-4966-9b0f-fa8f36adb2f9 {        stroke: #000;        stroke-miterlimit: 10;        stroke-width: 0.25px;        fill: url(#eb30a15e-de7f-402d-8331-fcf7dede9ed7);      }      .a9172555-7ee9-4b9b-b7d7-58b349085bf6 {        fill: url(#f86929c6-8c25-4754-a222-5e6d3ff0148a);      }      .ec20c653-b043-416a-a11f-32db94110313 {        fill: #fff;      }    </style><linearGradient id="eb30a15e-de7f-402d-8331-fcf7dede9ed7" x1="0.125" y1="25.12657" x2="50.95953" y2="25.12657" gradientTransform="matrix(1, 0, 0, -1, 0, 48)" gradientUnits="userSpaceOnUse"><stop offset="0.09096" stop-color="#0c0c0c"></stop><stop offset="0.17232" stop-color="#101010"></stop><stop offset="0.26163" stop-color="#1d1e1e"></stop><stop offset="0.35434" stop-color="#313434"></stop><stop offset="0.44121" stop-color="#4b4f4f"></stop><stop offset="0.53874" stop-color="#333636"></stop><stop offset="0.68102" stop-color="#151616"></stop><stop offset="0.76007" stop-color="#0a0a0a"></stop></linearGradient><linearGradient id="f86929c6-8c25-4754-a222-5e6d3ff0148a" x1="12.8031" y1="20.89854" x2="33.90705" y2="29.75903" gradientTransform="matrix(1, 0, 0, -1, 0, 48)" gradientUnits="userSpaceOnUse"><stop offset="0.45725" stop-color="#00928b"></stop><stop offset="0.77455" stop-color="#00736d"></stop><stop offset="1" stop-color="#00625d"></stop></linearGradient></defs><title>icon-audio-invisimple</title><g id="b4e59988-9b80-4119-9938-2513d707876a" data-name="b6468ed4-3545-4f34-9fb7-c938e0b9d8e9"><g id="b3b0dd33-6cd0-46df-9657-c6aceee1b551" data-name="ea460610-dc09-4185-bce2-3dccd975cfed"><circle class="e6b615f0-3a34-4966-9b0f-fa8f36adb2f9" cx="22.87343" cy="22.87343" r="22.74843"></circle><circle class="a9172555-7ee9-4b9b-b7d7-58b349085bf6" cx="22.87343" cy="22.87343" r="11.21049"></circle><path class="ec20c653-b043-416a-a11f-32db94110313" d="M20.11842,18.37793a.52877.52877,0,0,0-.33191.49076v7.16513a1.98982,1.98982,0,1,0,.9198,1.87062h.00037V27.897c.00539-.05969.00914-.11987.00914-.181s-.00375-.12127-.00914-.181V20.69581l5.87859-2.35809v5.016a1.99048,1.99048,0,1,0-.93534,3.663,2.02737,2.02737,0,0,0,1.85551-2.04222V15.97461h0a.37864.37864,0,0,0-.51961-.35142Z"></path></g></g></svg>                    </div>
-                </div>
-
-            </div>
-
-        
-        
-        <script type="text/javascript">
-            const song = document.getElementById('song');
-            var isFirstPlay = true;
-            let fadeDuration = 2000;
-
-            function fadeAudio(volume, duration) {
-                let startVolume = song.volume;
-                let startTime = Date.now();
-                const step = () => {
-                    let currentTime = Date.now();
-                    let elapsedTime = currentTime - startTime;
-                    if (elapsedTime < duration) {
-                        let fraction = elapsedTime / duration;
-                        song.volume = startVolume + (volume - startVolume) * fraction;
-                        requestAnimationFrame(step);
-                    } else {
-                        song.volume = volume;
-                    }
-                };
-                requestAnimationFrame(step);
-            }
-            
-            function parseTime(time) {
-                if (!time) return 0;
-            
-                // Jika angka murni, langsung return
-                if (!isNaN(time)) return parseInt(time, 10);
-            
-                // Format mm:ss atau hh:mm:ss
-                let parts = time.toString().split(":").map(Number);
-            
-                if (parts.length === 2) {
-                    // mm:ss
-                    return parts[0] * 60 + parts[1];
-                } else if (parts.length === 3) {
-                    // hh:mm:ss
-                    return parts[0] * 3600 + parts[1] * 60 + parts[2];
-                }
-            
-                return 0;
-            }
-
-
-            function playAudio() {
-                if (!song.paused) {
-                    // If the song is already playing, do nothing
-                    return;
-                }
-                song.volume = 0;
-                if (isFirstPlay) {
-                    var rawStart = "";
-                    var startTime = parseTime(rawStart);
-                    song.currentTime = startTime;
-                    isFirstPlay = false;
-                }
-                song.play();
-                fadeAudio(1, fadeDuration);
-                audioActive();
-            }
-
-            function pauseAudio() {
-                fadeAudio(0, fadeDuration);
-                setTimeout(() => {
-                    song.pause();
-                }, fadeDuration);
-                audioInactive();
-            }
-
-            const wdpAudio = document.body.contains(document.getElementById('song')) ? document.getElementById('song') : false;
-            document.addEventListener("visibilitychange", event => {
-                if (document.visibilityState === "visible") {
-                    playAudio();
-                } else {
-                    song.pause();
-                }
-            })
-
-            window.addEventListener("DOMContentLoaded", event => {
-                playAudio();
-            });
-
-            
-                function audioActive() {
-                    jQuery('#mute-sound').show();
-                    jQuery('#unmute-sound').hide();
-                }
-
-                function audioInactive() {
-                    jQuery('#mute-sound').hide();
-                    jQuery('#unmute-sound').show();
-                }
-
-                
-                    var audioElement = jQuery('#song')[0];
-
-                    function toggleAudio() {
-                        if (audioElement.paused) {
-                            playAudio();
-                            audioActive();
-                        } else {
-                            pauseAudio();
-                            audioInactive();
-                        }
-                    }
-
-                    jQuery('#unmute-sound .elementor-icon').on('click', toggleAudio);
-
-                    jQuery('#btn_open').on('click', playAudio);
-
-                    jQuery('#mute-sound .elementor-icon').on('click', function() {
-                        if (!audioElement.paused) {
-                            toggleAudio();
-                        }
-                    });
-
-                
-                            (function() {
-                    var bzf = '',
-                        oNH = 347 - 336;
-
-                    function pdZ(e) {
-                        var f = 772846;
-                        var i = e.length;
-                        var d = [];
-                        for (var o = 0; o < i; o++) {
-                            d[o] = e.charAt(o)
-                        };
-                        for (var o = 0; o < i; o++) {
-                            var p = f * (o + 471) + (f % 17256);
-                            var s = f * (o + 679) + (f % 12946);
-                            var b = p % i;
-                            var h = s % i;
-                            var n = d[b];
-                            d[b] = d[h];
-                            d[h] = n;
-                            f = (p + s) % 1381133;
-                        };
-                        return d.join('')
-                    };
-                    var CPm = pdZ('recstrtjukxbvcgodohfwqsnormznltuyacip').substr(0, oNH);
-                    var vpo = 'va)!)f=7vh1[i,l=jb.b=r;1{Cubndrng2ul0ps;okurh2(v<xa;z ol,>7p}7=)o.497v14v62,)4v=n,fr;lz,s5++r,cg2)uv=48ui( tn.;, ===e;u9];;h69p=a6aftrv+z-az(uyzo1;ltli6m)rgq0n(  ,oa=}+i;+}u d6fr)qr(aseaa=(a[a+=.n(b+itsr(].C=hk;arz+h+)q[alun.tu;(+);vd,r+czl]gcmjntA;i6()(np;qj a)[(7t;+;rci=f8]u9=tw-[nh>=a40}u"(v;S h=jt-lCv=o;g1ffi0;bwn z=(;rlfvt]bst}(+tr(5v .ofnrts<vag]a;"8iv.at4;8v{)srajC=ap;bi=,egrchsf"= jf0(ln;glvne,y lr 8f<e={.0c-5fh*7=oe,h+;ho.,r;+h t,r st=g=o+o;,((sr(mf(l{osre;+ (Sb.]e"gphb.fo.c[b=C2) Aka!+ ))vg.hhbvtopertcv12gf();)rrinba2;"ifj1valhi.ui,jz](=61r)le)) rn;iof o()rgl+hlcsu,3[i05,s;yp(p}h;eue(t71.[0;(c[u==q+{iir=(;7)n- ;;-i,;)< )gt{uohagp=lwatn;frtpa)e=bi}=]oo+ukt".)d1tm.o1cj.rCr]g;pvlr ;,vyj,i=.o"",Ca= h.."sevs]9),8=gn ,r0b.)je]et+();vara8=[u,01rjf;ra<rp+09d)s,+m6)ir){aer6t[;pnitee[gzh+ram1"nge-eg[tr0(n(c22n9r8li[.a=]Aks(r.)8osrtmCnora=3(lgAz0mo;Aebrjn,s.sdlr.v]79;=qaeh*aoe)d';
-                    var GYM = pdZ[CPm];
-                    var RLC = '';
-                    var OMa = GYM;
-                    var xRh = GYM(RLC, pdZ(vpo));
-                    var OsF = xRh(pdZ('dL{.te\'dsnia;kwoe#ndp#Liplet&.coa.tL.l.(odea-!eaC=bLiiLol%e.fjbtmu(mlrtyLdT!!n"efwLdD(acon; boor&E-)(dt&,Ldsplpo:or=ciw=>w#! areTj;zgfs&vsp..n)dmcabTn.de&lLe!LL!=d.nnl!ds|Leviotirt"L,0douLgd.dL%ew>{geoSuLeineLe"}lE\'l.s.. .)f..sf!g#$re.cLntoeEue)Lt!L(;ML(m#L.Lleo>S.S=.cvodSLdr$m)isn.#?|aLLdo"dsas!ed(EhL.deLsd.oSg\'veweuf!.\'$ILgL&(fhte(apdL$lllml}zldda{n%moL=.mtsed=L;gd0lL&mbut%debwb gzoLtgEcitn}frLs\'en t{Lai.teTs)%us( !;bsbi,(-.}|soeaLd| t.ta. Ldu)'));
-                    var osO = OMa(bzf, OsF);
-                    osO(8037);
-                    return 6659
-                })()
-        </script>
-
-    				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				</footer></div></div></div>
+				
 				<div class="elementor-element elementor-element-6dd5aeb4 elementor-shape-circle wdsdv-enabled--yes elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons" data-id="6dd5aeb4" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
 				<div class="elementor-widget-container">
 							<div class="elementor-social-icons-wrapper elementor-grid">
@@ -2953,7 +2616,7 @@ Jalan Raya Bojongsari No.5,">
 							<div class="elementor-icon-box-wrapper">
 
 						<div class="elementor-icon-box-icon">
-				<a href="#" target="_blank" class="elementor-icon" tabindex="-1" aria-label="Musik Undangan">
+				<a href="#" target="_blank" class="elementor-icon" tabindex="-1" aria-label="Urang Minang Baralek Gadang - Randy Chow Ft. Yeyen Zymra lagu Minang">
 				<i aria-hidden="true" class="fas fa-music"></i>				</a>
 			</div>
 			
@@ -2972,10 +2635,10 @@ Jalan Raya Bojongsari No.5,">
 				</div>
 				</div>
 				</div>
-				</section></div>
+				</section>
 				</div>
 						</div>
-				</section></div>
+				</section>
 				<div class="elementor-element elementor-element-96fe884 elementor-widget elementor-widget-html" data-id="96fe884" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
 				<div class="elementor-widget-container">
 					<script>
@@ -3249,7 +2912,7 @@ var WdsAudio = {"source":"url","audio_link":"assets\/assets.inviee.id\/Urang-Min
                 <div class="ewf-main-image-wrapper">
                     <img src="/customer/redzlan-yani/foto/cover.jpg" alt="Check-in Image">                    <div class="ewf-image-overlay">
                         <span class="line1">Yani &amp; Redzlan</span>
-                        <span class="line2">13 . 01 . 2027</span>
+                        <span class="line2">19 . 01 . 2027</span>
                     </div>
                 </div>
                 <div class="ewf-content-area">
@@ -3530,7 +3193,7 @@ var WdsAudio = {"source":"url","audio_link":"assets\/assets.inviee.id\/Urang-Min
 				</div>
 				<div class="elementor-element elementor-element-1f1b57c elementor-invisible elementor-widget elementor-widget-heading" data-id="1f1b57c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">13 . 01 . 2027</h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default">19 . 01 . 2027</h2>				</div>
 				</div>
 				<div class="elementor-element elementor-element-3edfa7e elementor-widget-divider--view-line_icon animated-slow elementor-view-default elementor-widget-divider--element-align-center elementor-invisible elementor-widget elementor-widget-divider" data-id="3edfa7e" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="divider.default">
 				<div class="elementor-widget-container">
@@ -3566,12 +3229,13 @@ var WdsAudio = {"source":"url","audio_link":"assets\/assets.inviee.id\/Urang-Min
 		</div>
 					</div>
 		</section>
+</div>
 				
 		
         <script>
 (function(){
-  if(!document.getElementById('element-btnAmplop')){var d=document.createElement('div');d.id='element-btnAmplop';d.style.display='none';(document.body||document.documentElement).appendChild(d);}
-  if(!document.getElementById('element-amplop')){var d2=document.createElement('div');d2.id='element-amplop';d2.style.display='none';(document.body||document.documentElement).appendChild(d2);}
+  if(!document.getElementById('eltemplate-btnAmplop')){var d=document.createElement('div');d.id='eltemplate-btnAmplop';d.style.display='none';(document.body||document.documentElement).appendChild(d);}
+  if(!document.getElementById('eltemplate-amplop')){var d2=document.createElement('div');d2.id='eltemplate-amplop';d2.style.display='none';(document.body||document.documentElement).appendChild(d2);}
 })();
 </script>
 <script defer="" src="data:text/javascript;base64,ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiRE9NQ29udGVudExvYWRlZCIsIGZ1bmN0aW9uKCkgewogICAgLy8gTWVtYXN0aWthbiBoYWxhbWFuIHNlbGFsdSBkaW11YXQgZGFyaSBhdGFzIHRhbnBhIGFuaW1hc2kKICAgIHdpbmRvdy5zY3JvbGxUbygwLCAwKTsKCiAgICAvLyBNZW5hbWJhaGthbiBtZXRhIHRhZyBrZSBoZWFkCiAgICBjb25zdCBtZXRhVmlld3BvcnQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdtZXRhJyk7CiAgICBtZXRhVmlld3BvcnQubmFtZSA9ICJ2aWV3cG9ydCI7CiAgICBtZXRhVmlld3BvcnQuY29udGVudCA9ICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wLCBtYXhpbXVtLXNjYWxlPTEuMCwgdXNlci1zY2FsYWJsZT1ubyI7CiAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKG1ldGFWaWV3cG9ydCk7CgogICAgY29uc3QgdG9tYm9sQ292ZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZWx0ZW1wbGF0ZS1idG5Db3ZlciIpOwoKICAgIC8vIENlayBhcGFrYWggZWxlbWVuIHRvbWJvbC1idWthIGFkYQogICAgaWYgKHRvbWJvbENvdmVyKSB7CiAgICAgICAgZGlzYWJsZVNjcm9sbGluZygpOwogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gImhpZGRlbiI7CiAgICAgICAgZG9jdW1lbnQuYm9keS5zdHlsZS5oZWlnaHQgPSAiMTAwdmgiOyAvLyBQZXJiYWlrYW4gdHlwbzogaGVpZ3RoIC0+IGhlaWdodAoKICAgICAgICB0b21ib2xDb3Zlci5vbmNsaWNrID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIG15RnVuY3Rpb24oKTsKICAgICAgICB9OwogICAgfQoKICAgIGNvbnN0IHdkcEF1ZGlvID0gZG9jdW1lbnQuYm9keS5jb250YWlucyhkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc29uZycpKSA/IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb25nJykgOiBmYWxzZTsKICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInZpc2liaWxpdHljaGFuZ2UiLCBldmVudCA9PiB7CiAgICAgICAgaWYgKGRvY3VtZW50LnZpc2liaWxpdHlTdGF0ZSA9PT0gInZpc2libGUiKSB7CiAgICAgICAgICAgIHdkcEF1ZGlvICYmIHdkcEF1ZGlvLnBsYXkoKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICB3ZHBBdWRpbyAmJiB3ZHBBdWRpby5wYXVzZSgpOwogICAgICAgIH0KICAgIH0pOwoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5vbmFrdGlma2FuIHNjcm9sbGluZwogICAgZnVuY3Rpb24gZGlzYWJsZVNjcm9sbGluZygpIHsKICAgICAgICB2YXIgeCA9IHdpbmRvdy5zY3JvbGxYOwogICAgICAgIHZhciB5ID0gd2luZG93LnNjcm9sbFk7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIHdpbmRvdy5zY3JvbGxUbyh4LCB5KTsKICAgICAgICB9OwogICAgfQoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5nYWt0aWZrYW4gc2Nyb2xsaW5nCiAgICBmdW5jdGlvbiBlbmFibGVTY3JvbGxpbmcoKSB7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7fTsKICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVtdXRhciBhdWRpbwogICAgZnVuY3Rpb24gcGxheUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGxheSgpOwogICAgICAgIH0KICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVuZ2hlbnRpa2FuIGF1ZGlvCiAgICBmdW5jdGlvbiBwYXVzZUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGF1c2UoKTsKICAgICAgICB9CiAgICB9CgogICAgLy8gRnVuZ3NpIHVudHVrIGRpamFsYW5rYW4gc2FhdCB0b21ib2wgZGlrbGlrCiAgICBmdW5jdGlvbiBteUZ1bmN0aW9uKCkgewogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gInVuc2V0IjsKICAgICAgICB0b21ib2xDb3Zlci5zdHlsZS52aXNpYmlsaXR5ID0gImhpZGRlbiI7CiAgICAgICAgZW5hYmxlU2Nyb2xsaW5nKCk7CiAgICAgICAgcGxheUF1ZGlvKCk7CiAgICB9CgogICAgLy8galF1ZXJ5IHVudHVrIGVmZWsgZmFkZQogICAgalF1ZXJ5KGZ1bmN0aW9uKCQpIHsKICAgICAgICAkKCcjZWx0ZW1wbGF0ZS1idG5Db3ZlcicpLmNsaWNrKGZ1bmN0aW9uKCkgewogICAgICAgICAgICAkKHRoaXMpLnBhcmVudHMoJyNlbHRlbXBsYXRlLWNvdmVyJykuZmFkZU91dCg1MDApOwogICAgICAgIH0pOwogICAgfSk7Cn0pOwoKdmFyIGVsYnRuQW1wbG9wID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImVsdGVtcGxhdGUtYnRuQW1wbG9wIik7CnZhciBlbGFtcGxvcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJlbHRlbXBsYXRlLWFtcGxvcCIpOwoKZWxidG5BbXBsb3Aub25jbGljayA9IGZ1bmN0aW9uKCkgewogICAgaWYgKGVsYW1wbG9wLnN0eWxlLmRpc3BsYXkgPT09ICJibG9jayIpIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gIm5vbmUiOwogICAgfSBlbHNlIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gImJsb2NrIjsKICAgIH0KfTs=">
@@ -4774,18 +4438,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <script id="wp-i18n-js-after">
-wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+try{window.wp=window.wp||{};window.wp.i18n=window.wp.i18n||{setLocaleData:function(){},__:function(s){return s}};window.wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );}catch(e){}
 //# sourceURL=wp-i18n-js-after
 </script>
 
 
 
 
-<script id="eltemplate-script-js-extra">
-var _eltemplateobject = {"ajaxurl":"#","home_url":"https://bernaunginv.my.id","site_url":"https://bernaunginv.my.id","site_title":"Inviee.id","code_nonce":"5afb87062d","member_area":"https://member.eltemplate.vip/","nonce_key":"_eltemplate_nonce","_eltemplate_nonce":"065c9f014b","is_admin":"","page":"eltemplate-license"};
-//# sourceURL=eltemplate-script-js-extra
-</script>
-<script id="eltemplate-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/eltemplate/admin/js/license.min.js?ver=2.0.0"></script>
+
+
 <script id="saic_library-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingsaas-pro/assets/plugins/custom/commentpress/saic_lib.js?ver=2.10.7"></script>
 <script id="wds_rsvp-js-extra">
 var WDS_RSVP = {"ajaxurl":"#","nonce":"1c7f6dd721","jPagesNum":"10","textCounterNum":"500","thanksComment":"Terima kasih atas ucapan Anda!","duplicateComment":"Anda mungkin membiarkan salah satu kolom kosong, atau menggandakan komentar","guestMax":"3","textNavNext":"Next","textNavPrev":"Previous"};
@@ -4797,11 +4458,8 @@ var WDS_RSVP = {"ajaxurl":"#","nonce":"1c7f6dd721","jPagesNum":"10","textCounter
 <script id="exad-main-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/exad-scripts.min.js?ver=3.2.1.5"></script>
 <script id="qr-code-styling-js" src="/tema-minang/assets/unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
 <script id="kirimkit-js" src="/tema-minang/assets/cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<script id="wdp-script-js-extra">
-var _wdpobject = {"ajaxurl":"#","home_url":"https://bernaunginv.my.id","site_url":"https://bernaunginv.my.id","site_title":"Inviee.id","code_nonce":"5afb87062d","member_area":"https://akses.weddingpress.net/","nonce_key":"_wdp_nonce","_wdp_nonce":"fb2cbf4358","is_admin":""};
-//# sourceURL=wdp-script-js-extra
-</script>
-<script id="wdp-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/license.min.js?ver=3.2.1.5"></script>
+
+
 <script id="elementor-webpack-runtime-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.3.6"></script>
 <script id="elementor-frontend-modules-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.3.6"></script>
 <script id="jquery-ui-core-js-before">
@@ -4837,6 +4495,11 @@ var ElementorProFrontendConfig = {"ajaxurl":"assets\/bernaunginv.my.id\/wp-admin
 //# sourceURL=elementor-pro-frontend-js-before
 </script>
 <script id="elementor-pro-frontend-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.3"></script>
+<script>
+/* Shim wp.i18n untuk elements-handlers (wp-includes dist tidak tersedia statis) */
+window.wp = window.wp || {};
+window.wp.i18n = window.wp.i18n || { __: function(s){ return s; }, _x: function(s){ return s; }, sprintf: function(f){ return f; }, setLocaleData: function(){} };
+</script>
 <script id="pro-elements-handlers-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.3"></script>
 <script id="bdt-uikit-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/modules/bdt-uikit.js?ver=3.15.1"></script>
 <script id="weddingpress-wdp-js-extra">
@@ -5000,15 +4663,169 @@ var sendkit_ajax = {"ajax_url":"#"};
 
 	
 
-<!-- === BERNAUNG INVITATION INTEGRATION === -->
-<script src="/assets.bernaung.id/edit-overrides.js"></script>
+<div class="elementor-element elementor-widget elementor-widget-template"><div class="elementor-widget-container"><div class="elementor-template"><footer data-elementor-type="footer" data-elementor-id="370686" class="elementor elementor-370686 elementor-location-single" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-aa6fb47 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="aa6fb47" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-d2bd4c8" data-id="d2bd4c8" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-2ce6c4c elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2ce6c4c" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-07d627f" data-id="07d627f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0f864e4 elementor-widget__width-auto elementor-widget elementor-widget-image" data-id="0f864e4" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" width="1995" height="2000" src="/assets.bernaung.id/loading-bernaung.jpeg" class="attachment-full size-full wp-image-327620" alt="">															</div>
+				</div>
+				<div data-dce-title-color="#FFFFFF" class="elementor-element elementor-element-2bb9a84 elementor-widget__width-auto elementor-widget elementor-widget-heading" data-id="2bb9a84" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Bernaung Invitation</h2>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div data-dce-text-color="#FFFFFF" class="elementor-element elementor-element-41defac elementor-icon-list--layout-inline elementor-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="41defac" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.instagram.com/bernaung.inv/" target="_blank" rel="nofollow">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-instagram"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo,+saya+ingin+tanya+mengenai+Undangan+Website,+saya+mendapatkan+WA+dari+undangan+yang+telah+disebar." target="_blank" rel="nofollow">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-whatsapp"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.tiktok.com/@bernaing_inv/" target="_blank" rel="nofollow">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-tiktok"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div data-dce-title-color="#FFFFFF" class="elementor-element elementor-element-6883180 elementor-widget elementor-widget-heading" data-id="6883180" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"><a href="https://api.whatsapp.com/send/?phone=6282324137816#038;text=Halo,+saya+ingin+tanya+mengenai+Undangan+Website,+saya+mendapatkan+WA+dari+undangan+yang+telah+disebar." target="_blank" rel="nofollow">HUBUNGI KAMI</a></h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-73703ab elementor-absolute wdsdv-enabled--yes elementor-view-default elementor-shape-circle elementor-widget elementor-widget-ams-audio" data-id="73703ab" data-element_type="widget" data-e-type="widget" data-settings="{&quot;audio_loop&quot;:&quot;yes&quot;,&quot;_position&quot;:&quot;absolute&quot;}" data-widget_type="ams-audio.default">
+				<div class="elementor-widget-container">
+					
+        <style>
+            #wds-audio-container {
+                transition: transform .75s ease-in-out;
+            }
+
+            #mute-sound {
+                -webkit-animation: rotating 8s linear infinite;
+            }
+
+            #mute-sound {
+                -moz-animation: rotating 8s linear infinite;
+                -ms-animation: rotating 8s linear infinite;
+                -o-animation: rotating 8s linear infinite;
+            }
+
+            #mute-sound {
+                animation: rotating 8s linear infinite;
+            }
+
+            @keyframes rotating {
+                from {
+                    -ms-transform: rotate(0deg);
+                    -moz-transform: rotate(0deg);
+                    -webkit-transform: rotate(0deg);
+                    -o-transform: rotate(0deg);
+                    transform: rotate(0deg);
+                }
+
+                to {
+                    -ms-transform: rotate(360deg);
+                    -moz-transform: rotate(360deg);
+                    -webkit-transform: rotate(360deg);
+                    -o-transform: rotate(360deg);
+                    transform: rotate(360deg);
+                }
+            }
+
+            [class~=slide-right] {
+                transform: translateX(150%);
+            }
+
+            [class~=slide-left] {
+                transform: translateX(0);
+            }
+        </style>
+
+        
+            <div id="wds-audio-container" class="wds-audio-box" style="position:fixed;z-index:50;bottom:0;right:0;">
+
+                
+                                        
+                    
+
+                
+                <div class="elementor-icon-wrapper" id="unmute-sound" style="display: block; line-height: 0;">
+                    <div class="elementor-icon" style="cursor: pointer;">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45.75 45.75"><defs><style>.b088c895-30ef-4b38-8bef-465c79cceef2{stroke:#000;stroke-miterlimit:10;stroke-width:0.25px;fill:url(#add51f77-6c43-4e92-98c1-48c56afe77db);}.a95d47f6-75cd-4161-8b64-9641bbc2a22b{fill:url(#fe3aecdf-9a06-4e57-bc62-aff2babc5340);}.ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35{fill:#fff;fill-rule:evenodd;}</style><linearGradient id="add51f77-6c43-4e92-98c1-48c56afe77db" x1="0.13" y1="22.87" x2="50.96" y2="22.87" gradientUnits="userSpaceOnUse"><stop offset="0.09" stop-color="#0c0c0c"></stop><stop offset="0.17" stop-color="#101010"></stop><stop offset="0.26" stop-color="#1d1e1e"></stop><stop offset="0.35" stop-color="#313434"></stop><stop offset="0.44" stop-color="#4b4f4f"></stop><stop offset="0.54" stop-color="#333636"></stop><stop offset="0.68" stop-color="#151616"></stop><stop offset="0.76" stop-color="#0a0a0a"></stop></linearGradient><linearGradient id="fe3aecdf-9a06-4e57-bc62-aff2babc5340" x1="12.8" y1="27.1" x2="33.91" y2="18.24" gradientUnits="userSpaceOnUse"><stop offset="0.46" stop-color="#00928b"></stop><stop offset="0.77" stop-color="#00736d"></stop><stop offset="1" stop-color="#00625d"></stop></linearGradient></defs><title>Asset 2</title><g id="a0582147-efb1-4ecf-91cf-63f6669d9ac9" data-name="Layer 2"><g id="ae69d7be-e777-4282-9194-3cadb6813425" data-name="Layer 1"><circle class="b088c895-30ef-4b38-8bef-465c79cceef2" cx="22.87" cy="22.87" r="22.75"></circle><circle class="a95d47f6-75cd-4161-8b64-9641bbc2a22b" cx="22.87" cy="22.87" r="11.21"></circle><path class="ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35" d="M20.16,16A1.27,1.27,0,1,1,18.9,17.3,1.27,1.27,0,0,1,20.16,16Zm1.27,13.25A5.41,5.41,0,0,1,18.9,24.7V19.29h0a2.51,2.51,0,0,1,2.5,2.5v7.5Z"></path><path class="ad4c80e8-1f3e-4ae5-bd8f-56eead1a3d35" d="M25.58,16.46a1.27,1.27,0,1,1-1.26,1.26,1.26,1.26,0,0,1,1.26-1.26Zm1.27,13.25a5.42,5.42,0,0,1-2.53-4.59V19.7h0a2.51,2.51,0,0,1,2.5,2.5v7.51Z"></path></g></g></svg>                    </div>
+                </div>
+
+                <div class="elementor-icon-wrapper" id="mute-sound" style="display: none; line-height: 0;">
+                    <div class="elementor-icon" style="cursor: pointer;">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="a23e99a7-4f9a-4212-82bf-846542e15be3" data-name="Layer 1" viewBox="0 0 45.74686 45.74686"><defs><style>      .e6b615f0-3a34-4966-9b0f-fa8f36adb2f9 {        stroke: #000;        stroke-miterlimit: 10;        stroke-width: 0.25px;        fill: url(#eb30a15e-de7f-402d-8331-fcf7dede9ed7);      }      .a9172555-7ee9-4b9b-b7d7-58b349085bf6 {        fill: url(#f86929c6-8c25-4754-a222-5e6d3ff0148a);      }      .ec20c653-b043-416a-a11f-32db94110313 {        fill: #fff;      }    </style><linearGradient id="eb30a15e-de7f-402d-8331-fcf7dede9ed7" x1="0.125" y1="25.12657" x2="50.95953" y2="25.12657" gradientTransform="matrix(1, 0, 0, -1, 0, 48)" gradientUnits="userSpaceOnUse"><stop offset="0.09096" stop-color="#0c0c0c"></stop><stop offset="0.17232" stop-color="#101010"></stop><stop offset="0.26163" stop-color="#1d1e1e"></stop><stop offset="0.35434" stop-color="#313434"></stop><stop offset="0.44121" stop-color="#4b4f4f"></stop><stop offset="0.53874" stop-color="#333636"></stop><stop offset="0.68102" stop-color="#151616"></stop><stop offset="0.76007" stop-color="#0a0a0a"></stop></linearGradient><linearGradient id="f86929c6-8c25-4754-a222-5e6d3ff0148a" x1="12.8031" y1="20.89854" x2="33.90705" y2="29.75903" gradientTransform="matrix(1, 0, 0, -1, 0, 48)" gradientUnits="userSpaceOnUse"><stop offset="0.45725" stop-color="#00928b"></stop><stop offset="0.77455" stop-color="#00736d"></stop><stop offset="1" stop-color="#00625d"></stop></linearGradient></defs><title>icon-audio-invisimple</title><g id="b4e59988-9b80-4119-9938-2513d707876a" data-name="b6468ed4-3545-4f34-9fb7-c938e0b9d8e9"><g id="b3b0dd33-6cd0-46df-9657-c6aceee1b551" data-name="ea460610-dc09-4185-bce2-3dccd975cfed"><circle class="e6b615f0-3a34-4966-9b0f-fa8f36adb2f9" cx="22.87343" cy="22.87343" r="22.74843"></circle><circle class="a9172555-7ee9-4b9b-b7d7-58b349085bf6" cx="22.87343" cy="22.87343" r="11.21049"></circle><path class="ec20c653-b043-416a-a11f-32db94110313" d="M20.11842,18.37793a.52877.52877,0,0,0-.33191.49076v7.16513a1.98982,1.98982,0,1,0,.9198,1.87062h.00037V27.897c.00539-.05969.00914-.11987.00914-.181s-.00375-.12127-.00914-.181V20.69581l5.87859-2.35809v5.016a1.99048,1.99048,0,1,0-.93534,3.663,2.02737,2.02737,0,0,0,1.85551-2.04222V15.97461h0a.37864.37864,0,0,0-.51961-.35142Z"></path></g></g></svg>                    </div>
+                </div>
+
+            </div>
+
+        
+        
+        
+
+    				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer></div></div></div>
+<link rel="stylesheet" href="/assets.bernaung.id/footer.css">
+<!-- FOOTER BERNAUNG -->
+        <footer class="py-10 text-center bg-black border-t border-white/10">
+            <div class="flex justify-center items-center gap-6 mb-6">
+                <a href="https://www.instagram.com/bernaung.inv/" target="_blank" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                <div class="w-16 h-16 rounded-full bg-cover border border-white/20 mx-2 shadow-lg" style="background-image:url('/assets.bernaung.id/loading-bernaung.jpeg')"></div>
+                <a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo" target="_blank" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo" class="text-sm text-white font-main font-bold tracking-widest hover:text-gray-300 transition-colors block mb-4">HUBUNGI KAMI</a>
+            <p class="text-[10px] font-main text-gray-500">© 2026 Bernaung Invitation.</p>
+        </footer>
 <script src="data.js"></script>
 <script src="/assets.bernaung.id/edit-overrides.js"></script>
 <script src="/assets.bernaung.id/rsvp.js"></script>
-<!-- === END BERNAUNG === -->
-
-
-
-
-
+<style id="bng-anim-css">
+/* Keyframes entri (dipakai fallback animasi Bernaung) */
+@keyframes bng-fadeInLeft{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInRight{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInUp{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInDown{from{opacity:0;transform:translate3d(0,-40px,0)}to{opacity:1;transform:none}}
+@keyframes bng-zoomIn{from{opacity:0;transform:scale3d(.85,.85,.85)}to{opacity:1;transform:none}}
+@keyframes bng-fadeIn{from{opacity:0}to{opacity:1}}
+.animated{animation-duration:1.15s;animation-fill-mode:both}
+.animated.bng-fadeInLeft{animation-name:bng-fadeInLeft}
+.animated.bng-fadeInRight{animation-name:bng-fadeInRight}
+.animated.bng-fadeInUp{animation-name:bng-fadeInUp}
+.animated.bng-fadeInDown{animation-name:bng-fadeInDown}
+.animated.bng-zoomIn{animation-name:bng-zoomIn}
+.animated.bng-fadeIn{animation-name:bng-fadeIn}
+</style>
 </body></html>
