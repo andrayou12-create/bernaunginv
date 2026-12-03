@@ -1157,7 +1157,6 @@ window.__ADMIN_JS_V2 = true;
        doesn't have these classes, so we add a CSS rule to make all columns
        100% width on mobile. This is standard Elementor responsive behavior. */
     html = html.replace('</head>',
-<<<<<<< HEAD
       '<style id="bng-fix">' +
       '[data-widget_type="ewf-barcode.default"]{display:none !important}' +
       '#wdp-wa-form-147090{display:none !important}' +
@@ -1187,14 +1186,6 @@ window.__ADMIN_JS_V2 = true;
       }
     });
     
-=======
-      '<style id="bng-hide-qr-wa">' +
-      '[data-widget_type="ewf-barcode.default"]{display:none !important;}' +
-      '#wdp-wa-form-147090,.wdp-wa-form{display:none !important;}' +
-      '@media(max-width:767px){.elementor-column{width:100% !important}}' +
-      '</style></head>');
-
->>>>>>> adec2b0c36e700ab45b49d8fda1d880911dd45d8
     /* RSVP URL (semua tema; no-op bila tidak ada) */
     if (data.values.rsvpUrl && /^https:\/\/script\.google\.com\/macros\/s\//.test(data.values.rsvpUrl)) {
       html = html.replace(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+/g, data.values.rsvpUrl);
