@@ -56,7 +56,13 @@
       }
     }
   ],
-  "imageEdits": [],
+  "imageEdits": [
+    {
+      "sel": "[data-id=\"6e0f2432\"] div:nth-child(1) > img:nth-child(1)",
+      "val": "/customer/redzlan-yani/foto/edit-1796410975578.jpg",
+      "attr": "src"
+    }
+  ],
   "hiddenSections": [
     "[data-id=\"516504c0\"]",
     "[data-id=\"7c61ead0\"]",
@@ -64,5 +70,5 @@
     "[data-id=\"2540b4d\"]"
   ],
   "music": null,
-  "updatedAt": "2026-12-04T19:00:38.981Z"
+  "updatedAt": "2026-12-04T19:03:00.403Z"
 }
