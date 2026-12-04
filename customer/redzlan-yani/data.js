@@ -31,11 +31,12 @@ window.BERNAUNG_DATA = {
   },
   "gift": [
     {
-      "bank": "",
+      "bank": "BCA",
       "nomor": "7112121237",
       "atasNama": "Redzlan Malindo"
     },
     {
+       "bank": "BCA"
       "nomor": "7112125160",
       "atasNama": "Sri Handayani"
     },
@@ -49,10 +50,10 @@ window.BERNAUNG_DATA = {
     "alamat": ""
   },
   "rsvp": {
-    "mode": "demo",
+    "mode": "sheet",
     "wa": "",
     "appscript": "https://script.google.com/macros/s/DISABLED/exec",
-    "sheet": "",
-    "hide": true
+    "sheet": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/dev",
+    "hide": false
   }
 };
