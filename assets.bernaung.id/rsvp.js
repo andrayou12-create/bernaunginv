@@ -130,7 +130,11 @@
     }
 
     /* ------- Sumber cadangan: baca langsung spreadsheet (gviz publik) -------
-       Urutan tab yang dicoba: tab bernama slug customer -> tab "RSVP" -> gid. */
+       v24: customer dengan slug HANYA membaca tab miliknya sendiri (tab
+       bernama slug). Tidak jatuh ke tab "RSVP" umum atau gid — supaya
+       ucapan customer lain (mis. data nasirin-mila di tab pertama)
+       TIDAK tampil di undangan customer yang salah. Tanpa slug
+       (pratinjau tema) tetap membaca tab "RSVP" umum / gid. */
     function renderItems(rows) {
       list.innerHTML = '';
       rows.slice(0, 50).forEach(function (it) { list.appendChild(card(it)); });
@@ -167,9 +171,13 @@
       if (!m) { emptyList(); return; }
       var gidMatch = SHEET_URL.match(/[#&?]gid=([0-9]+)/);
       var tries = [];
-      if (SLUG) tries.push('sheet=' + encodeURIComponent(SLUG));
-      tries.push('sheet=' + encodeURIComponent('RSVP'));
-      if (gidMatch) tries.push('gid=' + gidMatch[1]);
+      if (SLUG) {
+        /* hanya tab milik customer ini */
+        tries.push('sheet=' + encodeURIComponent(SLUG));
+      } else {
+        tries.push('sheet=' + encodeURIComponent('RSVP'));
+        if (gidMatch) tries.push('gid=' + gidMatch[1]);
+      }
       var i = 0;
       (function next() {
         if (i >= tries.length) { emptyList(); return; }
@@ -209,13 +217,20 @@
       }
       fetch(API + '?action=list' + (SLUG ? '&slug=' + encodeURIComponent(SLUG) : '')).then(function (r) { return r.text(); }).then(function (txt) {
         var j = null;
-        try { j = JSON.parse(txt); } catch (e) { /* script lama balas teks biasa */ }
-        if (!j || j.status !== 'success' || !j.data || !j.data.length) {
-          if (SHEET_URL) { loadFromSheet(); return; }
+        try { j = JSON.parse(txt); } catch (e) { /* script lama balas teks biasa / halaman login Google */ }
+        if (j && j.status === 'success') {
+          if (j.data && j.data.length) { renderItems(j.data); return; }
+          /* API menjawab sukses dengan tab kosong -> tab benar-benar kosong,
+             tidak perlu baca spreadsheet lagi. */
           emptyList();
           return;
         }
-        renderItems(j.data);
+        /* Respons non-JSON (halaman login Google / script lama) atau status
+           error -> coba baca langsung spreadsheet. v24 AMAN: loadFromSheet
+           hanya membaca tab slug customer ini, tab customer lain tidak
+           pernah disentuh. */
+        if (SHEET_URL) { loadFromSheet(); return; }
+        emptyList();
       }).catch(function () {
         if (SHEET_URL) { loadFromSheet(); return; }
         list.innerHTML = '<div class="bng-empty">Daftar ucapan belum tersedia.</div>';
@@ -273,27 +288,59 @@
         var j = null;
         try { j = JSON.parse(txt); } catch (e) {
           /* Respons bukan JSON (halaman login/error Google — izin Apps Script
-             belum "Anyone" atau URL masih /dev). Tampilkan pesan JUJUR,
-             jangan sukses palsu. */
-          if (SHEET_URL) { loadFromSheet(); return; }
+             belum "Anyone", URL masih /dev, atau deployment lama). Pesan JUJUR
+             dengan langkah perbaikan, jangan sukses palsu. */
           btn.disabled = false;
-          note.textContent = 'Ucapan BELUM terkirim: server RSVP belum aktif ' +
-            '(izin Apps Script belum publik). Coba lagi nanti atau ' +
-            'sampaikan ucapan via WhatsApp ya.';
+          note.textContent = 'Ucapan BELUM terkirim: server RSVP belum melayani umum. ' +
+            'Di spreadsheet pusat: Extensions > Apps Script > Deploy > Manage ' +
+            'deployments > deployment ini: Execute as = Me, Who has access = ' +
+            'ANYONE, lalu klik Deploy. Tes cepat: buka URL /exec di jendela ' +
+            'incognito — harus tampil teks status, bukan halaman login Google.';
+          if (SHEET_URL) loadFromSheet();
           return;
         }
         btn.disabled = false;
-        if (!j || j.status !== 'error') {
-          note.textContent = 'Terima kasih! Ucapan Anda sudah terkirim.';
-          root.querySelector('#bng-nama').value = '';
-          root.querySelector('#bng-ucapan').value = '';
-          loadList();
-        } else {
-          note.textContent = (j && j.message) || 'Gagal mengirim, coba lagi.';
+        if (j && j.status === 'error') {
+          var m = j.message || 'Gagal mengirim, coba lagi.';
+          if (/getActiveSpreadsheet|Cannot read properties of null/i.test(m)) {
+            m += ' — Script harus dipasang dari spreadsheet pusat ' +
+              '(buka spreadsheet > Extensions > Apps Script), bukan project ' +
+              'Apps Script terpisah.';
+          }
+          note.textContent = m;
+          return;
         }
+        note.textContent = 'Terima kasih! Ucapan Anda sudah terkirim.';
+        root.querySelector('#bng-nama').value = '';
+        root.querySelector('#bng-ucapan').value = '';
+        loadList();
       }).catch(function () {
+        /* fetch gagal total: biasanya CORS — Google menjawab halaman login
+           (izin belum "Anyone") sehingga respons diblokir browser. Cek dulu
+           apakah server bisa dihubungi, supaya pesannya akurat. */
         btn.disabled = false;
-        note.textContent = 'Gagal mengirim, periksa koneksi lalu coba lagi.';
+        fetch(API + '?action=list' + (SLUG ? '&slug=' + encodeURIComponent(SLUG) : ''))
+          .then(function (r) { return r.text(); })
+          .then(function (t) {
+            var okApi = false;
+            try {
+              var jj = JSON.parse(t);
+              okApi = !!(jj && (jj.status === 'success' || jj.status === 'error'));
+            } catch (e) { okApi = false; }
+            if (okApi) {
+              note.textContent = 'Gagal mengirim, periksa koneksi lalu coba lagi.';
+            } else {
+              note.textContent = 'Ucapan BELUM terkirim: izin Apps Script belum terbuka ' +
+                '(bukan masalah koneksi). Di spreadsheet pusat: Extensions > Apps ' +
+                'Script > Deploy > Manage deployments > deployment URL ini: ' +
+                'Execute as = Me, Who has access = ANYONE, klik Deploy. ' +
+                'Tes cepat: buka URL /exec di jendela incognito — harus tampil ' +
+                'teks status, bukan halaman login Google.';
+            }
+          })
+          .catch(function () {
+            note.textContent = 'Gagal mengirim, periksa koneksi lalu coba lagi.';
+          });
       });
     });
 

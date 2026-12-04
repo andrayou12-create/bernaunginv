@@ -1,4 +1,9 @@
 window.__ADMIN_JS_V2 = true;
+window.__BNG_ADMIN_VERSION = 'v24';
+try {
+  var __bver = document.getElementById('adminVer');
+  if (__bver) __bver.textContent = window.__BNG_ADMIN_VERSION;
+} catch (e) { /* badge tidak ada — panel lama */ }
 /* ============================================================
    BERNAUNG INVITATION — admin.js
    ------------------------------------------------------------
@@ -1434,10 +1439,32 @@ window.__ADMIN_JS_V2 = true;
     /* validasi RSVP (metode WhatsApp sudah dihapus — hanya Spreadsheet / demo).
        v22 AUTO-SPREADSHEET: bila mode sheet dan URL kosong, pakai URL pusat
        dari Pengaturan TANPA konfirmasi — keinginan admin: RSVP selalu
-       spreadsheet otomatis. Konfirmasi hanya bila URL pusat juga kosong. */
+       spreadsheet otomatis. Konfirmasi hanya bila URL pusat juga kosong.
+       v24 PERISAI: customer lama yang tercatat "sheet" TIDAK BOLEH turun ke
+       demo/hide hanya karena form/katalog bermasalah. Bila mode form bukan
+       sheet, cek dulu data.js customer (sumber kebenaran); kalau di sana
+       mode sheet dengan URL Apps Script nyata, pakai nilai itu kembali. */
+    var prevRsvp = null;
+    try {
+      var djsTxt = await fetchThemeFile('customer/' + data.slug + '/data.js');
+      var prevData = parseDataJS(djsTxt);
+      if (prevData) prevRsvp = prevData.rsvp || null;
+    } catch (e) { /* customer baru / data.js belum ada — abaikan */ }
+    var prevSheetOk = !!(prevRsvp && prevRsvp.mode === 'sheet' &&
+      /^https:\/\/script\.google\.com\/macros\/s\//.test(String(prevRsvp.appscript || '')) &&
+      String(prevRsvp.appscript || '').indexOf('DISABLED') === -1);
+    if (data.rsvpMode !== 'sheet' && prevSheetOk) {
+      data.rsvpMode = 'sheet';
+      data.values.rsvpUrl = prevRsvp.appscript;
+      if (!data.sheet && prevRsvp.sheet) data.sheet = prevRsvp.sheet;
+      var modeElFix = $('c_rsvpMode');
+      if (modeElFix) modeElFix.value = 'sheet';
+      toast('RSVP customer ini dipulihkan ke Google Spreadsheet dari data.js — mode demo diabaikan.');
+    }
     if (data.rsvpMode === 'sheet') {
       if (!data.values.rsvpUrl) {
         var centerUrl = String(S.settings.rsvpCenter || '').trim();
+        if (!centerUrl && prevSheetOk) centerUrl = prevRsvp.appscript;
         if (centerUrl) {
           data.values.rsvpUrl = centerUrl;
         } else {
