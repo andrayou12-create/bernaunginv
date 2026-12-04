@@ -703,6 +703,23 @@ try {
       var whole = lower === findNorm;
       var at = lower.indexOf(findNorm);
       if (at === -1) return 0;
+      /* BNG v26 FIX: tolak kecocokan yang "menyatu" karena GABUNGAN teks
+         beberapa anak blok. buildNormMap menyisipkan spasi sintetis
+         (node === null, bukan <br>) pada batas elemen blok (h2/p/div), jadi
+         hero bertumpuk demo — <h2>Yunita</h2> <h2>&</h2> <h2>Riyan</h2> —
+         terbaca "Yunita & Riyan" pada elemen INDUKNYA. Rule heroNames lalu
+         men-splice induk tersebut: teks pengganti ditulis ke heading PERTAMA
+         dan heading kedua-ketiga DIKOSONGKAN — desain bertumpuk tema rusak,
+         nama pasangan tampak terdouble di halaman customer. Kini rentang
+         yang memuat spasi sintetis batas-blok ditolak; frasa hanya boleh
+         diganti bila seluruh karakternya ada dalam blok yang sama (atau
+         melintasi <br>, yang memang bagian dari satu paragraf). */
+      var crossBlock = false;
+      for (var si = at; si < at + findNorm.length; si++) {
+        var sg = mm.segs[si];
+        if (sg && sg.node === null && !sg.br) { crossBlock = true; break; }
+      }
+      if (crossBlock) return 0;
       /* frasa murni angka: tolak kecocokan di tengah deretan digit lain
          (mis. "12345678" di dalam "081234567890") supaya nomor kado/rekening
          tidak saling merusak. Juga tolak bagian bilangan desimal
