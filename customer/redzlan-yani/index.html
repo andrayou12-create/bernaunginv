@@ -308,14 +308,20 @@ window.addEventListener("unhandledrejection",function(e){
    Gift Registry, rekening, Kirim Kado, section penutup, kartu cover:
    tanpa override -> background desain tema asli dari post-79781.css,
    persis referensi temuwaktu. */
-/* Inisial Y | R rapat di tengah seperti tema referensi (semua viewport) */
+/* v22: inisial Y | R di cover — jarak sedang, selaras dengan rasa layout
+   "We Found Love" (Yani ... Redzlan): tidak rapat menempel pemisah,
+   tidak pula berjauhan ke pinggir. Y & R tetap satu grup di tengah. */
 .elementor-79781 .elementor-element-5b501de > .elementor-container{justify-content:center !important;}
 .elementor-79781 .elementor-element-4c8d0e02,
 .elementor-79781 .elementor-element-7c7081d6,
 .elementor-79781 .elementor-element-4778367e{width:auto !important;flex:0 0 auto !important;}
+.elementor-79781 .elementor-element-5bbacfd .elementor-heading-title{margin-right:34px !important;}
+.elementor-79781 .elementor-element-906d14c .elementor-heading-title{margin-left:34px !important;}
 @media(max-width:767px){
   .elementor-element-4c8d0e02,.elementor-element-7c7081d6,.elementor-element-4778367e{width:auto !important;flex:0 0 auto !important}
   .elementor-element-5b501de > .elementor-container{justify-content:center !important}
+  .elementor-element-5bbacfd .elementor-heading-title{margin-right:24px !important}
+  .elementor-element-906d14c .elementor-heading-title{margin-left:24px !important}
 }
 /* Foto customer dipakai di slot foto mempelai, Our Gallery, love story, dan kartu QR */
 /* === BNG v21: FOOTER BERNAUNG (satu-satunya footer) ===
@@ -324,11 +330,15 @@ window.addEventListener("unhandledrejection",function(e){
    footer.py-10 (brand Bernaung):
    - latar MERAH TEMA #5D0505 (menggantikan hitam), teks kontrasnya dinaikkan;
    - PC/tablet: kotak footer HANYA di strip kanan (margin-left 70%/60%, sama
-     dengan kolom konten tema 2346671d) dan z-index 9998 (sama dengan kolom
-     konten) — footer tampil jelas di ujung bawah scroll namun KOTAKNYA
-     tidak pernah masuk/menutup panel statis kiri;
-   - mobile: full width normal (footer tetap aktif di tampilan mobile). */
-footer.py-10{background-color:#5D0505 !important;}
+     dengan kolom konten tema 2346671d) — footer tampil jelas di ujung bawah
+     scroll namun KOTAKNYA tidak pernah masuk/menutup panel statis kiri;
+   - v22 PERBAIKAN MOBILE: kolom tema memakai position:relative + z-index
+     9998 (elementor-element-2346671d), sehingga di MOBILE footer lama
+     (position:static, z-index auto) TERTUTUP section penutup — footer
+     "tidak muncul di handphone". Kini position:relative + z-index 9998
+     berlaku di SEMUA viewport (dasar), jadi footer selalu terlihat:
+     mobile full width + PC/tablet tetap strip kanan. */
+footer.py-10{background-color:#5D0505 !important;position:relative !important;z-index:9998 !important;}
 footer.py-10.border-t{border-top-color:rgba(255,255,255,.14) !important;}
 footer.py-10 .text-gray-500{color:rgba(255,255,255,.78) !important;}
 footer.py-10 .text-gray-400{color:rgba(255,255,255,.88) !important;}
@@ -336,13 +346,13 @@ footer.py-10 .hover\:text-white:hover{color:#fff !important;}
 footer.py-10 .hover\:text-gray-300:hover{color:rgba(255,255,255,.95) !important;}
 /* ikon TikTok (FA6 Brands lokal dari footer.css) */
 footer.py-10 .fa-tiktok::before{content:"\e07b";}
-/* PC: kotak footer = strip kanan saja (70%), di atas layer gate */
+/* PC: kotak footer = strip kanan saja (70%), sejajar kolom konten */
 @media(min-width:1025px){
-  footer.py-10{margin-left:70% !important;padding-left:0 !important;position:relative !important;z-index:9998 !important;}
+  footer.py-10{margin-left:70% !important;padding-left:0 !important;}
 }
 /* Tablet: strip kanan 40% (kolom kiri gate = 60%) */
 @media(min-width:768px) and (max-width:1024px){
-  footer.py-10{margin-left:60% !important;padding-left:0 !important;position:relative !important;z-index:9998 !important;}
+  footer.py-10{margin-left:60% !important;padding-left:0 !important;}
 }
 /* sela antara section penutup dan footer menyatu dengan merah footer */
 body{background:#5D0505;}

@@ -2314,6 +2314,14 @@
           "f": "0987654321"
         },
         {
+          "k": "gift1Logo",
+          "f": "assets/app.inviee.id/wp-content/uploads/2023/03/BCA.png"
+        },
+        {
+          "k": "gift2Logo",
+          "f": "assets/app.inviee.id/wp-content/uploads/2023/03/bni.png"
+        },
+        {
           "k": "fotoBride",
           "f": "assets/hi.inviee.id/wp-content/uploads/jet-form-builder/2130c1eb94bf7767173970321cca0a89/2025/02/Minang-1-cpw.webp"
         },
@@ -2492,6 +2500,10 @@
           ],
           "selector": "[id^=\"wdp-wa-form-\"]"
         }
+      ],
+      "initialSlots": [
+        "5bbacfd",
+        "906d14c"
       ]
     }
   }

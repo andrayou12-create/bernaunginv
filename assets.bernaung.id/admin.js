@@ -446,12 +446,26 @@ window.__ADMIN_JS_V2 = true;
     $(id).addEventListener('input', function () { this._manual = true; });
   });
 
-  /* toggle tampilan form RSVP sesuai metode (hanya Spreadsheet / tanpa RSVP) */
+  /* toggle tampilan form RSVP sesuai metode (hanya Spreadsheet / tanpa RSVP).
+     v22 AUTO-SPREADSHEET: bila mode sheet dan kolom URL masih kosong, isi
+     OTOMATIS dari Pengaturan (URL Apps Script + Link Spreadsheet pusat) —
+     admin tidak perlu menempel URL per customer. */
   function updateRsvpFields() {
-    var m = $('c_rsvpMode').value;
-    $('sheetFields').style.display = (m === 'sheet') ? '' : 'none';
+    var modeEl = $('c_rsvpMode');
+    if (modeEl && !modeEl.value) modeEl.value = 'sheet';
+    var m = modeEl ? modeEl.value : 'sheet';
+    var sf = $('sheetFields');
+    if (sf) sf.style.display = (m === 'sheet') ? '' : 'none';
+    if (m === 'sheet') {
+      var center = String(S.settings.rsvpCenter || '').trim();
+      var ap = $('c_appscript');
+      if (ap && !ap.value.trim() && center) ap.value = center;
+      var sh = $('c_sheet');
+      var centerSheet = String(S.settings.rsvpSheet || '').trim();
+      if (sh && !sh.value.trim() && centerSheet) sh.value = centerSheet;
+    }
   }
-  $('c_rsvpMode').addEventListener('change', updateRsvpFields);
+  if ($('c_rsvpMode') && $('c_rsvpMode').addEventListener) $('c_rsvpMode').addEventListener('change', updateRsvpFields);
   updateRsvpFields();
 
   /* ================= LOVE STORY DINAMIS ================= */
@@ -788,6 +802,39 @@ window.__ADMIN_JS_V2 = true;
     return base + 'T010000Z%2F' + next + 'T010000Z';
   }
 
+  /* v22: peta nama bank -> logo lokal (folder assets.bernaung.id/bank/).
+     Dipakai untuk mengisi logo amplop digital otomatis dari nama bank. */
+  var BANK_LOGOS = {
+    'BCA': '/assets.bernaung.id/bank/BCA.png',
+    'BRI': '/assets.bernaung.id/bank/bri.svg',
+    'BNI': '/assets.bernaung.id/bank/bni.svg',
+    'MANDIRI': '/assets.bernaung.id/bank/mandiri.svg',
+    'BSI': '/assets.bernaung.id/bank/bsi.svg',
+    'CIMB NIAGA': '/assets.bernaung.id/bank/cimb.svg',
+    'CIMB': '/assets.bernaung.id/bank/cimb.svg',
+    'DANAMON': '/assets.bernaung.id/bank/danamon.svg',
+    'PERMATA': '/assets.bernaung.id/bank/permata.svg',
+    'PANIN': '/assets.bernaung.id/bank/panin.svg',
+    'UOB': '/assets.bernaung.id/bank/uob.svg',
+    'MAYBANK': '/assets.bernaung.id/bank/maybank.svg',
+    'JAGO': '/assets.bernaung.id/bank/jago.svg',
+    'JENIUS': '/assets.bernaung.id/bank/jenius.svg',
+    'SEABANK': '/assets.bernaung.id/bank/seabank.svg',
+    'SINARMAS': '/assets.bernaung.id/bank/sinarmas.svg',
+    'BJB': '/assets.bernaung.id/bank/bjb.svg',
+    'DANA': '/assets.bernaung.id/bank/dana.svg',
+    'GOPAY': '/assets.bernaung.id/bank/gopay.svg',
+    'OVO': '/assets.bernaung.id/bank/ovo.svg',
+    'LINKAJA': '/assets.bernaung.id/bank/linkaja.svg',
+    'SHOPEEPAY': '/assets.bernaung.id/bank/shopeepay.svg',
+    'QRIS': '/assets.bernaung.id/bank/qris.svg'
+  };
+  /* nama bank dari path logo (untuk data.js gift[].bank) */
+  function bankOfLogo(p) {
+    var m = /\/bank\/([A-Za-z0-9]+)\.(?:svg|png|jpe?g|webp)$/i.exec(String(p || ''));
+    return m ? m[1].toUpperCase() : '';
+  }
+
   function collectCustomerData() {
     var v = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
     var vals = {
@@ -812,9 +859,27 @@ window.__ADMIN_JS_V2 = true;
       dividerImage: v('c_dividerImage'),
       storyPhoto1: v('c_storyPhoto1'), storyPhoto2: v('c_storyPhoto2'), storyPhoto3: v('c_storyPhoto3'),
       slideshowPhoto1: v('c_slideshowPhoto1'), slideshowPhoto2: v('c_slideshowPhoto2'),
-      sectionBackground: v('c_sectionBackground'), closingPhoto: v('c_closingPhoto')
+      sectionBackground: v('c_sectionBackground'), closingPhoto: v('c_closingPhoto'),
+      gift1Logo: v('c_gift1Logo'), gift2Logo: v('c_gift2Logo'), gift3Logo: v('c_gift3Logo')
     };
     /* metode RSVP WhatsApp sudah dihapus — data.wa tidak lagi dipakai */
+
+    /* v22: inisial cover (Y | R) otomatis dari nama panggilan — dipakai
+       tema yang punya "initialSlots" di theme-map.json (mis. tema-minang). */
+    vals.heroInitial1 = (vals.brideNick || '').trim().charAt(0).toUpperCase();
+    vals.heroInitial2 = (vals.groomNick || '').trim().charAt(0).toUpperCase();
+
+    /* v22: logo bank otomatis dari nama bank bila kolom logo kosong —
+       memakai logo lokal assets.bernaung.id/bank/ supaya amplop digital
+       tidak berhenti di logo demo tema saat regenerate. */
+    ['1', '2', '3'].forEach(function (n) {
+      var bank = vals['gift' + n + 'Bank'] || '';
+      var logo = vals['gift' + n + 'Logo'] || '';
+      if (!logo && bank) {
+        var key = String(bank).trim().toUpperCase();
+        if (BANK_LOGOS[key]) vals['gift' + n + 'Logo'] = BANK_LOGOS[key];
+      }
+    });
 
     /* komposisi otomatis "Putra/Putri dari ..." bila kolom orang tua terisi
        tetapi frasa gabungan tema kosong — supaya bagian detail pengantin
@@ -1132,7 +1197,21 @@ window.__ADMIN_JS_V2 = true;
         report.ok.push({ k: r.k, find: fval + ' @' + attrName, n: 1 });
       });
     });
-    /* --- PASS 1.5: sembunyikan bagian opsional yang tidak diisi --- */
+    /* --- PASS 1.5: slot inisial berdasarkan data-id (theme-map "initialSlots") ---
+       Inisial satu huruf (Y | R) TIDAK aman dipetakan lewat frasa teks
+       (huruf yang sama muncul di banyak kata). Maka tema minang mendeklarasi
+       initialSlots: ["5bbacfd","906d14c"] — widget heading tersebut diganti
+       langsung dengan heroInitial1/heroInitial2 (huruf pertama nama panggilan). */
+    (themeCfg.initialSlots || []).forEach(function (did, i) {
+      var val = data.values['heroInitial' + (i + 1)] || '';
+      if (!val) return;
+      var el = dom.querySelector('[data-id="' + did + '"] h1, [data-id="' + did + '"] h2, [data-id="' + did + '"] p, [data-id="' + did + '"]');
+      if (el) {
+        el.textContent = val;
+        report.ok.push({ k: 'heroInitial' + (i + 1), find: '[data-id=' + did + ']', n: 1 });
+      }
+    });
+    /* --- PASS 1.5b: sembunyikan bagian opsional yang tidak diisi --- */
     applyHideRules(dom, themeCfg, data);
     html = '<!DOCTYPE html>\n' + dom.documentElement.outerHTML;
 
@@ -1290,6 +1369,11 @@ window.__ADMIN_JS_V2 = true;
       function (m0, attr, q2, d, s) {
         var path = (d !== undefined) ? d : s;
         if (/^(https?:|\/|#|data:|javascript:|mailto:|tel:)/i.test(path)) return m0;
+        /* v22: data.js JANGAN dipindah ke folder tema — tag ini wajib tetap
+           relatif agar memuat data customer (/customer/<slug>/data.js).
+           Sebelumnya tag ini ikut diremap ke /<tema>/data.js (404) sehingga
+           RSVP membaca data demo/kosong -> widget RSVP hilang. */
+        if (path === 'data.js') return m0;
         return attr + '="/' + theme + '/' + path + '"';
       });
     html = html.replace(/url\(\s*'([^']+)'\s*\)/g, function (m0, path) {
@@ -1305,7 +1389,7 @@ window.__ADMIN_JS_V2 = true;
 
   function buildDataJS(data) {
     var vals = data.values;
-    var mode = data.rsvpMode || 'demo';
+    var mode = data.rsvpMode || 'sheet'; /* v22: default spreadsheet (auto) */
     var js = 'window.BERNAUNG_DATA = ' + JSON.stringify({
       slug: data.slug,
       tema: data.theme,
@@ -1320,11 +1404,14 @@ window.__ADMIN_JS_V2 = true;
                    alamat: vals.resAddress || '', gmaps: vals.resMaps || '' },
         alamat: vals.address, gmaps: vals.gmaps
       },
-      gift: [
-        { bank: vals.gift1Bank || '', nomor: vals.gift1Number, atasNama: vals.gift1Name },
-        { nomor: vals.gift2Number, atasNama: vals.gift2Name },
-        { nomor: vals.gift3Number }
-      ],
+      gift: (function () {
+        var g = [
+          { bank: vals.gift1Bank || bankOfLogo(vals.gift1Logo), nomor: vals.gift1Number, atasNama: vals.gift1Name },
+          { bank: bankOfLogo(vals.gift2Logo), nomor: vals.gift2Number, atasNama: vals.gift2Name }
+        ];
+        if (String(vals.gift3Number || '').trim()) g.push({ nomor: vals.gift3Number });
+        return g;
+      })(),
       kado: { nama: vals.kadoName, hp: vals.kadoPhone, alamat: vals.kadoAddress },
       rsvp: { mode: mode, wa: '', appscript: vals.rsvpUrl, sheet: data.sheet, hide: mode !== 'sheet' }
     }, null, 2) + ';\n';
@@ -1344,11 +1431,19 @@ window.__ADMIN_JS_V2 = true;
     var exists = S.catalog.customers.some(function (c) { return c.slug === data.slug; });
     if (exists && !S.editingCustomer) { toast('Slug sudah dipakai customer lain.'); return; }
     if (!data.values.groomNick && !data.values.brideNick) { toast('Isi minimal nama mempelai.'); return; }
-    /* validasi RSVP (metode WhatsApp sudah dihapus — hanya Spreadsheet / demo) */
+    /* validasi RSVP (metode WhatsApp sudah dihapus — hanya Spreadsheet / demo).
+       v22 AUTO-SPREADSHEET: bila mode sheet dan URL kosong, pakai URL pusat
+       dari Pengaturan TANPA konfirmasi — keinginan admin: RSVP selalu
+       spreadsheet otomatis. Konfirmasi hanya bila URL pusat juga kosong. */
     if (data.rsvpMode === 'sheet') {
       if (!data.values.rsvpUrl) {
-        if (!confirm('URL Apps Script kosong — RSVP customer akan NONAKTIF. Lanjutkan?')) return;
-        data.values.rsvpUrl = 'https://script.google.com/macros/s/DISABLED/exec';
+        var centerUrl = String(S.settings.rsvpCenter || '').trim();
+        if (centerUrl) {
+          data.values.rsvpUrl = centerUrl;
+        } else {
+          if (!confirm('URL Apps Script kosong — RSVP customer akan NONAKTIF. Lanjutkan?')) return;
+          data.values.rsvpUrl = 'https://script.google.com/macros/s/DISABLED/exec';
+        }
       }
     } else {
       data.values.rsvpUrl = 'https://script.google.com/macros/s/DISABLED/exec';
@@ -1638,6 +1733,7 @@ window.__ADMIN_JS_V2 = true;
       var digits = s.replace(/^no\. ?hp :?/i, '').replace(/\D/g, '');
       return digits.length >= 8 && digits.length <= 16;
     }
+    if (/^gift\dLogo$/.test(k)) return /^(https?:|\/|data:)/.test(s) || /\.(png|svg|jpe?g|webp)$/i.test(s);
     if (k === 'address' || k === 'kadoAddress' || k === 'akadPlace' || k === 'resPlace' ||
         k === 'akadAddress' || k === 'resAddress') {
       return s.length <= 220 && !/akad nikah|resepsi|pukul|google maps/i.test(s);
@@ -1764,7 +1860,7 @@ window.__ADMIN_JS_V2 = true;
       rules.forEach(function (m) {
         var f = String(m.f || '');
         if (!f || m.k === 'rsvpUrl' || m.k === 'title') return;
-        if (/^foto/.test(m.k)) {
+        if (/^foto/.test(m.k) || /Logo$/.test(m.k)) {
           var c1 = attrCandidateFor(f);
           if (c1) {
             var ce1 = resolveCustomerEl(cd, c1.el);
@@ -1937,6 +2033,33 @@ window.__ADMIN_JS_V2 = true;
     });
   }, 0);
 
+  /* v22: baca RSVP langsung dari data.js customer (paling akurat) lalu isi
+     form. Katalog lama sering membawa mode 'demo' + URL DISABLED akibat bug
+     panel versi lama (kolom RSVP hilang) — data.js adalah sumber kebenaran. */
+  async function rsvpBackfillFromDataJS(c) {
+    try {
+      var djs = await fetchThemeFile('customer/' + c.slug + '/data.js');
+      var D = parseDataJS(djs);
+      if (!D || !D.rsvp) return;
+      var ap = String(D.rsvp.appscript || '');
+      var modeEl = $('c_rsvpMode');
+      if (ap && ap.indexOf('DISABLED') === -1 && ap.indexOf('__BERNAUNG_WA__') === -1) {
+        if ($('c_appscript') && !$('c_appscript').value.trim()) $('c_appscript').value = ap;
+        if (modeEl) modeEl.value = 'sheet';
+      }
+      if ($('c_sheet') && !$('c_sheet').value.trim() && D.rsvp.sheet) $('c_sheet').value = D.rsvp.sheet;
+      /* v22: logo bank juga diambil dari data.js (gift[].bank) supaya
+         regenerate tidak mengembalikan logo ke bawaan demo tema. */
+      (D.gift || []).slice(0, 3).forEach(function (g, gi) {
+        var el = $('c_gift' + (gi + 1) + 'Logo');
+        if (!el || el.value.trim()) return;
+        var key = String(g.bank || '').trim().toUpperCase();
+        if (key && BANK_LOGOS[key]) el.value = BANK_LOGOS[key];
+      });
+      updateRsvpFields();
+    } catch (e) { /* data.js tidak ada / belum terisi — biarkan form */ }
+  }
+
   function editCustomer(i) {
     var c = S.catalog.customers[i];
     S.editingCustomer = c.slug;
@@ -1952,8 +2075,13 @@ window.__ADMIN_JS_V2 = true;
     sel.value = c.theme;
     updateGalleryHint();
     var v = c.values || {};
-    var rsvpMode = (c.rsvp && c.rsvp.mode) || 'demo';
+    var rsvpMode = (c.rsvp && c.rsvp.mode) || 'sheet'; /* v22: default spreadsheet (auto) */
     if (rsvpMode === 'wa') rsvpMode = 'sheet'; /* metode WhatsApp sudah dihapus */
+    /* v22 AUTO-SPREADSHEET: katalog lama yang tercatat 'demo' (efek bug panel
+       lama — kolom RSVP hilang sehingga mode tercatat demo + hide true)
+       dinaikkan OTOMATIS ke 'sheet'. Admin tetap bisa memilih "Tanpa RSVP
+       (demo)" manual di form bila benar-benar mau. */
+    if (rsvpMode === 'demo') rsvpMode = 'sheet';
     var hasValues = v && (v.groomNick || v.brideNick || v.akadDayDate || v.resDayDate || v.heroNames);
     fillCustomerForm(v, {
       fotoGallery: c.fotoGallery,
@@ -1981,6 +2109,7 @@ window.__ADMIN_JS_V2 = true;
     }
     if (hasValues) {
       toast('Mengedit "' + c.slug + '" — data sudah dimuat. Ubah bagian yang salah, lalu klik BUAT UNDANGAN.', true);
+      rsvpBackfillFromDataJS(c); /* v22: URL RSVP terbaru langsung dari data.js */
     } else {
       /* customer lama tanpa data values -> muat otomatis dari halamannya */
       if (!v.heroNames && c.name) $('c_heroNames').value = c.name;
@@ -1995,8 +2124,10 @@ window.__ADMIN_JS_V2 = true;
           musicUrl: musicUrl || ''
         };
         fillCustomerForm(v, ctx);
-        $('c_rsvpMode').value = rsvpMode;
+        /* v22: bila URL RSVP ditemukan di halaman/data.js, mode pasti sheet */
+        $('c_rsvpMode').value = (rsvpUrl && rsvpUrl.indexOf('DISABLED') === -1) ? 'sheet' : rsvpMode;
         updateRsvpFields();
+        rsvpBackfillFromDataJS(c);
       });
     }
   }
@@ -2140,7 +2271,9 @@ window.__ADMIN_JS_V2 = true;
     S.settings.branch = $('s_branch').value.trim() || 'main';
     S.settings.token = $('s_token').value.trim();
     S.settings.rsvpCenter = $('s_rsvpCenter').value.trim();
+    if ($('s_rsvpSheet')) S.settings.rsvpSheet = $('s_rsvpSheet').value.trim();
     saveSettingsLocal();
+    updateRsvpFields(); /* v22: isi ulang kolom RSVP form dari pengaturan terbaru */
     renderModeBadge();
     toast('Pengaturan disimpan di browser ini.');
   });
@@ -3161,6 +3294,7 @@ window.__ADMIN_JS_V2 = true;
     $('s_branch').value = S.settings.branch || 'main';
     $('s_token').value = S.settings.token || '';
     $('s_rsvpCenter').value = S.settings.rsvpCenter || '';
+    if ($('s_rsvpSheet')) $('s_rsvpSheet').value = S.settings.rsvpSheet || '';
     renderModeBadge();
 
     busy(true, 'MEMUAT DATA...');

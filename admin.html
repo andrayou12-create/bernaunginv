@@ -251,6 +251,7 @@
       <div class="card">
         <h2>BUAT UNDANGAN CUSTOMER BARU</h2>
         <p class="desc">Pilih tema, isi detail acara, lalu klik <b>Buat Undangan</b>. Form kini berbentuk langkah yang bisa dilipat — wajib diisi hanya <b>1&#8211;4</b>; bagian lain (foto, amplop, love story, musik, dsb.) opsional dan tinggal dibuka saat perlu. Sistem akan menyalin tema, mengganti seluruh data demo dengan data customer, menautkan RSVP pusat otomatis (tanpa isi URL per customer), dan mencatatnya ke daftar customer dalam <b>satu commit</b>.</p>
+        <div id="custMini" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px"></div>
 
         <details class="acc" open>
           <summary><span class="no">1</span><span class="ttl">IDENTITAS UNDANGAN</span><span class="tag">wajib</span><span class="chev">&#9654;</span></summary>
@@ -268,8 +269,9 @@
               </select>
               <div class="hint">Memfilter daftar tema sesuai jenis undangan yang diinginkan customer.</div>
             </div>
-            <div><label class="f">Nama Pasangan (hero)</label><input class="f" id="c_heroNames" placeholder="Budi &amp; Sari"><div class="hint">Otomatis terisi dari nama panggilan mempelai pria &amp; wanita — tidak perlu mengisi manual. Sekaligus menjadi <b>Judul Situs</b> (tab browser) dan nama customer.</div></div>
+            <div><label class="f">Nama Pasangan (hero)</label><input class="f" id="c_heroNames" placeholder="Budi &amp; Sari"><div class="hint">Otomatis terisi dari nama panggilan mempelai pria &amp; wanita — tidak perlu mengisi manual.</div></div>
           </div>
+          <div style="margin-top:10px"><label class="f">Judul Situs (tab browser — opsional)</label><input class="f" id="c_title" placeholder="Kosongkan = sama dengan Nama Pasangan (hero)"></div>
           </div>
         </details>
 
@@ -284,6 +286,7 @@
             <div><label class="f">Nama Ayah</label><input class="f" id="c_brideFather" placeholder="Bapak Budi"></div>
             <div><label class="f">Nama Ibu</label><input class="f" id="c_brideMother" placeholder="Ibu Sari"></div>
           </div>
+          <div style="margin-top:10px"><label class="f">Teks Orang Tua Gabungan (opsional — tema tertentu)</label><input class="f" id="c_brideParents" placeholder="Bapak Budi &amp; Ibu Sari"><div class="hint">Kosongkan = disusun otomatis dari Nama Ayah &amp; Ibu di atas.</div></div>
           <div class="hint" style="margin-top:6px">Cukup diisi sekali — teks &ldquo;Putri dari Bapak ... dan Ibu ...&rdquo; untuk semua jenis tema disusun otomatis dari nama ayah &amp; ibu di atas.</div>
           <div style="margin-top:10px">
             <div><label class="f">Instagram (tanpa @)</label><input class="f" id="c_brideIg" placeholder="instagram_wanita"></div>
@@ -302,6 +305,7 @@
             <div><label class="f">Nama Ayah</label><input class="f" id="c_groomFather" placeholder="Bapak Andi"></div>
             <div><label class="f">Nama Ibu</label><input class="f" id="c_groomMother" placeholder="Ibu Rina"></div>
           </div>
+          <div style="margin-top:10px"><label class="f">Teks Orang Tua Gabungan (opsional — tema tertentu)</label><input class="f" id="c_groomParents" placeholder="Bapak Andi &amp; Ibu Rina"><div class="hint">Kosongkan = disusun otomatis dari Nama Ayah &amp; Ibu di atas.</div></div>
           <div class="hint" style="margin-top:6px">Cukup diisi sekali — teks &ldquo;Putra dari Bapak ... dan Ibu ...&rdquo; untuk semua jenis tema disusun otomatis dari nama ayah &amp; ibu di atas.</div>
           <div style="margin-top:10px">
             <div><label class="f">Instagram (tanpa @)</label><input class="f" id="c_groomIg" placeholder="instagram_pria"></div>
@@ -359,12 +363,29 @@
             <div><label class="f">Foto Mempelai Wanita</label><input class="f" id="c_fotoBride" placeholder="URL atau kosongkan"><input type="file" id="c_fotoBrideFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
           </div>
           <div class="grid2" style="margin-top:10px">
-            <div><label class="f">Foto Slideshow Save The Date 1</label><input class="f" id="c_slideshowPhoto1" placeholder="URL atau kosongkan"></div>
-            <div><label class="f">Foto Slideshow Save The Date 2</label><input class="f" id="c_slideshowPhoto2" placeholder="URL atau kosongkan"></div>
+            <div><label class="f">Foto Pembatas / Dekor (di bawah QS. Ar-Rum)</label><input class="f" id="c_dividerImage" placeholder="URL atau kosongkan"><input type="file" id="c_dividerImageFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            <div style="display:flex;align-items:flex-end"><div class="hint">Foto dekorasi/pembatas yang tampil di bawah kutipan QS. Ar-Rum: 21 dan di section penutup. Kosongkan = pakai bunga default tema.</div></div>
           </div>
-          <div class="grid2" style="margin-top:10px">
-            <div><label class="f">Background &quot;We Found Love&quot;</label><input class="f" id="c_sectionBackground" placeholder="URL atau kosongkan"></div>
-            <div><label class="f">Foto Section Penutup</label><input class="f" id="c_closingPhoto" placeholder="URL atau kosongkan"></div>
+          <div style="margin-top:10px">
+            <label class="f">Foto Cerita (Our Story — 3 slot)</label>
+            <div class="grid3" style="margin-top:6px">
+              <div><input class="f" id="c_storyPhoto1" placeholder="Story 1 URL"><input type="file" id="c_storyPhoto1File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><input class="f" id="c_storyPhoto2" placeholder="Story 2 URL"><input type="file" id="c_storyPhoto2File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><input class="f" id="c_storyPhoto3" placeholder="Story 3 URL"><input type="file" id="c_storyPhoto3File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            </div>
+            <div class="hint" style="margin-top:6px">3 foto untuk section Our Story (Perkenalan, Lamaran, Pernikahan). Kosongkan = pakai foto demo tema.</div>
+          </div>
+          <div style="margin-top:10px">
+            <label class="f">Foto Background Tambahan (tema Minang — 4 slot)</label>
+            <div class="grid2" style="margin-top:6px">
+              <div><label class="f" style="font-size:12px">Slideshow Save The Date 1</label><input class="f" id="c_slideshowPhoto1" placeholder="URL atau kosongkan"><input type="file" id="c_slideshowPhoto1File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><label class="f" style="font-size:12px">Slideshow Save The Date 2</label><input class="f" id="c_slideshowPhoto2" placeholder="URL atau kosongkan"><input type="file" id="c_slideshowPhoto2File" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            </div>
+            <div class="grid2" style="margin-top:6px">
+              <div><label class="f" style="font-size:12px">Background &ldquo;We Found Love&rdquo;</label><input class="f" id="c_sectionBackground" placeholder="URL atau kosongkan"><input type="file" id="c_sectionBackgroundFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+              <div><label class="f" style="font-size:12px">Foto Section Penutup</label><input class="f" id="c_closingPhoto" placeholder="URL atau kosongkan"><input type="file" id="c_closingPhotoFile" accept="image/*" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            </div>
+            <div class="hint" style="margin-top:6px">Foto background untuk tema Minang: slideshow Save The Date (2 foto bergantian), background section &ldquo;We Found Love&rdquo;, dan foto section penutup. Kosongkan = pakai foto demo tema.</div>
           </div>
           <div style="margin-top:10px">
             <label class="f">Foto Galeri (satu URL per baris, sesuai jumlah slot tema)</label>
@@ -430,6 +451,35 @@
             </div>
           </div>
           <div class="hint">Urutan prioritas: <b>Unggah</b> &gt; <b>URL</b> &gt; <b>Pilihan lagu tersedia</b>.</div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">9</span><span class="ttl">RSVP &amp; SPREADSHEET</span><span class="tag">otomatis</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <div><label class="f">Metode RSVP</label>
+            <select class="f" id="c_rsvpMode">
+              <option value="sheet" selected>Google Spreadsheet (otomatis — rekomendasi)</option>
+              <option value="demo">Tanpa RSVP (demo)</option>
+            </select>
+            <div class="hint">Mode <b>Google Spreadsheet</b>: ucapan tamu tersimpan otomatis di Spreadsheet RSVP pusat (1 tab per customer). URL di bawah terisi OTOMATIS dari tab Pengaturan — kosongkan dan biarkan sistem mengisi bila Anda ingin selalu memakai URL pusat.</div>
+          </div>
+          <div id="sheetFields" style="margin-top:10px">
+            <div class="grid2">
+              <div><label class="f">URL Apps Script (berakhiran /exec)</label><input class="f" id="c_appscript" placeholder="https://script.google.com/macros/s/AKfyc.../exec"></div>
+              <div><label class="f">Link Google Spreadsheet (opsional — untuk tombol Lihat RSVP)</label><input class="f" id="c_sheet" placeholder="https://docs.google.com/spreadsheets/..."></div>
+            </div>
+            <div class="hint">Kedua kolom diisi otomatis dari Pengaturan (RSVP Pusat) bila kosong. Isi manual hanya bila customer memakai spreadsheet sendiri.</div>
+          </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="no">10</span><span class="ttl">PENGGANTIAN TAMBAHAN</span><span class="tag">opsional</span><span class="chev">&#9654;</span></summary>
+          <div class="acc-body">
+          <p class="desc">Untuk teks demo tema yang tidak ada di form lain. Satu baris = satu penggantian, format: <code>teks demo di tema | teks baru</code>. Frasa harus ditulis persis seperti di tema.</p>
+          <textarea class="f" id="c_extra" placeholder="#uNITEdwithRIYAN | #yanzlan&#10;- Ibu Sri Wahyuni Anindita | - Keluarga Besar Budi" style="min-height:96px;font-family:monospace"></textarea>
+          <div class="hint">Contoh: mengganti hashtag demo dan nama Turut Mengundang. Cek laporan &quot;LAPORAN PENGGANTIAN DATA&quot; setelah membuat undangan — frasa yang &quot;Tidak ditemukan&quot; berarti salah tulis.</div>
           </div>
         </details>
 
@@ -767,6 +817,6 @@
 
 <script src="/assets.bernaung.id/admin-auth.js"></script>
 <script src="/assets.bernaung.id/bng-xlsx.js"></script>
-<script src="/assets.bernaung.id/admin.js?v=17"></script>
+<script src="/assets.bernaung.id/admin.js?v=22"></script>
 </body>
 </html>
