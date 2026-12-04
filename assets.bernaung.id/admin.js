@@ -1206,11 +1206,33 @@ try {
        Inisial satu huruf (Y | R) TIDAK aman dipetakan lewat frasa teks
        (huruf yang sama muncul di banyak kata). Maka tema minang mendeklarasi
        initialSlots: ["5bbacfd","906d14c"] — widget heading tersebut diganti
-       langsung dengan heroInitial1/heroInitial2 (huruf pertama nama panggilan). */
+       langsung dengan heroInitial1/heroInitial2 (huruf pertama nama panggilan).
+
+       BNG v25 FIX: querySelector() lama ('[data-id] h1, [data-id] h2, ...,
+       [data-id]') mengembalikan elemen PERTAMA dalam urutan dokumen, dan
+       widget div SELALU mendahului anak-anaknya sendiri — jadi yang dipilih
+       justru widget div-nya. textContent pada widget div menghapus seluruh
+       isi <div class="elementor-widget-container"><h2 class="elementor-
+       heading-title">Y</h2></div> dan menggantinya teks telanjang "Y" —
+       font-size 65px + margin 34px (CSS v22) tidak pernah cocok lagi,
+       inisial jadi KECIL dan BERDEMPET setelah simpan dari panel admin.
+       Kini elemen heading DI DALAM widget dipilih lebih dulu (satu-satu,
+       bukan daftar koma), dan fallback pun turun ke elemen terdalam. */
     (themeCfg.initialSlots || []).forEach(function (did, i) {
       var val = data.values['heroInitial' + (i + 1)] || '';
       if (!val) return;
-      var el = dom.querySelector('[data-id="' + did + '"] h1, [data-id="' + did + '"] h2, [data-id="' + did + '"] p, [data-id="' + did + '"]');
+      var scope = '[data-id="' + did + '"]';
+      var el = dom.querySelector(scope + ' .elementor-heading-title') ||
+               dom.querySelector(scope + ' h1') ||
+               dom.querySelector(scope + ' h2') ||
+               dom.querySelector(scope + ' p');
+      if (!el) {
+        /* fallback: turuni rantai anak tunggal sampai elemen terdalam agar
+           markup container/heading tidak ikut terhapus */
+        var w0 = dom.querySelector(scope), cur = w0;
+        while (cur && cur.firstElementChild && cur.children.length === 1) cur = cur.firstElementChild;
+        el = (cur && cur !== w0) ? cur : w0;
+      }
       if (el) {
         el.textContent = val;
         report.ok.push({ k: 'heroInitial' + (i + 1), find: '[data-id=' + did + ']', n: 1 });
@@ -1250,26 +1272,79 @@ try {
     /* URL-encoded variant per rule dipindah ke PASS 0 (sebelum DOM). */
 
 
-    /* --- SPECIAL: Hide QR code widget, WhatsApp gift form, + mobile responsive ---
-       QR code widget and WA form are removed per user request.
-       Mobile responsive: Elementor WordPress normally adds elementor-sm-100
-       class to columns via PHP backend for mobile full-width. Our static HTML
-       doesn't have these classes, so we add a CSS rule to make all columns
-       100% width on mobile. This is standard Elementor responsive behavior. */
-    html = html.replace('</head>',
-      '<style id="bng-fix">' +
-      '[data-widget_type="ewf-barcode.default"]{display:none !important}' +
-      '#wdp-wa-form-147090{display:none !important}' +
-      '.elementor-widget-wds_audio{display:none !important}' +
-      '@media(max-width:767px){.elementor-column{width:100% !important}}' +
-      '#bng-music-btn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:rgba(120,20,20,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99999;box-shadow:0 2px 10px rgba(0,0,0,0.3)}' +
-      '#bng-music-btn.playing{animation:bng-spin 3s linear infinite}' +
-      '@keyframes bng-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}' +
-      '</style>' +
-      '<script>window.addEventListener("error",function(e){if(e&&e.message&&e.message.indexOf("chunk")!==-1){e.preventDefault();return true}},true);' +
-      '<script>function bngToggleMusic(){var a=document.getElementById("song"),b=document.getElementById("bng-music-btn");if(!a)return;if(a.paused){a.play().then(function(){b.classList.add("playing")}).catch(function(){})}else{a.pause();b.classList.remove("playing")}}' +
-      '(function(){var btn=document.createElement("div");btn.id="bng-music-btn";btn.onclick=bngToggleMusic;btn.innerHTML="<svg width=22 height=22 viewBox=0 0 24 24 fill=currentColor><path d=M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z/></svg>";document.body.appendChild(btn);var c=document.getElementById("wds-button-cover");if(c){var o=c.onclick;c.onclick=function(){if(typeof o==="function")o.call(this);setTimeout(function(){var a=document.getElementById("song");if(a&&a.paused){a.play().then(function(){btn.classList.add("playing")}).catch(function(){})}},300)}}})();' +
-      '</script></head>');
+    /* --- SPECIAL v25: blok <style id="bng-fix"> + script redam error ---
+       Versi lama punya 2 masalah:
+       1) aturan blanket mobile "@media(max-width:767px){.elementor-column{
+          width:100% !important}}" menimpa lebar kolom DESAIN tema (v18 sudah
+          membuktikan ini merusak inisial Y|R = 45%/10%/45% di layar mobile);
+       2) string injeksi menulis '<script>...<script>...' tanpa menutup tag
+          pertama — di browser seluruh blok mati SyntaxError
+          ("Unexpected token '<'").
+       Sekarang disamakan dengan halaman referensi v22/v23: tanpa aturan
+       blanket, ada guard #amplop, posisi tombol musik mengambang bawaan tema
+       (#wds-audio-container), dan SATU script valid. Tombol cadangan
+       #bng-music-btn hanya dibuat untuk tema yang TIDAK punya tombol musik
+       bawaan. Blok ini dilewati bila template sudah membawa <style
+       id="bng-fix"> sendiri (tema-minang v25 ke atas). */
+    if (html.indexOf('id="bng-fix"') === -1) {
+      var bngFixCss =
+        '[data-widget_type="ewf-barcode.default"]{display:none !important}' +
+        '#wdp-wa-form-147090{display:none !important}' +
+        '#amplop{display:none}' +
+        '#wds-audio-container{right:20px !important;bottom:20px !important;z-index:99999 !important;}';
+      var bngFixJs =
+        'window.addEventListener("error",function(e){if(e&&e.message&&/chunk|Loading chunk|no supported sources|play\\(\\) failed/i.test(e.message)){e.preventDefault();return true;}},true);' +
+        'window.addEventListener("unhandledrejection",function(e){var m=e&&e.reason&&(e.reason.message||String(e.reason))||"";if(/chunk|play\\(\\) failed|no supported sources|interrupted/i.test(m)){e.preventDefault();}});';
+      if (html.indexOf('wds-audio-container') === -1) {
+        /* tema tanpa tombol musik mengambang bawaan — tombol fallback lama */
+        bngFixCss +=
+          '#bng-music-btn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:rgba(120,20,20,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99999;box-shadow:0 2px 10px rgba(0,0,0,0.3)}' +
+          '#bng-music-btn.playing{animation:bng-spin 3s linear infinite}' +
+          '@keyframes bng-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}';
+        bngFixJs +=
+          'function bngToggleMusic(){var a=document.getElementById("song"),b=document.getElementById("bng-music-btn");if(!a)return;if(a.paused){a.play().then(function(){b.classList.add("playing")}).catch(function(){})}else{a.pause();b.classList.remove("playing")}}' +
+          '(function(){var btn=document.createElement("div");btn.id="bng-music-btn";btn.onclick=bngToggleMusic;btn.innerHTML="<svg width=22 height=22 viewBox=0 0 24 24 fill=currentColor><path d=M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z/></svg>";document.body.appendChild(btn);var c=document.getElementById("wds-button-cover");if(c){var o=c.onclick;c.onclick=function(){if(typeof o==="function")o.call(this);setTimeout(function(){var a=document.getElementById("song");if(a&&a.paused){a.play().then(function(){btn.classList.add("playing")}).catch(function(){})}},300)}}})();';
+      }
+      html = html.replace('</head>',
+        '<style id="bng-fix">' + bngFixCss + '</style>' +
+        '<script>' + bngFixJs + '</script></head>');
+    }
+
+    /* --- BNG v25: shim wp.i18n (wp-includes dist tidak tersedia di hosting
+       statis). Tanpa shim, blok <script id="wp-i18n-js-after"> melempar
+       "wp is not defined", elements-handlers Elementor gagal dimuat, dan
+       handler widget — termasuk galeri e-gallery (foto galeri berukuran
+       tinggi 0px) — tidak pernah diinisialisasi. Dua titik penyuntikan:
+       (a) pembungkus try/catch + fallback di wp-i18n-js-after;
+       (b) shim tepat sebelum elements-handlers.min.js (elementor-pro). */
+    if (/<script id="wp-i18n-js-after">/.test(html) &&
+        html.indexOf('window.wp=window.wp||{}') === -1 &&
+        html.indexOf('window.wp = window.wp ||') === -1) {
+      html = html.replace(/<script id="wp-i18n-js-after">([\s\S]*?)<\/script>/, function (m0, body) {
+        return '<script id="wp-i18n-js-after">\n' +
+          'try{window.wp=window.wp||{};window.wp.i18n=window.wp.i18n||{setLocaleData:function(){},__:function(s){return s},_x:function(s){return s},sprintf:function(f){return f}};}catch(e){}\n' +
+          'try{' + body.trim() + '}catch(e){}\n' +
+          '//# sourceURL=wp-i18n-js-after\n</script>';
+      });
+    }
+    if (html.indexOf('elements-handlers') !== -1 &&
+        html.indexOf('Shim wp.i18n untuk elements-handlers') === -1) {
+      var shimHandlers =
+        '<script>\n/* Shim wp.i18n untuk elements-handlers (wp-includes dist tidak tersedia statis) */\n' +
+        'window.wp = window.wp || {};\n' +
+        'window.wp.i18n = window.wp.i18n || { __: function(s){ return s; }, _x: function(s){ return s; }, sprintf: function(f){ return f; }, setLocaleData: function(){} };\n' +
+        '</script>\n';
+      /* sisip sebelum <script ... pro-elements-handlers-js ...> atau src elements-handlers */
+      var inserted = false;
+      html = html.replace(/(<script[^>]*id="pro-elements-handlers-js"[^>]*>)/, function (m0) {
+        inserted = true; return shimHandlers + m0;
+      });
+      if (!inserted) {
+        html = html.replace(/(<script[^>]*elements-handlers[^>]*><\/script>)/, function (m0) {
+          return shimHandlers + m0;
+        });
+      }
+    }
 
 
     /* --- FIX: IG substitution contamination ---

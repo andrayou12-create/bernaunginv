@@ -21,7 +21,7 @@ window.BERNAUNG_DATA = {
     },
     "resepsi": {
       "kapan": "13 Januari 2027",
-      "jam": "10.00 WIB",
+      "jam": "10.00 - Selesai",
       "tempat": "Rumah Mempelai Wanita",
       "alamat": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
       "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac"
@@ -49,8 +49,8 @@ window.BERNAUNG_DATA = {
   "rsvp": {
     "mode": "sheet",
     "wa": "",
-    "appscript": "https://script.google.com/macros/s/AKfycbyU3FPfTvd2Wrbaa5XaPJmlvX2UE16gcSbdS47gKlY/exec",
-    "sheet": "https://docs.google.com/spreadsheets/d/18tg1qPQOiV_0HrnKWHd7pvU_FLov_6v8yBDYNdtxDvw/edit?gid=0#gid=0",
+    "appscript": "https://script.google.com/macros/s/AKfycby0DdNhIObcG88415m_mEGpu_tIu6uKmrwaQrm7c5VISBTpqXA1LKLrsOv_X9IsLTtD/exec",
+    "sheet": "https://docs.google.com/spreadsheets/d/18tg1qPQOiV_0HrnKWHd7pvU_FLov_6v8yBDYNdtxDvw/edit?usp=sharing",
     "hide": false
   }
 };

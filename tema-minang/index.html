@@ -263,7 +263,31 @@ var EvGlobal = {"ajaxurl":"#","isAdmin":""};
 <link rel="icon" href="/assets.bernaung.id/favicon.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/assets.bernaung.id/favicon.png" />
 <meta name="msapplication-TileImage" content="/assets.bernaung.id/favicon.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<style id="bng-fix">
+/* BNG v25 (template): sembunyikan widget QR & form WA default; guard amplop;
+   posisi tombol musik mengambang bawaan tema.
+   TANPA aturan blanket "@media(max-width:767px){.elementor-column{width:100% !important}}"
+   — CSS inti Elementor sudah menumpuk kolom biasa di layar mobile, dan aturan
+   blanket !important justru menghancurkan lebar kolom DESAIN tema
+   (inisial Y|R = 45%/10%/45%, kartu akad 65%/35%). */
+[data-widget_type="ewf-barcode.default"]{display:none !important}
+#wdp-wa-form-147090{display:none !important}
+#amplop{display:none}
+#wds-audio-container{right:20px !important;bottom:20px !important;z-index:99999 !important;}
+</style>
+<script>
+/* Redam error chunk Elementor & video yang tidak tersedia di hosting statis —
+   tidak boleh menghentikan inisialisasi widget lain. */
+window.addEventListener("error",function(e){
+  if(e&&e.message&&/chunk|Loading chunk|no supported sources|play\(\) failed/i.test(e.message)){e.preventDefault();return true;}
+},true);
+window.addEventListener("unhandledrejection",function(e){
+  var m=e&&e.reason&&(e.reason.message||String(e.reason))||"";
+  if(/chunk|play\(\) failed|no supported sources|interrupted/i.test(m)){e.preventDefault();}
+});
+</script>
+</head>
 <body class="wp-singular post-template-default single single-post postid-79780 single-format-standard wp-embed-responsive wp-theme-weddingsaas-wp wp-child-theme-weddingsaas-wp-child elementor-default elementor-template-canvas elementor-kit-1235 elementor-page-79781">
                         <div data-elementor-type="single-post" data-elementor-id="79781" class="elementor elementor-79781 elementor-location-single post-79780 post type-post status-publish format-standard has-post-thumbnail hentry category-motion tag-demo el-motion-minang-elegance" data-elementor-post-type="elementor_library">
                 <section class="elementor-section elementor-top-section elementor-element elementor-element-6f21f9 elementor-section-height-min-height elementor-section-items-stretch wdp-sticky-section-positon--top elementor-section-full_width elementor-section-content-middle elementor-section-height-default" data-id="6f21f9" data-element_type="section" data-e-type="section">
@@ -3193,6 +3217,16 @@ var WdsAudio = {"source":"url","audio_link":"assets\/assets.inviee.id\/Urang-Min
                                 
                                 </div>
                 
+        <script>
+/* BNG v25 (template): guard elemen amplop eltemplate — script data:URL di bawah
+   mengakses #eltemplate-btnAmplop / #eltemplate-amplop TANPA null-guard; bila
+   elemen tidak ada, ia melempar TypeError "Cannot set properties of null"
+   dan tombol amplop digital tidak berfungsi. */
+(function(){
+  if(!document.getElementById('eltemplate-btnAmplop')){var d=document.createElement('div');d.id='eltemplate-btnAmplop';d.style.display='none';(document.body||document.documentElement).appendChild(d);}
+  if(!document.getElementById('eltemplate-amplop')){var d2=document.createElement('div');d2.id='eltemplate-amplop';d2.style.display='none';(document.body||document.documentElement).appendChild(d2);}
+})();
+</script>
         <script defer="" src="data:text/javascript;base64,ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiRE9NQ29udGVudExvYWRlZCIsIGZ1bmN0aW9uKCkgewogICAgLy8gTWVtYXN0aWthbiBoYWxhbWFuIHNlbGFsdSBkaW11YXQgZGFyaSBhdGFzIHRhbnBhIGFuaW1hc2kKICAgIHdpbmRvdy5zY3JvbGxUbygwLCAwKTsKCiAgICAvLyBNZW5hbWJhaGthbiBtZXRhIHRhZyBrZSBoZWFkCiAgICBjb25zdCBtZXRhVmlld3BvcnQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdtZXRhJyk7CiAgICBtZXRhVmlld3BvcnQubmFtZSA9ICJ2aWV3cG9ydCI7CiAgICBtZXRhVmlld3BvcnQuY29udGVudCA9ICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wLCBtYXhpbXVtLXNjYWxlPTEuMCwgdXNlci1zY2FsYWJsZT1ubyI7CiAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKG1ldGFWaWV3cG9ydCk7CgogICAgY29uc3QgdG9tYm9sQ292ZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZWx0ZW1wbGF0ZS1idG5Db3ZlciIpOwoKICAgIC8vIENlayBhcGFrYWggZWxlbWVuIHRvbWJvbC1idWthIGFkYQogICAgaWYgKHRvbWJvbENvdmVyKSB7CiAgICAgICAgZGlzYWJsZVNjcm9sbGluZygpOwogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gImhpZGRlbiI7CiAgICAgICAgZG9jdW1lbnQuYm9keS5zdHlsZS5oZWlnaHQgPSAiMTAwdmgiOyAvLyBQZXJiYWlrYW4gdHlwbzogaGVpZ3RoIC0+IGhlaWdodAoKICAgICAgICB0b21ib2xDb3Zlci5vbmNsaWNrID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIG15RnVuY3Rpb24oKTsKICAgICAgICB9OwogICAgfQoKICAgIGNvbnN0IHdkcEF1ZGlvID0gZG9jdW1lbnQuYm9keS5jb250YWlucyhkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc29uZycpKSA/IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb25nJykgOiBmYWxzZTsKICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInZpc2liaWxpdHljaGFuZ2UiLCBldmVudCA9PiB7CiAgICAgICAgaWYgKGRvY3VtZW50LnZpc2liaWxpdHlTdGF0ZSA9PT0gInZpc2libGUiKSB7CiAgICAgICAgICAgIHdkcEF1ZGlvICYmIHdkcEF1ZGlvLnBsYXkoKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICB3ZHBBdWRpbyAmJiB3ZHBBdWRpby5wYXVzZSgpOwogICAgICAgIH0KICAgIH0pOwoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5vbmFrdGlma2FuIHNjcm9sbGluZwogICAgZnVuY3Rpb24gZGlzYWJsZVNjcm9sbGluZygpIHsKICAgICAgICB2YXIgeCA9IHdpbmRvdy5zY3JvbGxYOwogICAgICAgIHZhciB5ID0gd2luZG93LnNjcm9sbFk7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIHdpbmRvdy5zY3JvbGxUbyh4LCB5KTsKICAgICAgICB9OwogICAgfQoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5nYWt0aWZrYW4gc2Nyb2xsaW5nCiAgICBmdW5jdGlvbiBlbmFibGVTY3JvbGxpbmcoKSB7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7fTsKICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVtdXRhciBhdWRpbwogICAgZnVuY3Rpb24gcGxheUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGxheSgpOwogICAgICAgIH0KICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVuZ2hlbnRpa2FuIGF1ZGlvCiAgICBmdW5jdGlvbiBwYXVzZUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGF1c2UoKTsKICAgICAgICB9CiAgICB9CgogICAgLy8gRnVuZ3NpIHVudHVrIGRpamFsYW5rYW4gc2FhdCB0b21ib2wgZGlrbGlrCiAgICBmdW5jdGlvbiBteUZ1bmN0aW9uKCkgewogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gInVuc2V0IjsKICAgICAgICB0b21ib2xDb3Zlci5zdHlsZS52aXNpYmlsaXR5ID0gImhpZGRlbiI7CiAgICAgICAgZW5hYmxlU2Nyb2xsaW5nKCk7CiAgICAgICAgcGxheUF1ZGlvKCk7CiAgICB9CgogICAgLy8galF1ZXJ5IHVudHVrIGVmZWsgZmFkZQogICAgalF1ZXJ5KGZ1bmN0aW9uKCQpIHsKICAgICAgICAkKCcjZWx0ZW1wbGF0ZS1idG5Db3ZlcicpLmNsaWNrKGZ1bmN0aW9uKCkgewogICAgICAgICAgICAkKHRoaXMpLnBhcmVudHMoJyNlbHRlbXBsYXRlLWNvdmVyJykuZmFkZU91dCg1MDApOwogICAgICAgIH0pOwogICAgfSk7Cn0pOwoKdmFyIGVsYnRuQW1wbG9wID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImVsdGVtcGxhdGUtYnRuQW1wbG9wIik7CnZhciBlbGFtcGxvcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJlbHRlbXBsYXRlLWFtcGxvcCIpOwoKZWxidG5BbXBsb3Aub25jbGljayA9IGZ1bmN0aW9uKCkgewogICAgaWYgKGVsYW1wbG9wLnN0eWxlLmRpc3BsYXkgPT09ICJibG9jayIpIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gIm5vbmUiOwogICAgfSBlbHNlIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gImJsb2NrIjsKICAgIH0KfTs=">
         </script>
         <style>
@@ -4393,7 +4427,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <script id="wp-i18n-js-after">
+/* BNG v25 (template): shim wp.i18n — dist wp-includes tidak tersedia di hosting
+   statis. Tanpa shim, baris di bawah melempar "wp is not defined" dan
+   elements-handlers Elementor gagal dimuat sehingga handler widget — termasuk
+   galeri e-gallery (foto galeri berukuran tinggi 0px) — tidak pernah jalan. */
+try{window.wp=window.wp||{};window.wp.i18n=window.wp.i18n||{setLocaleData:function(){},__:function(s){return s},_x:function(s){return s},sprintf:function(f){return f}};}catch(e){}
+try{
 wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+}catch(e){}
 //# sourceURL=wp-i18n-js-after
 </script>
 
@@ -4456,6 +4497,12 @@ var ElementorProFrontendConfig = {"ajaxurl":"assets\/bernaunginv.my.id\/wp-admin
 //# sourceURL=elementor-pro-frontend-js-before
 </script>
 <script id="elementor-pro-frontend-js" src="assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.3"></script>
+<script>
+/* BNG v25 (template): Shim wp.i18n untuk elements-handlers (wp-includes dist
+   tidak tersedia statis) — wajib ada SEBELUM script ini dimuat. */
+window.wp = window.wp || {};
+window.wp.i18n = window.wp.i18n || { __: function(s){ return s; }, _x: function(s){ return s; }, sprintf: function(f){ return f; }, setLocaleData: function(){} };
+</script>
 <script id="pro-elements-handlers-js" src="assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.3"></script>
 <script id="bdt-uikit-js" src="assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/modules/bdt-uikit.js?ver=3.15.1"></script>
 <script id="weddingpress-wdp-js-extra">
@@ -4773,6 +4820,23 @@ body{background:#5D0505;}
 <script src="/assets.bernaung.id/edit-overrides.js"></script>
 <script src="/assets.bernaung.id/rsvp.js?v=24"></script>
 
+<style id="bng-anim-css">
+/* BNG v25 (template): keyframes entri (fallback animasi Bernaung bila
+   animate.min.css tidak termuat di hosting statis) */
+@keyframes bng-fadeInLeft{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInRight{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInUp{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+@keyframes bng-fadeInDown{from{opacity:0;transform:translate3d(0,-40px,0)}to{opacity:1;transform:none}}
+@keyframes bng-zoomIn{from{opacity:0;transform:scale3d(.85,.85,.85)}to{opacity:1;transform:none}}
+@keyframes bng-fadeIn{from{opacity:0}to{opacity:1}}
+.animated{animation-duration:1.15s;animation-fill-mode:both}
+.animated.bng-fadeInLeft{animation-name:bng-fadeInLeft}
+.animated.bng-fadeInRight{animation-name:bng-fadeInRight}
+.animated.bng-fadeInUp{animation-name:bng-fadeInUp}
+.animated.bng-fadeInDown{animation-name:bng-fadeInDown}
+.animated.bng-zoomIn{animation-name:bng-zoomIn}
+.animated.bng-fadeIn{animation-name:bng-fadeIn}
+</style>
 <script>
 /* BNG v15: handler tombol musik mengambang (#unmute-sound / #mute-sound)
    — satu sumber audio: #song (musik customer, diganti panel admin) */
