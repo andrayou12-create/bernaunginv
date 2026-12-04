@@ -272,9 +272,15 @@
       }).then(function (r) { return r.text(); }).then(function (txt) {
         var j = null;
         try { j = JSON.parse(txt); } catch (e) {
-          /* Response bukan JSON (kemungkinan HTML login page dari /dev endpoint).
-             Coba fallback ke spreadsheet untuk menampilkan ucapan. */
+          /* Respons bukan JSON (halaman login/error Google — izin Apps Script
+             belum "Anyone" atau URL masih /dev). Tampilkan pesan JUJUR,
+             jangan sukses palsu. */
           if (SHEET_URL) { loadFromSheet(); return; }
+          btn.disabled = false;
+          note.textContent = 'Ucapan BELUM terkirim: server RSVP belum aktif ' +
+            '(izin Apps Script belum publik). Coba lagi nanti atau ' +
+            'sampaikan ucapan via WhatsApp ya.';
+          return;
         }
         btn.disabled = false;
         if (!j || j.status !== 'error') {
