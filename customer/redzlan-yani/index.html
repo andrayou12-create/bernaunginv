@@ -9,7 +9,7 @@
 <meta property="og:image" content="/customer/redzlan-yani/foto/cover.jpg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1000">
-<meta property="og:image:alt" content="The Wedding of Yani & Redzlan">
+<meta property="og:image:alt" content="Minang-14-fi">
 <meta property="og:description" content="Yani &amp; Redzlan Preview">
 <meta property="og:url" content="https://bernaunginv.my.id/">
 <meta property="og:locale" content="id_ID">
@@ -262,103 +262,7 @@ var EvGlobal = {"ajaxurl":"#","isAdmin":""};
 <link rel="icon" href="/assets.bernaung.id/favicon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets.bernaung.id/favicon.png">
 <meta name="msapplication-TileImage" content="/assets.bernaung.id/favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style id="bng-fix">
-/* QR barcode & form WA default disembunyikan (diset admin) */
-[data-widget_type="ewf-barcode.default"]{display:none !important}
-#wdp-wa-form-147090{display:none !important}
-/* BNG v18: amplop digital (Wedding Gift) tersembunyi sejak awal — muncul
-   hanya setelah tombol "KLIK DI SINI" (guard CSS anti-kilat; script show-hide
-   menimpanya dengan style inline display:block saat tombol ditekan) */
-#amplop{display:none}
-/* BNG v18: aturan blanket ".elementor-column{width:100% !important}" DIHAPUS.
-   CSS inti Elementor (frontend.min.css) sudah menumpuk semua kolom di layar
-   mobile (@media max-width:767px -> .elementor-column{width:100%}); aturan
-   blanket dengan !important justru menimpa lebar kolom DESAIN tema di
-   post-79781.css (mis. inisial Y|R = 45%/10%/45%, kartu akad = 65%/35%),
-   sehingga Y dan R terpisah jauh di layar mobile. Dengan dihapusnya aturan
-   ini, kolom tanpa lebar khusus tetap menumpuk (via CSS inti), sedangkan
-   kolom dengan lebar desain tema mengikuti tema referensi. */
-/* Tombol musik mengambang (ams_audio): selalu terlihat di pojok kanan bawah,
-   di atas semua layer, memutar /customer/redzlan-yani/music.mp3 */
-#wds-audio-container{right:20px !important;bottom:20px !important;z-index:99999 !important;}
-</style>
-<script>
-/* Redam error chunk Elementor & video yang tidak tersedia di hosting statis —
-   tidak boleh menghentikan inisialisasi widget lain. */
-window.addEventListener("error",function(e){
-  if(e&&e.message&&/chunk|Loading chunk|no supported sources|play\(\) failed/i.test(e.message)){e.preventDefault();return true;}
-},true);
-window.addEventListener("unhandledrejection",function(e){
-  var m=e&&e.reason&&(e.reason.message||String(e.reason))||"";
-  if(/chunk|play\(\) failed|no supported sources|interrupted/i.test(m)){e.preventDefault();}
-});
-</script>
-
-
-<style id="bng-foto-customer">
-/* === BNG v19: slot DESAIN kembali diatur post-79781.css (CSS asli tema,
-   sama dengan referensi temuwaktu). Override foto pada slot desain
-   (kartu cover 4fa2f33c, cover kiri 2a2c9842, layar Nama Tamu 446a84af,
-   fallback video e1cc96d) DIHAPUS — sebelumnya foto mempelai menutupi
-   desain tema sehingga tema terasa hilang. Foto pasangan tetap tampil di
-   slot foto: slideshow hero, foto mempelai, Our Gallery, love story,
-   gambar check-in, og:image. === */
-
-/* Save The Date, We Found Love, kartu Akad/Resepsi, amplop digital,
-   Gift Registry, rekening, Kirim Kado, section penutup, kartu cover:
-   tanpa override -> background desain tema asli dari post-79781.css,
-   persis referensi temuwaktu. */
-/* v22: inisial Y | R di cover — jarak sedang, selaras dengan rasa layout
-   "We Found Love" (Yani ... Redzlan): tidak rapat menempel pemisah,
-   tidak pula berjauhan ke pinggir. Y & R tetap satu grup di tengah. */
-.elementor-79781 .elementor-element-5b501de > .elementor-container{justify-content:center !important;}
-.elementor-79781 .elementor-element-4c8d0e02,
-.elementor-79781 .elementor-element-7c7081d6,
-.elementor-79781 .elementor-element-4778367e{width:auto !important;flex:0 0 auto !important;}
-.elementor-79781 .elementor-element-5bbacfd .elementor-heading-title{margin-right:34px !important;}
-.elementor-79781 .elementor-element-906d14c .elementor-heading-title{margin-left:34px !important;}
-@media(max-width:767px){
-  .elementor-element-4c8d0e02,.elementor-element-7c7081d6,.elementor-element-4778367e{width:auto !important;flex:0 0 auto !important}
-  .elementor-element-5b501de > .elementor-container{justify-content:center !important}
-  .elementor-element-5bbacfd .elementor-heading-title{margin-right:24px !important}
-  .elementor-element-906d14c .elementor-heading-title{margin-left:24px !important}
-}
-/* Foto customer dipakai di slot foto mempelai, Our Gallery, love story, dan kartu QR */
-/* === BNG v21: FOOTER BERNAUNG (satu-satunya footer) ===
-   Footer Elementor 370686 (latar merah lama) dihapus; widget musiknya
-   dipindah keluar agar tombol pause/play tetap ada.
-   footer.py-10 (brand Bernaung):
-   - latar MERAH TEMA #5D0505 (menggantikan hitam), teks kontrasnya dinaikkan;
-   - PC/tablet: kotak footer HANYA di strip kanan (margin-left 70%/60%, sama
-     dengan kolom konten tema 2346671d) — footer tampil jelas di ujung bawah
-     scroll namun KOTAKNYA tidak pernah masuk/menutup panel statis kiri;
-   - v22 PERBAIKAN MOBILE: kolom tema memakai position:relative + z-index
-     9998 (elementor-element-2346671d), sehingga di MOBILE footer lama
-     (position:static, z-index auto) TERTUTUP section penutup — footer
-     "tidak muncul di handphone". Kini position:relative + z-index 9998
-     berlaku di SEMUA viewport (dasar), jadi footer selalu terlihat:
-     mobile full width + PC/tablet tetap strip kanan. */
-footer.py-10{background-color:#5D0505 !important;position:relative !important;z-index:9998 !important;}
-footer.py-10.border-t{border-top-color:rgba(255,255,255,.14) !important;}
-footer.py-10 .text-gray-500{color:rgba(255,255,255,.78) !important;}
-footer.py-10 .text-gray-400{color:rgba(255,255,255,.88) !important;}
-footer.py-10 .hover\:text-white:hover{color:#fff !important;}
-footer.py-10 .hover\:text-gray-300:hover{color:rgba(255,255,255,.95) !important;}
-/* ikon TikTok (FA6 Brands lokal dari footer.css) */
-footer.py-10 .fa-tiktok::before{content:"\e07b";}
-/* PC: kotak footer = strip kanan saja (70%), sejajar kolom konten */
-@media(min-width:1025px){
-  footer.py-10{margin-left:70% !important;padding-left:0 !important;}
-}
-/* Tablet: strip kanan 40% (kolom kiri gate = 60%) */
-@media(min-width:768px) and (max-width:1024px){
-  footer.py-10{margin-left:60% !important;padding-left:0 !important;}
-}
-/* sela antara section penutup dan footer menyatu dengan merah footer */
-body{background:#5D0505;}
-</style>
-
- </head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style id="bng-fix">[data-widget_type="ewf-barcode.default"]{display:none !important}#wdp-wa-form-147090{display:none !important}.elementor-widget-wds_audio{display:none !important}@media(max-width:767px){.elementor-column{width:100% !important}}#bng-music-btn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:rgba(120,20,20,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99999;box-shadow:0 2px 10px rgba(0,0,0,0.3)}#bng-music-btn.playing{animation:bng-spin 3s linear infinite}@keyframes bng-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style><script>window.addEventListener("error",function(e){if(e&&e.message&&e.message.indexOf("chunk")!==-1){e.preventDefault();return true}},true);<script>function bngToggleMusic(){var a=document.getElementById("song"),b=document.getElementById("bng-music-btn");if(!a)return;if(a.paused){a.play().then(function(){b.classList.add("playing")}).catch(function(){})}else{a.pause();b.classList.remove("playing")}}(function(){var btn=document.createElement("div");btn.id="bng-music-btn";btn.onclick=bngToggleMusic;btn.innerHTML="<svg width=22 height=22 viewBox=0 0 24 24 fill=currentColor><path d=M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z/></svg>";document.body.appendChild(btn);var c=document.getElementById("wds-button-cover");if(c){var o=c.onclick;c.onclick=function(){if(typeof o==="function")o.call(this);setTimeout(function(){var a=document.getElementById("song");if(a&&a.paused){a.play().then(function(){btn.classList.add("playing")}).catch(function(){})}},300)}}})();</script></head>
 <body class="wp-singular post-template-default single single-post postid-79780 single-format-standard wp-embed-responsive wp-theme-weddingsaas-wp wp-child-theme-weddingsaas-wp-child elementor-default elementor-template-canvas elementor-kit-1235 elementor-page-79781">
                         <div data-elementor-type="single-post" data-elementor-id="79781" class="elementor elementor-79781 elementor-location-single post-79780 post type-post status-publish format-standard has-post-thumbnail hentry category-motion tag-demo el-motion-minang-elegance" data-elementor-post-type="elementor_library">
                 <section class="elementor-section elementor-top-section elementor-element elementor-element-6f21f9 elementor-section-height-min-height elementor-section-items-stretch wdp-sticky-section-positon--top elementor-section-full_width elementor-section-content-middle elementor-section-height-default" data-id="6f21f9" data-element_type="section" data-e-type="section">
@@ -626,19 +530,19 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-e4d73f0 elementor-invisible elementor-widget elementor-widget-heading" data-id="e4d73f0" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1400}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Yani</h2>                            </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Yani &amp; Redzlan</h2>                          </div>
                                 </div>
                                 <div class="elementor-element elementor-element-851f9c3 elementor-invisible elementor-widget elementor-widget-heading" data-id="851f9c3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1500}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">&amp;</h2>                           </div>
+                                        <h2 class="elementor-heading-title elementor-size-default"></h2>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-d7081b6 elementor-invisible elementor-widget elementor-widget-heading" data-id="d7081b6" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:1800}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default"></h2>                                </div>
+                                        <h2 class="elementor-heading-title elementor-size-default"></h2>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-caa6a5c elementor-invisible elementor-widget elementor-widget-heading" data-id="caa6a5c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:2000}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">#yanzlan</h2>                                </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">#uNITEdwithRedzlan</h2>                                </div>
                                 </div>
                                 <div class="elementor-element elementor-element-1f40109 elementor-widget elementor-widget-spacer" data-id="1f40109" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -673,10 +577,10 @@ function playAudio() {
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-1ad67a1 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1ad67a1" data-element_type="section" data-e-type="section">
                                                 <div class="elementor-container elementor-column-gap-no">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-2b1a4e6" data-id="2b1a4e6" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
@@ -749,11 +653,11 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-725f5f2 elementor-widget__width-initial elementor-absolute animated-slow e-transform e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="725f5f2" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownLeft&quot;,&quot;_transform_flipX_effect&quot;:&quot;transform&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:15,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-large size-large wp-image-50406" alt="">                                                                                                                     </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-large size-large wp-image-50406" alt="">                                                                                                                        </div>
                                 </div>
                                 <div class="elementor-element elementor-element-46f0885 elementor-widget__width-initial elementor-absolute animated-slow e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="46f0885" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownRight&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-15,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-large size-large wp-image-50406" alt="">                                                                                                                     </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-large size-large wp-image-50406" alt="">                                                                                                                        </div>
                                 </div>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-36aa160 elementor-section-height-min-height fix-center-center elementor-section-boxed elementor-section-height-default" data-id="36aa160" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
                                                 <div class="elementor-container elementor-column-gap-no">
@@ -765,7 +669,7 @@ function playAudio() {
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-7d5551c elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="7d5551c" data-element_type="section" data-e-type="section" data-settings="{&quot;animation&quot;:&quot;fadeIn&quot;}">
                                                 <div class="elementor-container elementor-column-gap-default">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-60fa3613" data-id="60fa3613" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
@@ -798,7 +702,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-13f4fd76 elementor-widget__width-auto zoom-in elementor-widget elementor-widget-image" data-id="13f4fd76" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1067" height="1600" src="/customer/redzlan-yani/foto/mempelai-wanita.jpg" class="attachment-large size-large wp-image-5447" alt="">                                                                                                                 </div>
+                                                                                                                        <img width="1067" height="1600" src="/customer/redzlan-yani/foto/mempelai-wanita.jpg" class="attachment-large size-large wp-image-5447" alt="">                                                                                                                    </div>
                                 </div>
                                 <div class="elementor-element elementor-element-57cda55f elementor-widget elementor-widget-spacer" data-id="57cda55f" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -809,7 +713,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-8107afe zoom-out elementor-widget elementor-widget-heading" data-id="8107afe" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Yani</p>                              </div>
+                                        <p class="elementor-heading-title elementor-size-default">Yani</p>                            </div>
                                 </div>
                                 <div class="elementor-element elementor-element-207358d5 elementor-widget elementor-widget-spacer" data-id="207358d5" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -820,7 +724,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-10542188 zoom-out elementor-widget elementor-widget-heading" data-id="10542188" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Sri Handayani, S.T.</p>                               </div>
+                                        <p class="elementor-heading-title elementor-size-default">Sri Handayani, S.T.</p>                             </div>
                                 </div>
                                 <div class="elementor-element elementor-element-12442d58 zoom-out2 elementor-widget elementor-widget-heading" data-id="12442d58" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -828,7 +732,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-35804be4 zoom-out2 elementor-widget elementor-widget-heading" data-id="35804be4" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Bapak Suwignyo &amp; Ibu Rofiah</p>                           </div>
+                                        <p class="elementor-heading-title elementor-size-default">Bapak Suwignyo &amp; Ibu Rofiah</p>                          </div>
                                 </div>
                                 <div class="elementor-element elementor-element-42b90109 elementor-widget elementor-widget-spacer" data-id="42b90109" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -855,14 +759,14 @@ function playAudio() {
                                                         <div class="elementor-divider">
                         <span class="elementor-divider-separator">
                                                         <span class="elementor-divider__text elementor-divider__element">
-                                &amp;                           </span>
+                                &amp;                               </span>
                                                 </span>
                 </div>
                                                 </div>
                                 </div>
                                 <div class="elementor-element elementor-element-247439b2 elementor-widget__width-auto zoom-in elementor-widget elementor-widget-image" data-id="247439b2" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1066" height="1600" src="/customer/redzlan-yani/foto/mempelai-pria.jpg" class="attachment-large size-large wp-image-5448" alt="">                                                                                                                   </div>
+                                                                                                                        <img width="1066" height="1600" src="/customer/redzlan-yani/foto/mempelai-pria.jpg" class="attachment-large size-large wp-image-5448" alt="">                                                                                                                    </div>
                                 </div>
                                 <div class="elementor-element elementor-element-250dc75a elementor-widget elementor-widget-spacer" data-id="250dc75a" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -873,7 +777,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-500e0dd zoom-out elementor-widget elementor-widget-heading" data-id="500e0dd" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Redzlan</p>                           </div>
+                                        <p class="elementor-heading-title elementor-size-default">Redzlan</p>                             </div>
                                 </div>
                                 <div class="elementor-element elementor-element-885582c elementor-widget elementor-widget-spacer" data-id="885582c" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -884,7 +788,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-5ba833f8 zoom-out elementor-widget elementor-widget-heading" data-id="5ba833f8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Redzlan Malindo, S.T.</p>                             </div>
+                                        <p class="elementor-heading-title elementor-size-default">Redzlan Malindo, S.T.</p>                               </div>
                                 </div>
                                 <div class="elementor-element elementor-element-26137c6a zoom-out2 elementor-widget elementor-widget-heading" data-id="26137c6a" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -892,7 +796,7 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-629b79b0 zoom-out2 elementor-widget elementor-widget-heading" data-id="629b79b0" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <p class="elementor-heading-title elementor-size-default">Bapak Buskamil &amp; Ibu Nenni Roharti</p>                            </div>
+                                        <p class="elementor-heading-title elementor-size-default">Bapak Buskamil &amp; Ibu Nenni Roharti</p>                               </div>
                                 </div>
                                 <div class="elementor-element elementor-element-46431e18 elementor-widget elementor-widget-spacer" data-id="46431e18" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -934,7 +838,7 @@ function playAudio() {
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-75d62d72" data-id="75d62d72" data-element_type="column" data-e-type="column">
                         <div class="elementor-widget-wrap elementor-element-populated">
                                         <div class="elementor-background-overlay"></div>
-                                                <section class="elementor-section elementor-inner-section elementor-element elementor-element-91a56e8 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default" data-id="91a56e8" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_slide_duration&quot;:3000,&quot;background_slideshow_transition_duration&quot;:2000,&quot;background_slideshow_ken_burns&quot;:&quot;yes&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:5449,&quot;url&quot;:&quot;\/customer\/redzlan-yani\/foto\/berdua.jpg&quot;},{&quot;id&quot;:5455,&quot;url&quot;:&quot;\/customer\/redzlan-yani\/foto\/cover.jpg&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_ken_burns_zoom_direction&quot;:&quot;in&quot;}">
+                                                <section class="elementor-section elementor-inner-section elementor-element elementor-element-91a56e8 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default" data-id="91a56e8" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_slide_duration&quot;:3000,&quot;background_slideshow_transition_duration&quot;:2000,&quot;background_slideshow_ken_burns&quot;:&quot;yes&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:5449,&quot;url&quot;:&quot;/customer/redzlan-yani/foto/berdua.jpg&quot;},{&quot;id&quot;:5455,&quot;url&quot;:&quot;/customer/redzlan-yani/foto/cover.jpg&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_ken_burns_zoom_direction&quot;:&quot;in&quot;}">
                                                         <div class="elementor-background-overlay"></div>
                                                         <div class="elementor-container elementor-column-gap-no">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-c0e043d" data-id="c0e043d" data-element_type="column" data-e-type="column">
@@ -958,7 +862,7 @@ function playAudio() {
         <div class="wpkoi-elements-countdown-wrapper">
                 <div class="wpkoi-elements-countdown-container wpkoi-elements-countdown-label-block ">          
                         <ul id="wpkoi-elements-countdown-12a1cab" class="wpkoi-elements-countdown-items" data-date="13 Januari 2027">
-                            <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-days"><span data-days="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Days</span></div></li>                            <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-hours"><span data-hours="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Hours</span></div></li>                                                                     </ul>
+                            <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-days"><span data-days="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Days</span></div></li>                       <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-hours"><span data-hours="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Hours</span></div></li>                                                                        </ul>
                         <div class="clearfix"></div>
                 </div>
         </div>
@@ -979,7 +883,7 @@ function playAudio() {
         <div class="wpkoi-elements-countdown-wrapper">
                 <div class="wpkoi-elements-countdown-container wpkoi-elements-countdown-label-block ">          
                         <ul id="wpkoi-elements-countdown-b7a3610" class="wpkoi-elements-countdown-items" data-date="13 Januari 2027">
-                                                                           <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-minutes"><span data-minutes="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Minutes</span></div></li>                           <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-seconds"><span data-seconds="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Seconds</span></div></li>                        </ul>
+                                                                           <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-minutes"><span data-minutes="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Minutes</span></div></li>                      <li class="wpkoi-elements-countdown-item"><div class="wpkoi-elements-countdown-seconds"><span data-seconds="" class="wpkoi-elements-countdown-digits">00</span><span class="wpkoi-elements-countdown-label">Seconds</span></div></li>                   </ul>
                         <div class="clearfix"></div>
                 </div>
         </div>
@@ -1023,7 +927,7 @@ function playAudio() {
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-1d868fe0 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1d868fe0" data-element_type="section" data-e-type="section">
                                                 <div class="elementor-container elementor-column-gap-no">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-39a34a1" data-id="39a34a1" data-element_type="column" data-e-type="column">
@@ -1055,11 +959,11 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-d465c42 zoom-out elementor-widget elementor-widget-heading" data-id="d465c42" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                            </div>
+                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-939dce8 zoom-out elementor-widget elementor-widget-heading" data-id="939dce8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                         </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                                </div>
                                 </div>
                                 <div class="elementor-element elementor-element-396fa4f zoom-out elementor-widget elementor-widget-heading" data-id="396fa4f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1077,16 +981,16 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-eb54cb7 zoom-out2 elementor-widget elementor-widget-heading" data-id="eb54cb7" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Rumah Mempelai Wanita</h2>                           </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Rumah Mempelai Wanita</h2>                               </div>
                                 </div>
                                 <div class="elementor-element elementor-element-a00b4c4 zoom-out2 elementor-widget elementor-widget-heading" data-id="a00b4c4" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                             </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                         </div>
                                 </div>
                                 <div class="elementor-element elementor-element-b2da67f elementor-align-center wdsdv-enabled--yes zoom-in2 elementor-widget elementor-widget-button" data-id="b2da67f" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
                                 <div class="elementor-widget-container">
                                                                         <div class="elementor-button-wrapper">
-                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac" target="_blank">
+                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.google.com" target="_blank">
                                                 <span class="elementor-button-content-wrapper">
                                                 <span class="elementor-button-icon">
                                 <i aria-hidden="true" class="fas fa-map-marker-alt"></i>                        </span>
@@ -1133,15 +1037,15 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-513c866 zoom-out elementor-widget elementor-widget-heading" data-id="513c866" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                            </div>
+                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-f7e50c2 zoom-out elementor-widget elementor-widget-heading" data-id="f7e50c2" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                         </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                                </div>
                                 </div>
                                 <div class="elementor-element elementor-element-3e4afb3 zoom-out elementor-widget elementor-widget-heading" data-id="3e4afb3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">10.00 WIB</h2>                               </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">10.00 - Selesai</h2>                         </div>
                                 </div>
                                 <div class="elementor-element elementor-element-8798349 elementor-widget-divider--view-line_icon zoom-in elementor-view-default elementor-widget-divider--element-align-center elementor-widget elementor-widget-divider" data-id="8798349" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
                                 <div class="elementor-widget-container">
@@ -1155,16 +1059,16 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-45d6c9f zoom-out2 elementor-widget elementor-widget-heading" data-id="45d6c9f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Rumah Mempelai Pria</h2>                             </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Rumah Mempelai Wanita</h2>                               </div>
                                 </div>
                                 <div class="elementor-element elementor-element-d9a1ac3 zoom-out2 elementor-widget elementor-widget-heading" data-id="d9a1ac3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                             </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                         </div>
                                 </div>
                                 <div class="elementor-element elementor-element-8742843 elementor-align-center wdsdv-enabled--yes zoom-in2 elementor-widget elementor-widget-button" data-id="8742843" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
                                 <div class="elementor-widget-container">
                                                                         <div class="elementor-button-wrapper">
-                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac" target="_blank">
+                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.google.com" target="_blank">
                                                 <span class="elementor-button-content-wrapper">
                                                 <span class="elementor-button-icon">
                                 <i aria-hidden="true" class="fas fa-map-marker-alt"></i>                        </span>
@@ -1211,11 +1115,11 @@ function playAudio() {
                                 </div>
                                 <div class="elementor-element elementor-element-85d74f6 zoom-out elementor-widget elementor-widget-heading" data-id="85d74f6" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                            </div>
+                                        <h1 class="elementor-heading-title elementor-size-default">Rabu</h1>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-b59c103 zoom-out elementor-widget elementor-widget-heading" data-id="b59c103" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                         </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">13 Januari 2027</h2>                                </div>
                                 </div>
                                 <div class="elementor-element elementor-element-84e7716 zoom-out elementor-widget elementor-widget-heading" data-id="84e7716" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;none&quot;}" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1243,7 +1147,7 @@ Kebumen</h2>                            </div>
                                 <div class="elementor-element elementor-element-5b1c7ed elementor-align-center wdsdv-enabled--yes zoom-in2 elementor-widget elementor-widget-button" data-id="5b1c7ed" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
                                 <div class="elementor-widget-container">
                                                                         <div class="elementor-button-wrapper">
-                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac" target="_blank">
+                                        <a class="elementor-button elementor-button-link elementor-size-sm" href="https://maps.google.com" target="_blank">
                                                 <span class="elementor-button-content-wrapper">
                                                 <span class="elementor-button-icon">
                                 <i aria-hidden="true" class="fas fa-map-marker-alt"></i>                        </span>
@@ -1266,7 +1170,7 @@ Kebumen</h2>                            </div>
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-6101e752 wdsdv-enabled--yes elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6101e752" data-element_type="section" data-e-type="section">
                                                         <div class="elementor-background-overlay"></div>
                                                         <div class="elementor-container elementor-column-gap-no">
@@ -1275,11 +1179,11 @@ Kebumen</h2>                            </div>
                                         <div class="elementor-background-overlay"></div>
                                                 <div class="elementor-element elementor-element-391107b5 elementor-absolute animated-slow e-transform e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="391107b5" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownLeft&quot;,&quot;_transform_flipX_effect&quot;:&quot;transform&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                       </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                  </div>
                                 </div>
                                 <div class="elementor-element elementor-element-eb83b9c elementor-absolute animated-slow e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="eb83b9c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownRight&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                       </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                  </div>
                                 </div>
                                 <div class="elementor-element elementor-element-1401e9d8 elementor-widget elementor-widget-spacer" data-id="1401e9d8" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -1298,7 +1202,7 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-6e0f2432 muncul-atas elementor-widget elementor-widget-image" data-id="6e0f2432" data-element_type="widget" data-e-type="widget" data-aos="fade-right" data-aos-delay="0" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-18.webp" class="attachment-full size-full wp-image-5439" alt="">                                                                                                                    </div>
+                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-18.webp" class="attachment-full size-full wp-image-5439" alt="">                                                                                                                       </div>
                                 </div>
                                 <div class="elementor-element elementor-element-c8f65d0 muncul-kiri elementor-widget elementor-widget-heading" data-id="c8f65d0" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1322,7 +1226,7 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-1a3e3f70 muncul-atas elementor-widget elementor-widget-image" data-id="1a3e3f70" data-element_type="widget" data-e-type="widget" data-aos="fade-right" data-aos-delay="0" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-17.webp" class="attachment-full size-full wp-image-5440" alt="">                                                                                                                    </div>
+                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-17.webp" class="attachment-full size-full wp-image-5440" alt="">                                                                                                                       </div>
                                 </div>
                                 <div class="elementor-element elementor-element-28dd08a7 muncul-kiri elementor-widget elementor-widget-heading" data-id="28dd08a7" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1346,7 +1250,7 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-5b0e87cd muncul-atas elementor-widget elementor-widget-image" data-id="5b0e87cd" data-element_type="widget" data-e-type="widget" data-aos="fade-right" data-aos-delay="0" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-13.webp" class="attachment-full size-full wp-image-5441" alt="">                                                                                                                    </div>
+                                                                                                                        <img width="1600" height="1067" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/jet-form-builder/3fb3b5b3befc8ef715a2c1674bf8eaf6/2025/02/Balinese-13.webp" class="attachment-full size-full wp-image-5441" alt="">                                                                                                                       </div>
                                 </div>
                                 <div class="elementor-element elementor-element-394224d1 muncul-kiri elementor-widget elementor-widget-heading" data-id="394224d1" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1354,7 +1258,7 @@ Kebumen</h2>                            </div>
                                 </div>
                                 <div class="elementor-element elementor-element-28dafa1b elementor-widget__width-auto muncul-kiri elementor-widget elementor-widget-heading" data-id="28dafa1b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <span class="elementor-heading-title elementor-size-default">13 Januari 2027</span>                             </div>
+                                        <span class="elementor-heading-title elementor-size-default">13 Januari 2027</span>                            </div>
                                 </div>
                                 <div class="elementor-element elementor-element-5d480d64 muncul-kanan2 elementor-widget elementor-widget-heading" data-id="5d480d64" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1366,7 +1270,7 @@ Kebumen</h2>                            </div>
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-35a73bc3 elementor-section-full_width elementor-section-content-middle wdsdv-enabled--yes elementor-section-height-default elementor-section-height-default" data-id="35a73bc3" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
                                                 <div class="elementor-container elementor-column-gap-no">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3ba83486" data-id="3ba83486" data-element_type="column" data-e-type="column">
@@ -1557,7 +1461,7 @@ Kebumen</h2>                            </div>
                 </div>
                                         </div>
                 </section>
-                                <section class="elementor-section elementor-inner-section elementor-element elementor-element-3c81c59 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3c81c59" data-element_type="section" data-e-type="section" id="amplop">
+                                <section class="elementor-section elementor-inner-section elementor-element elementor-element-3c81c59 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3c81c59" data-element_type="section" data-e-type="section" id="amplop" style="display: none;">
                                                 <div class="elementor-container elementor-column-gap-default">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-e9a9a6c" data-id="e9a9a6c" data-element_type="column" data-e-type="column">
                         <div class="elementor-widget-wrap elementor-element-populated">
@@ -1567,11 +1471,11 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-2b6c3be e-transform elementor-widget elementor-widget-image" data-id="2b6c3be" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_transform_scale_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.8000000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.59999999999999997779553950749686919152736663818359375,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="150" height="150" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2024/12/chip-atm1.webp" class="attachment-full size-full wp-image-4732" alt="">                                                                                                                  </div>
+                                                                                                                        <img width="150" height="150" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2024/12/chip-atm1.webp" class="attachment-full size-full wp-image-4732" alt="">                                                                                                                     </div>
                                 </div>
                                 <div class="elementor-element elementor-element-4a6550f elementor-widget elementor-widget-heading" data-id="4a6550f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Redzlan Malindo</h2>                         </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Redzlan Malindo</h2>                           </div>
                                 </div>
                                 <div class="elementor-element elementor-element-a93fa39 elementor-widget elementor-widget-heading" data-id="a93fa39" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1583,7 +1487,7 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-3366bec e-transform elementor-widget elementor-widget-image" data-id="3366bec" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_transform_scale_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.8000000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.59999999999999997779553950749686919152736663818359375,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img src="/tema-minang/assets/app.inviee.id/wp-content/uploads/2023/03/BCA.png" title="" alt="" loading="lazy">                                                                                                                 </div>
+                                                                                                                        <img src="/tema-minang/assets/app.inviee.id/wp-content/uploads/2023/03/BCA.png" title="" alt="" loading="lazy">                                                                                                                    </div>
                                 </div>
                                 <div class="elementor-element elementor-element-69c58ed elementor-widget elementor-widget-spacer" data-id="69c58ed" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -1628,11 +1532,11 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-6005432 e-transform elementor-widget elementor-widget-image" data-id="6005432" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_transform_scale_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.8000000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.59999999999999997779553950749686919152736663818359375,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="150" height="150" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2024/12/chip-atm1.webp" class="attachment-full size-full wp-image-4732" alt="">                                                                                                                  </div>
+                                                                                                                        <img width="150" height="150" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2024/12/chip-atm1.webp" class="attachment-full size-full wp-image-4732" alt="">                                                                                                                     </div>
                                 </div>
                                 <div class="elementor-element elementor-element-26809bc elementor-widget elementor-widget-heading" data-id="26809bc" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">Sri Handayani</h2>                           </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">Sri Handayani</h2>                            </div>
                                 </div>
                                 <div class="elementor-element elementor-element-bc7527f elementor-widget elementor-widget-heading" data-id="bc7527f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -1644,7 +1548,7 @@ Kebumen</h2>                            </div>
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-5370624 e-transform elementor-widget elementor-widget-image" data-id="5370624" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_transform_scale_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.8000000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0.59999999999999997779553950749686919152736663818359375,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img src="/tema-minang/assets/app.inviee.id/wp-content/uploads/2023/03/BCA.png" title="" alt="" loading="lazy">                                                                                                                 </div>
+                                                                                                                        <img src="/tema-minang/assets/app.inviee.id/wp-content/uploads/2023/03/bni.png" title="" alt="" loading="lazy">                                                                                                                    </div>
                                 </div>
                                 <div class="elementor-element elementor-element-5c02338 elementor-widget elementor-widget-spacer" data-id="5c02338" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -1741,8 +1645,8 @@ Kebumen</h2>                            </div>
                                 </div>
                                 <div class="elementor-element elementor-element-05da4b7 elementor-widget elementor-widget-heading" data-id="05da4b7" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
-                                        <h2 class="elementor-heading-title elementor-size-default">an. Anita Safitri<br>
-Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                                </div>
+                                        <h2 class="elementor-heading-title elementor-size-default">an. Redzlan Malindo<br>
+Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</h2>                         </div>
                                 </div>
                                         </div>
                 </div>
@@ -1774,11 +1678,13 @@ Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Tema
                 <div class="elementor-button-wrapper">
 
                         
-                                                <div class="copy-content spancontent" style="display: none;">an. Anita Safitri<br>
+                                                <div class="copy-content spancontent" style="display: none;">an. Redzlan Malindo<br>
 Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah</div>
                         
-                                                <a style="cursor:pointer;" class="elementor-button wdp-copy-btn" role="button" data-message="Copied" data-clipboard-text="an. Anita Safitri
-Jalan Raya Bojongsari No.5,">
+                                                <a style="cursor:pointer;" class="elementor-button wdp-copy-btn" role="button" data-message="Copied" data-clipboard-text="an. Redzlan Malindo
+Jalan Raya Bojongsari No.5,
+Gunung Putri, Citeureup, Bogor,
+Jawa Barat">
                                 
                 <div class="elementor-button-content-wrapper">
                                                 <span>
@@ -1887,10 +1793,10 @@ Jalan Raya Bojongsari No.5,">
         var btnHide = document.getElementById("btn-hide");
         var amplop = document.getElementById("amplop");
 
-        // BNG v18: kembali persis seperti tema referensi (Minang Elegance) —
-        // amplop digital TERSEMBUNYI saat halaman dimuat dan hanya muncul
-        // setelah tombol "KLIK DI SINI" ditekan
+        // Sembunyikan btn-hide dan amplop saat halaman dimuat
         btnHide.style.display = "none";
+        /* BNG v18: kembali persis seperti tema referensi — amplop TERSEMBUNYI
+           saat halaman dimuat, muncul setelah "KLIK DI SINI" */
         amplop.style.display = "none";
 
         // Fungsi untuk menampilkan btn-hide dan amplop saat btnAmplop diklik
@@ -1964,51 +1870,51 @@ Jalan Raya Bojongsari No.5,">
                                 <div class="elementor-element elementor-element-75641dc muncul-atas elementor-widget elementor-widget-gallery" data-id="75641dc" data-element_type="widget" data-e-type="widget" data-settings="{&quot;gallery_layout&quot;:&quot;justified&quot;,&quot;background_overlay_hover_animation&quot;:&quot;exit-zoom-out&quot;,&quot;content_hover_animation&quot;:&quot;enter-zoom-in&quot;,&quot;ideal_row_height_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:250,&quot;sizes&quot;:[]},&quot;ideal_row_height&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:300,&quot;sizes&quot;:[]},&quot;ideal_row_height_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:250,&quot;sizes&quot;:[]},&quot;lazyload&quot;:&quot;yes&quot;,&quot;gap&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;gap_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;gap_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;link_to&quot;:&quot;file&quot;,&quot;overlay_background&quot;:&quot;yes&quot;}" data-widget_type="gallery.default">
                                 <div class="elementor-widget-container">
                                                         <div class="elementor-gallery__container">
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-1.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjMsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMS5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-1.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-1.jpg" data-width="1067" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-2.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjQsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMi5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-2.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-2.jpg" data-width="1600" data-height="1067" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-3.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjUsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMy5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-3.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-3.jpg" data-width="1067" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-4.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjcsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktNC5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-4.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-4.jpg" data-width="1067" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-6.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjksICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktNi5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-6.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-6.jpg" data-width="1083" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-7.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzAsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktNy5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-7.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-7.jpg" data-width="1091" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-10.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzMsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMTAuanBnIiwgInNsaWRlc2hvdyI6ICI3NTY0MWRjIn0%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-10.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-10.jpg" data-width="1600" data-height="1067" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-8.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzEsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktOC5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-8.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-8.jpg" data-width="1067" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-9.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzIsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktOS5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-9.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-9.jpg" data-width="1095" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-11.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzQsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMTEuanBnIiwgInNsaWRlc2hvdyI6ICI3NTY0MWRjIn0%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-11.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-11.jpg" data-width="1600" data-height="1067" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-5.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MjgsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktNS5qcGciLCAic2xpZGVzaG93IjogIjc1NjQxZGMifQ%3D%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-5.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-5.jpg" data-width="1067" data-height="1600" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
-                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-12.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc" data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6IDU0MzYsICJ1cmwiOiAiXC9jdXN0b21lclwvcmVkemxhbi15YW5pXC9mb3RvXC9nYWxlcmktMTIuanBnIiwgInNsaWRlc2hvdyI6ICI3NTY0MWRjIn0%3D">
+                                                        <a class="e-gallery-item elementor-gallery-item elementor-animated-content" href="/customer/redzlan-yani/foto/galeri-12.jpg" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="75641dc">
                                         <div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="/customer/redzlan-yani/foto/galeri-12.jpg" data-width="1600" data-height="1067" aria-label="" role="img"></div>
                                                                                         <div class="elementor-gallery-item__overlay"></div>
                                                                                                                 </a>
@@ -2130,11 +2036,11 @@ Jalan Raya Bojongsari No.5,">
                         <div class="elementor-widget-wrap elementor-element-populated">
                                                 <div class="elementor-element elementor-element-05e4d04 elementor-absolute animated-slow e-transform e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="05e4d04" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownLeft&quot;,&quot;_transform_flipX_effect&quot;:&quot;transform&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                       </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                  </div>
                                 </div>
                                 <div class="elementor-element elementor-element-4745faf elementor-absolute animated-slow e-transform elementor-invisible elementor-widget elementor-widget-image" data-id="4745faf" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;rotateInDownRight&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                       </div>
+                                                                                                                        <img width="488" height="606" src="/tema-minang/assets/hi.inviee.id/wp-content/uploads/2025/07/bunga-minang-Pc6Gt1.webp" class="attachment-full size-full wp-image-50406" alt="">                                                                                                                  </div>
                                 </div>
                                 <div class="elementor-element elementor-element-9e2100a elementor-widget elementor-widget-spacer" data-id="9e2100a" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
                                 <div class="elementor-widget-container">
@@ -2632,7 +2538,7 @@ Jalan Raya Bojongsari No.5,">
                                 </div>
                                 <div class="elementor-element elementor-element-4521f2d9 elementor-widget__width-auto zoom-out elementor-widget elementor-widget-image" data-id="4521f2d9" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
                                 <div class="elementor-widget-container">
-                                                                                                                        <img width="1280" height="1600" src="/customer/redzlan-yani/foto/berdua.jpg" class="attachment-large size-large wp-image-5451" alt="">                                                                                                                  </div>
+                                                                                                                        <img width="1280" height="1600" src="/customer/redzlan-yani/foto/berdua.jpg" class="attachment-large size-large wp-image-5451" alt="">                                                                                                                        </div>
                                 </div>
                                 <div class="elementor-element elementor-element-6c268c28 muncul-atas elementor-widget elementor-widget-heading" data-id="6c268c28" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
                                 <div class="elementor-widget-container">
@@ -2652,7 +2558,7 @@ Jalan Raya Bojongsari No.5,">
                 </section>
                 </div>
                                         </div>
-                </section>
+                </div></section>
                                 <section class="elementor-section elementor-inner-section elementor-element elementor-element-e36547d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="e36547d" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
                                                 <div class="elementor-container elementor-column-gap-no">
                                         <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-d311c72" data-id="d311c72" data-element_type="column" data-e-type="column">
@@ -2708,7 +2614,7 @@ Jalan Raya Bojongsari No.5,">
                                                         <div class="elementor-icon-box-wrapper">
 
                                                 <div class="elementor-icon-box-icon">
-                                <a href="#" target="_blank" class="elementor-icon" tabindex="-1" aria-label="Urang Minang Baralek Gadang - Randy Chow Ft. Yeyen Zymra lagu Minang">
+                                <a href="#" target="_blank" class="elementor-icon" tabindex="-1" aria-label="Musik Undangan">
                                 <i aria-hidden="true" class="fas fa-music"></i>                         </a>
                         </div>
                         
@@ -2727,10 +2633,10 @@ Jalan Raya Bojongsari No.5,">
                                 </div>
                                 </div>
                                 </div>
-                                </div>
+                                </section></div>
                                 </div>
                                                 </div>
-                                </div>
+                                </section></div>
                                 <div class="elementor-element elementor-element-96fe884 elementor-widget elementor-widget-html" data-id="96fe884" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
                                 <div class="elementor-widget-container">
                                         <script>
@@ -2955,16 +2861,16 @@ window.addEventListener("scroll", function() {
                 </div>
                                                 </div>
                                 </div>
-                                        </div>
-                </div>
-                                        </div>
-                </section>
+                                        
+                
+                                        
+                
                 <div class="elementor-element elementor-element-a96fb20 e-flex e-con-boxed e-con e-parent" data-id="a96fb20" data-element_type="container" data-e-type="container">
                                         <div class="e-con-inner">
                                 <div class="elementor-element elementor-element-4dd2719 elementor-widget__width-auto elementor-fixed elementor-view-framed elementor-shape-circle elementor-widget elementor-widget-global elementor-global-148004 elementor-widget-wds_audio" data-id="4dd2719" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;fixed&quot;}" data-widget_type="wds_audio.default">
                                 <div class="elementor-widget-container">
                                         <script type="text/javascript">
-var WdsAudio = {"source":"url","audio_link":"\/customer\/redzlan-yani\/music.mp3","audio_start":"","audio_end":"","autoplay":false}
+var WdsAudio = {"source":"url","audio_link":"assets\/assets.inviee.id\/Urang-Minang-Baralek-Gadang--Randy-Chow-Feat-Yeyen-Zymra--lagu-Minang-Terbaru-2022.mp3","audio_start":"","audio_end":"","autoplay":false}
 </script>
 
 
@@ -3252,21 +3158,14 @@ var WdsAudio = {"source":"url","audio_link":"\/customer\/redzlan-yani\/music.mp3
                                 </div>
                                         </div>
                                 </div>
-                                        </div>
-                </div>
-                                        </div>
-                </section>
-                                
+                                        
+                
+                                        
                 
                                 
+                                
                 
-        <script>
-(function(){
-  if(!document.getElementById('eltemplate-btnAmplop')){var d=document.createElement('div');d.id='eltemplate-btnAmplop';d.style.display='none';(document.body||document.documentElement).appendChild(d);}
-  if(!document.getElementById('eltemplate-amplop')){var d2=document.createElement('div');d2.id='eltemplate-amplop';d2.style.display='none';(document.body||document.documentElement).appendChild(d2);}
-})();
-</script>
-<script defer="" src="data:text/javascript;base64,ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiRE9NQ29udGVudExvYWRlZCIsIGZ1bmN0aW9uKCkgewogICAgLy8gTWVtYXN0aWthbiBoYWxhbWFuIHNlbGFsdSBkaW11YXQgZGFyaSBhdGFzIHRhbnBhIGFuaW1hc2kKICAgIHdpbmRvdy5zY3JvbGxUbygwLCAwKTsKCiAgICAvLyBNZW5hbWJhaGthbiBtZXRhIHRhZyBrZSBoZWFkCiAgICBjb25zdCBtZXRhVmlld3BvcnQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdtZXRhJyk7CiAgICBtZXRhVmlld3BvcnQubmFtZSA9ICJ2aWV3cG9ydCI7CiAgICBtZXRhVmlld3BvcnQuY29udGVudCA9ICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wLCBtYXhpbXVtLXNjYWxlPTEuMCwgdXNlci1zY2FsYWJsZT1ubyI7CiAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKG1ldGFWaWV3cG9ydCk7CgogICAgY29uc3QgdG9tYm9sQ292ZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZWx0ZW1wbGF0ZS1idG5Db3ZlciIpOwoKICAgIC8vIENlayBhcGFrYWggZWxlbWVuIHRvbWJvbC1idWthIGFkYQogICAgaWYgKHRvbWJvbENvdmVyKSB7CiAgICAgICAgZGlzYWJsZVNjcm9sbGluZygpOwogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gImhpZGRlbiI7CiAgICAgICAgZG9jdW1lbnQuYm9keS5zdHlsZS5oZWlnaHQgPSAiMTAwdmgiOyAvLyBQZXJiYWlrYW4gdHlwbzogaGVpZ3RoIC0+IGhlaWdodAoKICAgICAgICB0b21ib2xDb3Zlci5vbmNsaWNrID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIG15RnVuY3Rpb24oKTsKICAgICAgICB9OwogICAgfQoKICAgIGNvbnN0IHdkcEF1ZGlvID0gZG9jdW1lbnQuYm9keS5jb250YWlucyhkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc29uZycpKSA/IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb25nJykgOiBmYWxzZTsKICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInZpc2liaWxpdHljaGFuZ2UiLCBldmVudCA9PiB7CiAgICAgICAgaWYgKGRvY3VtZW50LnZpc2liaWxpdHlTdGF0ZSA9PT0gInZpc2libGUiKSB7CiAgICAgICAgICAgIHdkcEF1ZGlvICYmIHdkcEF1ZGlvLnBsYXkoKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICB3ZHBBdWRpbyAmJiB3ZHBBdWRpby5wYXVzZSgpOwogICAgICAgIH0KICAgIH0pOwoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5vbmFrdGlma2FuIHNjcm9sbGluZwogICAgZnVuY3Rpb24gZGlzYWJsZVNjcm9sbGluZygpIHsKICAgICAgICB2YXIgeCA9IHdpbmRvdy5zY3JvbGxYOwogICAgICAgIHZhciB5ID0gd2luZG93LnNjcm9sbFk7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIHdpbmRvdy5zY3JvbGxUbyh4LCB5KTsKICAgICAgICB9OwogICAgfQoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5nYWt0aWZrYW4gc2Nyb2xsaW5nCiAgICBmdW5jdGlvbiBlbmFibGVTY3JvbGxpbmcoKSB7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7fTsKICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVtdXRhciBhdWRpbwogICAgZnVuY3Rpb24gcGxheUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGxheSgpOwogICAgICAgIH0KICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVuZ2hlbnRpa2FuIGF1ZGlvCiAgICBmdW5jdGlvbiBwYXVzZUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGF1c2UoKTsKICAgICAgICB9CiAgICB9CgogICAgLy8gRnVuZ3NpIHVudHVrIGRpamFsYW5rYW4gc2FhdCB0b21ib2wgZGlrbGlrCiAgICBmdW5jdGlvbiBteUZ1bmN0aW9uKCkgewogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gInVuc2V0IjsKICAgICAgICB0b21ib2xDb3Zlci5zdHlsZS52aXNpYmlsaXR5ID0gImhpZGRlbiI7CiAgICAgICAgZW5hYmxlU2Nyb2xsaW5nKCk7CiAgICAgICAgcGxheUF1ZGlvKCk7CiAgICB9CgogICAgLy8galF1ZXJ5IHVudHVrIGVmZWsgZmFkZQogICAgalF1ZXJ5KGZ1bmN0aW9uKCQpIHsKICAgICAgICAkKCcjZWx0ZW1wbGF0ZS1idG5Db3ZlcicpLmNsaWNrKGZ1bmN0aW9uKCkgewogICAgICAgICAgICAkKHRoaXMpLnBhcmVudHMoJyNlbHRlbXBsYXRlLWNvdmVyJykuZmFkZU91dCg1MDApOwogICAgICAgIH0pOwogICAgfSk7Cn0pOwoKdmFyIGVsYnRuQW1wbG9wID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImVsdGVtcGxhdGUtYnRuQW1wbG9wIik7CnZhciBlbGFtcGxvcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJlbHRlbXBsYXRlLWFtcGxvcCIpOwoKZWxidG5BbXBsb3Aub25jbGljayA9IGZ1bmN0aW9uKCkgewogICAgaWYgKGVsYW1wbG9wLnN0eWxlLmRpc3BsYXkgPT09ICJibG9jayIpIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gIm5vbmUiOwogICAgfSBlbHNlIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gImJsb2NrIjsKICAgIH0KfTs=">
+        <script defer="" src="data:text/javascript;base64,ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiRE9NQ29udGVudExvYWRlZCIsIGZ1bmN0aW9uKCkgewogICAgLy8gTWVtYXN0aWthbiBoYWxhbWFuIHNlbGFsdSBkaW11YXQgZGFyaSBhdGFzIHRhbnBhIGFuaW1hc2kKICAgIHdpbmRvdy5zY3JvbGxUbygwLCAwKTsKCiAgICAvLyBNZW5hbWJhaGthbiBtZXRhIHRhZyBrZSBoZWFkCiAgICBjb25zdCBtZXRhVmlld3BvcnQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdtZXRhJyk7CiAgICBtZXRhVmlld3BvcnQubmFtZSA9ICJ2aWV3cG9ydCI7CiAgICBtZXRhVmlld3BvcnQuY29udGVudCA9ICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wLCBtYXhpbXVtLXNjYWxlPTEuMCwgdXNlci1zY2FsYWJsZT1ubyI7CiAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKG1ldGFWaWV3cG9ydCk7CgogICAgY29uc3QgdG9tYm9sQ292ZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZWx0ZW1wbGF0ZS1idG5Db3ZlciIpOwoKICAgIC8vIENlayBhcGFrYWggZWxlbWVuIHRvbWJvbC1idWthIGFkYQogICAgaWYgKHRvbWJvbENvdmVyKSB7CiAgICAgICAgZGlzYWJsZVNjcm9sbGluZygpOwogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gImhpZGRlbiI7CiAgICAgICAgZG9jdW1lbnQuYm9keS5zdHlsZS5oZWlnaHQgPSAiMTAwdmgiOyAvLyBQZXJiYWlrYW4gdHlwbzogaGVpZ3RoIC0+IGhlaWdodAoKICAgICAgICB0b21ib2xDb3Zlci5vbmNsaWNrID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIG15RnVuY3Rpb24oKTsKICAgICAgICB9OwogICAgfQoKICAgIGNvbnN0IHdkcEF1ZGlvID0gZG9jdW1lbnQuYm9keS5jb250YWlucyhkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc29uZycpKSA/IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb25nJykgOiBmYWxzZTsKICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInZpc2liaWxpdHljaGFuZ2UiLCBldmVudCA9PiB7CiAgICAgICAgaWYgKGRvY3VtZW50LnZpc2liaWxpdHlTdGF0ZSA9PT0gInZpc2libGUiKSB7CiAgICAgICAgICAgIHdkcEF1ZGlvICYmIHdkcEF1ZGlvLnBsYXkoKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICB3ZHBBdWRpbyAmJiB3ZHBBdWRpby5wYXVzZSgpOwogICAgICAgIH0KICAgIH0pOwoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5vbmFrdGlma2FuIHNjcm9sbGluZwogICAgZnVuY3Rpb24gZGlzYWJsZVNjcm9sbGluZygpIHsKICAgICAgICB2YXIgeCA9IHdpbmRvdy5zY3JvbGxYOwogICAgICAgIHZhciB5ID0gd2luZG93LnNjcm9sbFk7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7CiAgICAgICAgICAgIHdpbmRvdy5zY3JvbGxUbyh4LCB5KTsKICAgICAgICB9OwogICAgfQoKICAgIC8vIEZ1bmdzaSB1bnR1ayBtZW5nYWt0aWZrYW4gc2Nyb2xsaW5nCiAgICBmdW5jdGlvbiBlbmFibGVTY3JvbGxpbmcoKSB7CiAgICAgICAgd2luZG93Lm9uc2Nyb2xsID0gZnVuY3Rpb24oKSB7fTsKICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVtdXRhciBhdWRpbwogICAgZnVuY3Rpb24gcGxheUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGxheSgpOwogICAgICAgIH0KICAgIH0KCiAgICAvLyBGdW5nc2kgdW50dWsgbWVuZ2hlbnRpa2FuIGF1ZGlvCiAgICBmdW5jdGlvbiBwYXVzZUF1ZGlvKCkgewogICAgICAgIGNvbnN0IHggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic29uZyIpOwogICAgICAgIGlmICh4KSB7CiAgICAgICAgICAgIHgucGF1c2UoKTsKICAgICAgICB9CiAgICB9CgogICAgLy8gRnVuZ3NpIHVudHVrIGRpamFsYW5rYW4gc2FhdCB0b21ib2wgZGlrbGlrCiAgICBmdW5jdGlvbiBteUZ1bmN0aW9uKCkgewogICAgICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3dZID0gInVuc2V0IjsKICAgICAgICB0b21ib2xDb3Zlci5zdHlsZS52aXNpYmlsaXR5ID0gImhpZGRlbiI7CiAgICAgICAgZW5hYmxlU2Nyb2xsaW5nKCk7CiAgICAgICAgcGxheUF1ZGlvKCk7CiAgICB9CgogICAgLy8galF1ZXJ5IHVudHVrIGVmZWsgZmFkZQogICAgalF1ZXJ5KGZ1bmN0aW9uKCQpIHsKICAgICAgICAkKCcjZWx0ZW1wbGF0ZS1idG5Db3ZlcicpLmNsaWNrKGZ1bmN0aW9uKCkgewogICAgICAgICAgICAkKHRoaXMpLnBhcmVudHMoJyNlbHRlbXBsYXRlLWNvdmVyJykuZmFkZU91dCg1MDApOwogICAgICAgIH0pOwogICAgfSk7Cn0pOwoKdmFyIGVsYnRuQW1wbG9wID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImVsdGVtcGxhdGUtYnRuQW1wbG9wIik7CnZhciBlbGFtcGxvcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJlbHRlbXBsYXRlLWFtcGxvcCIpOwoKZWxidG5BbXBsb3Aub25jbGljayA9IGZ1bmN0aW9uKCkgewogICAgaWYgKGVsYW1wbG9wLnN0eWxlLmRpc3BsYXkgPT09ICJibG9jayIpIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gIm5vbmUiOwogICAgfSBlbHNlIHsKICAgICAgICBlbGFtcGxvcC5zdHlsZS5kaXNwbGF5ID0gImJsb2NrIjsKICAgIH0KfTs=">
         </script>
         <style>
         @import url("data:text/css;base64,LyoqCiAqIEFsbCBvZiB0aGUgQ1NTIGZvciB5b3VyIHB1YmxpYy1mYWNpbmcgZnVuY3Rpb25hbGl0eSBzaG91bGQgYmUKICogaW5jbHVkZWQgaW4gdGhpcyBmaWxlLgogKi8KICAvKiBVbnR1ayBkZXNrdG9wICovCiNkZXNrX2NvdiB7CiAgICBwb3NpdGlvbjogZml4ZWQ7ICAKICAgIGxlZnQ6IDA7ICAKICAgIHRvcDogMDsgIAogICAgd2lkdGg6IGNhbGMoMTAwJSAtIDUwMHB4KTsgIAogICAgaGVpZ2h0OiAxMDB2aDsgIAogICAgb3ZlcmZsb3c6IGhpZGRlbjsgCn0KCiNpc2kgewogICAgbWFyZ2luLWxlZnQ6IGNhbGMoMTAwJSAtIDUwMHB4KTsgIAogICAgd2lkdGg6IDUwMHB4OyAKfQoKLmFqYWliZml4ZWQgLmVsZW1lbnRvci1iYWNrZ3JvdW5kLW92ZXJsYXkgewogICAgcG9zaXRpb246IGZpeGVkICFpbXBvcnRhbnQ7IAogICAgdG9wOiAwIWltcG9ydGFudDsKICAgIGxlZnQ6IGNhbGMoMTAwJSAtIDUwMHB4KSFpbXBvcnRhbnQ7CiAgICB3aWR0aDogNTAwcHghaW1wb3J0YW50OwogICAgcG9pbnRlci1ldmVudHM6bm9uZTsKfQouYWphaWJmaXhlZEMgLmVsZW1lbnRvci1iYWNrZ3JvdW5kLW92ZXJsYXksIC5hamFpYmZpeGVkQzo6YmVmb3JlIHsKICAgIHBvc2l0aW9uOiBmaXhlZCAhaW1wb3J0YW50OyAKICAgIHRvcDogMCFpbXBvcnRhbnQ7CiAgICBsZWZ0OiBjYWxjKDEwMCUgLSA1MDBweCkhaW1wb3J0YW50OwogICAgd2lkdGg6IDUwMHB4IWltcG9ydGFudDsKICAgIHBvaW50ZXItZXZlbnRzOm5vbmU7Cn0KCkBtZWRpYSAobWF4LXdpZHRoOiA1MDBweCkgewogICAgI2Rlc2tfY292IHsKICAgICAgICBkaXNwbGF5OiBub25lOyAKICAgIH0KfQoKQG1lZGlhIChtYXgtd2lkdGg6IDkwMHB4KSBhbmQgKG1pbi13aWR0aDo3NjhweCkgewogICAgI2Rlc2tfY292IHsKICAgICAgICB3aWR0aDogNTAlOyAKICAgIH0KCiAgICAjaXNpIHsKICAgICAgICBtYXJnaW4tbGVmdDogNTAlOyAKICAgICAgICB3aWR0aDogNTAlOyAKICAgIH0KICAgIC5hamFpYmZpeGVkIC5lbGVtZW50b3ItYmFja2dyb3VuZC1vdmVybGF5IHsKICAgICAgICBsZWZ0OiA1MCUhaW1wb3J0YW50OwogICAgICAgIHdpZHRoOiA1MCUhaW1wb3J0YW50OwogICAgfSAgICAKICAgIC5hamFpYmZpeGVkQyAuZWxlbWVudG9yLWJhY2tncm91bmQtb3ZlcmxheSwgLmFqYWliZml4ZWRDOjpiZWZvcmUgewogICAgICAgIGxlZnQ6IDUwJSFpbXBvcnRhbnQ7CiAgICAgICAgd2lkdGg6IDUwJSFpbXBvcnRhbnQ7CiAgICB9Cn0KQG1lZGlhIChtYXgtd2lkdGg6IDc2OHB4KSB7CiAgICAjZGVza19jb3YgewogICAgICAgIGRpc3BsYXk6IG5vbmU7IAogICAgfQoKICAgICNpc2kgewogICAgICAgIG1hcmdpbi1sZWZ0OiBhdXRvOwogICAgICAgIG1hcmdpbi1yaWdodDogYXV0bzsKICAgICAgICB3aWR0aDogMTAwJTsKICAgIH0KICAgIC5hamFpYmZpeGVkIC5lbGVtZW50b3ItYmFja2dyb3VuZC1vdmVybGF5IHsKICAgICAgICAvKiBBdHVyIHVsYW5nIHByb3BlcnRpIHVudHVrIHNlc3VhaSBkZW5nYW4gYXR1cmFuICNpc2kgcGFkYSB1a3VyYW4gbGF5YXIgaW5pICovCiAgICAgICAgbGVmdDogMCFpbXBvcnRhbnQ7CiAgICAgICAgd2lkdGg6IDEwMCUgIWltcG9ydGFudDsgLyogU2VzdWFpIGRlbmdhbiBsZWJhciAjaXNpIHBhZGEgYnJlYWtwb2ludCBpbmkgKi8KICAgIH0KICAgIC5hamFpYmZpeGVkQyAuZWxlbWVudG9yLWJhY2tncm91bmQtb3ZlcmxheSwgLmFqYWliZml4ZWRDOjpiZWZvcmUgewogICAgICAgIC8qIEF0dXIgdWxhbmcgcHJvcGVydGkgdW50dWsgc2VzdWFpIGRlbmdhbiBhdHVyYW4gI2lzaSBwYWRhIHVrdXJhbiBsYXlhciBpbmkgKi8KICAgICAgICBsZWZ0OiAwIWltcG9ydGFudDsKICAgICAgICB3aWR0aDogMTAwJSAhaW1wb3J0YW50OyAvKiBTZXN1YWkgZGVuZ2FuIGxlYmFyICNpc2kgcGFkYSBicmVha3BvaW50IGluaSAqLwogICAgfQp9Cgpib2R5ewogICAgb3ZlcmZsb3cteDogaGlkZGVuICFpbXBvcnRhbnQ7Cn0KaHRtbCB7CiAgc2Nyb2xsLWJlaGF2aW9yOiBhdXRvICFpbXBvcnRhbnQ7IC8qIE5vbmFrdGlma2FuIHNtb290aCBzY3JvbGxpbmcgKi8KfQpAbWVkaWEgKG1pbi13aWR0aDogOTkwcHgpIHsKOjotd2Via2l0LXNjcm9sbGJhciB7CiAgd2lkdGg6IDEwcHg7Cn0KCjo6LXdlYmtpdC1zY3JvbGxiYXItdHJhY2sgewogIGJhY2tncm91bmQtY29sb3I6IHRyYW5zcGFyZW50Owp9Cgo6Oi13ZWJraXQtc2Nyb2xsYmFyLXRodW1iIHsKICBiYWNrZ3JvdW5kLWNvbG9yOiAjZDZkZWUxOwogIGJvcmRlci1yYWRpdXM6IDIwcHg7CiAgYm9yZGVyOiAycHggc29saWQgdHJhbnNwYXJlbnQ7CiAgYmFja2dyb3VuZC1jbGlwOiBjb250ZW50LWJveDsKfQoKOjotd2Via2l0LXNjcm9sbGJhci10aHVtYjpob3ZlciB7CiAgYmFja2dyb3VuZC1jb2xvcjogI2E4YmJiZjsKfQp9CgojZWx0ZW1wbGF0ZS1hbXBsb3B7CiAgICBkaXNwbGF5OiBub25lOwp9CgojZWx0ZW1wbGF0ZS1idG5Db3ZlciwgI2VsdGVtcGxhdGUtYnRuQW1wbG9wewpjdXJzb3I6IHBvaW50ZXI7Cn0=");
@@ -4466,15 +4365,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <script id="wp-i18n-js-after">
-try{window.wp=window.wp||{};window.wp.i18n=window.wp.i18n||{setLocaleData:function(){},__:function(s){return s}};window.wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );}catch(e){}
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 //# sourceURL=wp-i18n-js-after
 </script>
 
 
 
 
-
-
+<script id="eltemplate-script-js-extra">
+var _eltemplateobject = {"ajaxurl":"#","home_url":"https://bernaunginv.my.id","site_url":"https://bernaunginv.my.id","site_title":"Inviee.id","code_nonce":"5afb87062d","member_area":"https://member.eltemplate.vip/","nonce_key":"_eltemplate_nonce","_eltemplate_nonce":"065c9f014b","is_admin":"","page":"eltemplate-license"};
+//# sourceURL=eltemplate-script-js-extra
+</script>
+<script id="eltemplate-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/eltemplate/admin/js/license.min.js?ver=2.0.0"></script>
 <script id="saic_library-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingsaas-pro/assets/plugins/custom/commentpress/saic_lib.js?ver=2.10.7"></script>
 <script id="wds_rsvp-js-extra">
 var WDS_RSVP = {"ajaxurl":"#","nonce":"1c7f6dd721","jPagesNum":"10","textCounterNum":"500","thanksComment":"Terima kasih atas ucapan Anda!","duplicateComment":"Anda mungkin membiarkan salah satu kolom kosong, atau menggandakan komentar","guestMax":"3","textNavNext":"Next","textNavPrev":"Previous"};
@@ -4486,8 +4388,11 @@ var WDS_RSVP = {"ajaxurl":"#","nonce":"1c7f6dd721","jPagesNum":"10","textCounter
 <script id="exad-main-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/exad-scripts.min.js?ver=3.2.1.5"></script>
 <script id="qr-code-styling-js" src="/tema-minang/assets/unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
 <script id="kirimkit-js" src="/tema-minang/assets/cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-
-
+<script id="wdp-script-js-extra">
+var _wdpobject = {"ajaxurl":"#","home_url":"https://bernaunginv.my.id","site_url":"https://bernaunginv.my.id","site_title":"Inviee.id","code_nonce":"5afb87062d","member_area":"https://akses.weddingpress.net/","nonce_key":"_wdp_nonce","_wdp_nonce":"fb2cbf4358","is_admin":""};
+//# sourceURL=wdp-script-js-extra
+</script>
+<script id="wdp-script-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/license.min.js?ver=3.2.1.5"></script>
 <script id="elementor-webpack-runtime-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.3.6"></script>
 <script id="elementor-frontend-modules-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.3.6"></script>
 <script id="jquery-ui-core-js-before">
@@ -4496,7 +4401,7 @@ jQuery.uiBackCompat = true;
 </script>
 
 <script id="elementor-frontend-js-before">
-var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Bagikan di Facebook","shareOnX":"Share on X","pinIt":"Buat Pin","download":"Unduh","downloadImage":"Unduh gambar","fullscreen":"Layar Penuh","zoom":"Perbesar","share":"Bagikan","playVideo":"Putar Video","previous":"Sebelumnya","next":"Selanjutnya","close":"Tutup","a11yCarouselPrevSlideMessage":"Slide sebelumnya","a11yCarouselNextSlideMessage":"Slide selanjutnya","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Layar lebar","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.3.6","is_static":false,"experimentalFeatures":{"container":true,"theme_builder_v2":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"\/tema-minang\/assets\/hi.inviee.id\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"assets\/bernaunginv.my.id\/wp-admin\/admin-ajax.php","uploadUrl":"\/tema-minang\/assets\/hi.inviee.id\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"fbbd3e2152","atomicFormsSendForm":"45faf4fbae"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes"},"post":{"id":79780,"title":"Yani%20%26%20Redzlan","excerpt":"","featuredImage":"\/tema-minang\/assets\/hi.inviee.id\/wp-content\/uploads\/2024\/08\/Minang-14-fi.webp"}};
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Bagikan di Facebook","shareOnX":"Share on X","pinIt":"Buat Pin","download":"Unduh","downloadImage":"Unduh gambar","fullscreen":"Layar Penuh","zoom":"Perbesar","share":"Bagikan","playVideo":"Putar Video","previous":"Sebelumnya","next":"Selanjutnya","close":"Tutup","a11yCarouselPrevSlideMessage":"Slide sebelumnya","a11yCarouselNextSlideMessage":"Slide selanjutnya","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Layar lebar","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.3.6","is_static":false,"experimentalFeatures":{"container":true,"theme_builder_v2":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"\/tema-minang\/assets\/hi.inviee.id\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"assets\/bernaunginv.my.id\/wp-admin\/admin-ajax.php","uploadUrl":"assets\/hi.inviee.id\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"fbbd3e2152","atomicFormsSendForm":"45faf4fbae"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes"},"post":{"id":79780,"title":"Yani%20%26%20Redzlan","excerpt":"","featuredImage":"/customer/redzlan-yani/foto/cover.jpg"}};
 //# sourceURL=elementor-frontend-js-before
 </script>
 <script id="elementor-frontend-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.3.6"></script>
@@ -4523,11 +4428,6 @@ var ElementorProFrontendConfig = {"ajaxurl":"assets\/bernaunginv.my.id\/wp-admin
 //# sourceURL=elementor-pro-frontend-js-before
 </script>
 <script id="elementor-pro-frontend-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.3"></script>
-<script>
-/* Shim wp.i18n untuk elements-handlers (wp-includes dist tidak tersedia statis) */
-window.wp = window.wp || {};
-window.wp.i18n = window.wp.i18n || { __: function(s){ return s; }, _x: function(s){ return s; }, sprintf: function(f){ return f; }, setLocaleData: function(){} };
-</script>
 <script id="pro-elements-handlers-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.3"></script>
 <script id="bdt-uikit-js" src="/tema-minang/assets/hi.inviee.id/wp-content/plugins/weddingpress/assets/js/modules/bdt-uikit.js?ver=3.15.1"></script>
 <script id="weddingpress-wdp-js-extra">
@@ -4742,7 +4642,7 @@ var sendkit_ajax = {"ajax_url":"#"};
 
                 
                                         
-                    
+                    <!-- BNG v15: audio duplikat (lagu tema jawa) dihapus; tombol mengambang memutar #song utama -->
 
                 
                 <div class="elementor-icon-wrapper" id="unmute-sound" style="display: block; line-height: 0;">
@@ -4756,14 +4656,86 @@ var sendkit_ajax = {"ajax_url":"#"};
                 </div>
 
             </div></div>
+<style id="bng-foto-customer">
+/* === BNG v19: slot DESAIN kembali diatur post-79781.css (CSS asli tema,
+   sama dengan referensi temuwaktu). Override foto pada slot desain
+   (kartu cover 4fa2f33c, cover kiri 2a2c9842, layar Nama Tamu 446a84af,
+   fallback video e1cc96d) DIHAPUS — sebelumnya foto mempelai menutupi
+   desain tema sehingga tema terasa hilang. Foto pasangan tetap tampil di
+   slot foto: slideshow hero, foto mempelai, Our Gallery, love story,
+   gambar check-in, og:image. === */
+
+/* Save The Date, We Found Love, kartu Akad/Resepsi, amplop digital,
+   Gift Registry, rekening, Kirim Kado, section penutup, kartu cover:
+   tanpa override -> background desain tema asli dari post-79781.css,
+   persis referensi temuwaktu. */
+/* v22: inisial Y | R di cover — jarak sedang, selaras dengan rasa layout
+   "We Found Love" (Yani ... Redzlan): tidak rapat menempel pemisah,
+   tidak pula berjauhan ke pinggir. Y & R tetap satu grup di tengah. */
+.elementor-79781 .elementor-element-5b501de > .elementor-container{justify-content:center !important;}
+.elementor-79781 .elementor-element-4c8d0e02,
+.elementor-79781 .elementor-element-7c7081d6,
+.elementor-79781 .elementor-element-4778367e{width:auto !important;flex:0 0 auto !important;}
+.elementor-79781 .elementor-element-5bbacfd .elementor-heading-title{margin-right:34px !important;}
+.elementor-79781 .elementor-element-906d14c .elementor-heading-title{margin-left:34px !important;}
+/* BNG v18: aturan blanket ".elementor-column{width:100% !important}" DIHAPUS.
+   CSS inti Elementor sudah menumpuk semua kolom di layar mobile; aturan
+   blanket !important justru menimpa lebar kolom desain tema (Y|R = 45%/10%/45%,
+   kartu akad 65%/35%) sehingga Y dan R terpisah jauh di layar mobile. */
+@media(max-width:767px){
+  .elementor-element-4c8d0e02,.elementor-element-7c7081d6,.elementor-element-4778367e{width:auto !important;flex:0 0 auto !important}
+  .elementor-element-5b501de > .elementor-container{justify-content:center !important}
+  .elementor-element-5bbacfd .elementor-heading-title{margin-right:24px !important}
+  .elementor-element-906d14c .elementor-heading-title{margin-left:24px !important}
+}
+/* Tombol musik mengambang: selalu terlihat di pojok kanan bawah */
+#wds-audio-container{right:20px !important;bottom:20px !important;z-index:99999 !important;}
+/* BNG v18: amplop digital (Wedding Gift) tersembunyi sejak awal — muncul
+   hanya setelah tombol "KLIK DI SINI" (script show-hide menimpanya dengan
+   style inline display:block saat tombol ditekan) */
+#amplop{display:none}
+/* === BNG v21: FOOTER BERNAUNG (satu-satunya footer) ===
+   Footer Elementor 370686 (latar merah lama) dihapus; widget musiknya
+   dipindah keluar agar tombol pause/play tetap ada.
+   footer.py-10 (brand Bernaung):
+   - latar MERAH TEMA #5D0505 (menggantikan hitam), teks kontrasnya dinaikkan;
+   - PC/tablet: kotak footer HANYA di strip kanan (margin-left 70%/60%, sama
+     dengan kolom konten tema 2346671d) — footer tampil jelas di ujung bawah
+     scroll namun KOTAKNYA tidak pernah masuk/menutup panel statis kiri;
+   - v22 PERBAIKAN MOBILE: kolom tema memakai position:relative + z-index
+     9998 (elementor-element-2346671d), sehingga di MOBILE footer lama
+     (position:static, z-index auto) TERTUTUP section penutup — footer
+     "tidak muncul di handphone". Kini position:relative + z-index 9998
+     berlaku di SEMUA viewport (dasar), jadi footer selalu terlihat:
+     mobile full width + PC/tablet tetap strip kanan. */
+footer.py-10{background-color:#5D0505 !important;position:relative !important;z-index:9998 !important;}
+footer.py-10.border-t{border-top-color:rgba(255,255,255,.14) !important;}
+footer.py-10 .text-gray-500{color:rgba(255,255,255,.78) !important;}
+footer.py-10 .text-gray-400{color:rgba(255,255,255,.88) !important;}
+footer.py-10 .hover\:text-white:hover{color:#fff !important;}
+footer.py-10 .hover\:text-gray-300:hover{color:rgba(255,255,255,.95) !important;}
+/* ikon TikTok (FA6 Brands lokal dari footer.css) */
+footer.py-10 .fa-tiktok::before{content:"\e07b";}
+/* PC: kotak footer = strip kanan saja (70%), sejajar kolom konten */
+@media(min-width:1025px){
+  footer.py-10{margin-left:70% !important;padding-left:0 !important;}
+}
+/* Tablet: strip kanan 40% (kolom kiri gate = 60%) */
+@media(min-width:768px) and (max-width:1024px){
+  footer.py-10{margin-left:60% !important;padding-left:0 !important;position:relative !important;z-index:9998 !important;}
+}
+/* sela antara section penutup dan footer menyatu dengan merah footer */
+body{background:#5D0505;}
+</style>
 <link rel="stylesheet" href="/assets.bernaung.id/footer.css">
 <!-- FOOTER BERNAUNG -->
-        <footer class="py-10 text-center bg-black border-t border-white/10">
-            <div class="flex justify-center items-center gap-6 mb-6">
-                <a href="https://www.instagram.com/bernaung.inv/" target="_blank" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
-                <div class="w-16 h-16 rounded-full bg-cover border border-white/20 mx-2 shadow-lg" style="background-image:url('/assets.bernaung.id/loading-bernaung.jpeg')"></div>
-                                <a href="https://www.tiktok.com/@bernaung.inv" target="_blank" rel="noopener" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-tiktok"></i></a>
+<footer class="py-10 text-center bg-black border-t border-white/10">
+    <div class="flex justify-center items-center gap-6 mb-6">
+        <a href="https://www.instagram.com/bernaung.inv/" target="_blank" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+        <div class="w-16 h-16 rounded-full bg-cover border border-white/20 mx-2 shadow-lg" style="background-image:url('/assets.bernaung.id/loading-bernaung.jpeg')"></div>
+                        <a href="https://www.tiktok.com/@bernaung.inv" target="_blank" rel="noopener" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-tiktok"></i></a>
 <a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo" target="_blank" class="text-2xl text-gray-400 hover:text-white transition-colors"><i class="fab fa-whatsapp"></i></a>
+<<<<<<< HEAD
             </div>
             <a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo" class="text-sm text-white font-main font-bold tracking-widest hover:text-gray-300 transition-colors block mb-4">HUBUNGI KAMI</a>
             <p class="text-[10px] font-main text-gray-500">© 2026 Bernaung Invitation.</p>
@@ -4786,10 +4758,22 @@ var sendkit_ajax = {"ajax_url":"#"};
 .animated.bng-fadeInDown{animation-name:bng-fadeInDown}
 .animated.bng-zoomIn{animation-name:bng-zoomIn}
 .animated.bng-fadeIn{animation-name:bng-fadeIn}
+=======
+    </div>
+    <a href="https://api.whatsapp.com/send/?phone=6282324137816&amp;text=Halo" class="text-sm text-white font-main font-bold tracking-widest hover:text-gray-300 transition-colors block mb-4">HUBUNGI KAMI</a>
+    <p class="text-[10px] font-main text-gray-500">© 2026 Bernaung Invitation.</p>
+</footer>
+<style id="bng-footer-fix">
+>>>>>>> f9418ac1ea949f117d2d61ca6ff78f650ff4205b
 </style>
+<script src="/tema-minang/data.js"></script>
+<script src="/assets.bernaung.id/edit-overrides.js"></script>
+<script src="data.js"></script>
+<script src="/assets.bernaung.id/rsvp.js"></script>
+
 <script>
-/* BNG v14: handler tombol musik mengambang (#unmute-sound / #mute-sound)
-   — satu sumber audio: #song (/customer/redzlan-yani/music.mp3) */
+/* BNG v15: handler tombol musik mengambang (#unmute-sound / #mute-sound)
+   — satu sumber audio: #song (musik customer, diganti panel admin) */
 (function () {
   function ready(fn) {
     if (document.readyState !== "loading") fn();
@@ -4800,29 +4784,20 @@ var sendkit_ajax = {"ajax_url":"#"};
     var unmute = document.getElementById("unmute-sound");
     var mute = document.getElementById("mute-sound");
     if (!song || !unmute || !mute) return;
-
-    /* pastikan tombol menempel di viewport: pindahkan ke level body
-       (transform/animasi pada induk bisa merusak position:fixed) */
     var box = document.getElementById("wds-audio-container");
     if (box && box.parentElement !== document.body) document.body.appendChild(box);
-
     function setState(playing) {
       unmute.style.display = playing ? "none" : "block";
       mute.style.display = playing ? "block" : "none";
     }
-
     unmute.addEventListener("click", function () {
       var p = song.play();
       if (p && p.catch) p.catch(function () {});
     });
-    mute.addEventListener("click", function () {
-      song.pause();
-    });
+    mute.addEventListener("click", function () { song.pause(); });
     song.addEventListener("play", function () { setState(true); });
     song.addEventListener("pause", function () { setState(false); });
     song.addEventListener("ended", function () { setState(false); });
-
-    /* sinkronkan ikon saat lagu mulai lewat tombol cover */
     document.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest("#wds-button-cover, #tombol-buka")) {
         var p = song.play();
@@ -4832,4 +4807,8 @@ var sendkit_ajax = {"ajax_url":"#"};
   });
 })();
 </script>
+
+
+
+
 </body></html>
