@@ -77,13 +77,23 @@
     {
       "sel": "[data-id=\"51892b1f\"] div:nth-child(1) > p:nth-child(1)",
       "val": "Kami tidak pernah benar-benar tahu kapan rasa itu bermula. Sebab pada awalnya, tak ada debar yang luar biasa, tak ada janji untuk saling memiliki. Kami hanya dua insan yang dipertemukan dalam percakapan sederhana, yang kemudian perlahan menemukan kesenangan dalam berbagi cerita.\n\nHingga pada suatu waktu, kami menyadari bahwa sudah saatnya rasa ini memiliki tujuan. Bukan lagi sekadar menikmati kebersamaan, melainkan membawa niat baik ini ke hadapan keluarga. Dengan segala kerendahan hati, kami memohon restu, menyatukan harapan, dan memilih untuk melangkah dalam sebuah ikatan yang lebih mulia.\n\nDan jika kelak kehidupan tak selalu berjalan sebagaimana yang kami pinta, semoga kami tetap menjadi dua insan yang tak lelah saling memilih. Sebab hari ini kami bukan hanya sedang memulai sebuah pernikahan, melainkan sedang belajar menuliskan kisah seumur hidup, dengan nama yang sama di setiap lembarannya.\n"
+    },
+    {
+      "sel": "[data-id=\"0f1bb14\"] div:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
+      "val": ""
+    },
+    {
+      "sel": "[data-id=\"e4d73f0\"] div:nth-child(1) > h2:nth-child(1)",
+      "val": "Yani\n&"
     }
   ],
   "styleEdits": [
     {
       "sel": "[data-id=\"0f1bb14\"] div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > svg:nth-child(1)",
       "styles": {
-        "backgroundColor": "rgba(255,255,255,0)"
+        "backgroundColor": "rgba(255,255,255,0)",
+        "border": "none",
+        "borderRadius": "100px"
       }
     },
     {
@@ -96,6 +106,95 @@
       "sel": "[data-id=\"939dce8\"] div:nth-child(1) > h2:nth-child(1)",
       "styles": {
         "backgroundColor": "rgba(255,255,255,0)"
+      }
+    },
+    {
+      "sel": "[data-id=\"67179095\"] div:nth-child(1) > div:nth-child(1)",
+      "styles": {
+        "fontSize": "17px",
+        "padding": "0px"
+      }
+    },
+    {
+      "sel": "[data-id=\"906d14c\"]",
+      "styles": {
+        "fontSize": "55px",
+        "lineHeight": "0.5",
+        "padding": "10px",
+        "color": "#6d1c19",
+        "fontFamily": ""
+      }
+    },
+    {
+      "sel": "[data-id=\"0f1bb14\"] div:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
+      "styles": {
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "sel": "[data-id=\"e4d73f0\"] div:nth-child(1) > h2:nth-child(1)",
+      "styles": {
+        "lineHeight": "0.8"
+      }
+    },
+    {
+      "sel": "[data-id=\"5bbacfd\"]",
+      "styles": {
+        "fontSize": "60px",
+        "lineHeight": "0.5",
+        "textAlign": "center",
+        "border": "none",
+        "padding": "10px",
+        "color": "#5d0505",
+        "fontFamily": ""
+      }
+    },
+    {
+      "sel": "[data-id=\"ef2f87e\"] div:nth-child(1) > h2:nth-child(1)",
+      "styles": {
+        "fontFamily": ""
+      }
+    },
+    {
+      "sel": "[data-id=\"67179095\"] div:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+      "styles": {
+        "fontSize": "59px",
+        "border": "1px solid #5d0505",
+        "borderRadius": "2px",
+        "padding": "0px",
+        "margin": "0px"
+      }
+    },
+    {
+      "sel": "[data-id=\"5273472\"] div:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
+      "styles": {
+        "padding": "0px"
+      }
+    },
+    {
+      "sel": "[data-id=\"147990\"] div:nth-child(1) > div:nth-child(10) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+      "styles": {
+        "fontFamily": "'Open Sans', sans-serif"
+      }
+    },
+    {
+      "sel": "body > footer:nth-child(77) > div:nth-child(1) > a:nth-child(3) > i:nth-child(1)",
+      "styles": {
+        "textTransform": "",
+        "padding": "0px",
+        "margin": "-33px"
+      }
+    },
+    {
+      "sel": "body > footer:nth-child(77) > div:nth-child(1) > div:nth-child(2)",
+      "styles": {
+        "backgroundColor": "rgba(255,255,255,0)"
+      }
+    },
+    {
+      "sel": "body > footer:nth-child(77)",
+      "styles": {
+        "backgroundColor": "rgba(93,5,5,1)"
       }
     }
   ],
@@ -119,5 +218,5 @@
     "[data-id=\"36aa160\"]"
   ],
   "music": null,
-  "updatedAt": "2026-12-04T14:34:20.861Z"
+  "updatedAt": "2026-12-04T18:41:29.743Z"
 }
