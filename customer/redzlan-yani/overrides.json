@@ -1,7 +1,24 @@
 {
   "version": 1,
   "slug": "redzlan-yani",
-  "textEdits": [],
+  "textEdits": [
+    {
+      "sel": "[data-id=\"caa6a5c\"] div:nth-child(1) > h2:nth-child(1)",
+      "val": "#duniYAiNIisinyaRedzlan"
+    },
+    {
+      "sel": "[data-id=\"c8f65d0\"] div:nth-child(1) > h2:nth-child(1)",
+      "val": "\n"
+    },
+    {
+      "sel": "[data-id=\"57752f17\"] div:nth-child(1)",
+      "val": ""
+    },
+    {
+      "sel": "[data-id=\"51892b1f\"]",
+      "val": "Kami tidak pernah benar-benar tahu kapan rasa itu bermula. Sebab pada awalnya, tak ada debar yang luar biasa, tak ada janji untuk saling memiliki. Kami hanya dua insan yang dipertemukan dalam percakapan sederhana, yang kemudian perlahan menemukan kesenangan dalam berbagi cerita.\n\nHingga pada suatu waktu, kami menyadari bahwa sudah saatnya rasa ini memiliki tujuan. Bukan lagi sekadar menikmati kebersamaan, melainkan membawa niat baik ini ke hadapan keluarga. Dengan segala kerendahan hati, kami memohon restu, menyatukan harapan, dan memilih untuk melangkah dalam sebuah ikatan yang lebih mulia.\n\nDan jika kelak kehidupan tak selalu berjalan sebagaimana yang kami pinta, semoga kami tetap menjadi dua insan yang tak lelah saling memilih. Sebab hari ini kami bukan hanya sedang memulai sebuah pernikahan, melainkan sedang belajar menuliskan kisah seumur hidup, dengan nama yang sama di setiap lembarannya."
+    }
+  ],
   "styleEdits": [
     {
       "sel": "[data-id=\"5bbacfd\"]",
@@ -31,10 +48,21 @@
         "border": "none",
         "borderRadius": "0px"
       }
+    },
+    {
+      "sel": "[data-id=\"51892b1f\"]",
+      "styles": {
+        "color": "#ffffff"
+      }
     }
   ],
   "imageEdits": [],
-  "hiddenSections": [],
+  "hiddenSections": [
+    "[data-id=\"516504c0\"]",
+    "[data-id=\"7c61ead0\"]",
+    "[data-id=\"e36547d\"]",
+    "[data-id=\"2540b4d\"]"
+  ],
   "music": null,
-  "updatedAt": "2026-12-04T18:46:23.939Z"
+  "updatedAt": "2026-12-04T19:00:38.981Z"
 }
