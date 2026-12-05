@@ -4,7 +4,7 @@
   "textEdits": [
     {
       "sel": "[data-id=\"caa6a5c\"] div:nth-child(1) > h2:nth-child(1)",
-      "val": "#duniYAiNIisinyaRedzlan"
+      "val": ""
     },
     {
       "sel": "[data-id=\"c8f65d0\"] div:nth-child(1) > h2:nth-child(1)",
@@ -52,7 +52,8 @@
     {
       "sel": "[data-id=\"51892b1f\"]",
       "styles": {
-        "color": "#ffffff"
+        "color": "#ffffff",
+        "fontFamily": "'Playfair Display', serif"
       }
     }
   ],
@@ -71,5 +72,5 @@
     "[data-id=\"431f80e\"]"
   ],
   "music": null,
-  "updatedAt": "2026-12-04T19:05:36.345Z"
+  "updatedAt": "2026-12-05T03:33:58.303Z"
 }
