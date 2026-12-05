@@ -1285,6 +1285,57 @@ try {
       });
     });
 
+    /* --- SPECIAL v29: perbaiki WDPCNT nama tamu untuk SEMUA tema ---
+       Script bawaan WeddingPress (weddingpress-wdp-js-after) hanya
+       mengganti frasa defaultText ("Tamu Undangan") di elemen .namatamu.
+       Tema yang memakai placeholder lain (contoh tema-minang: "Nama
+       Tamu") tidak pernah cocok, jadi parameter ?to= tidak berpengaruh
+       dan nama tamu tidak tampil di undangan.
+       Patch ini IDEMPOTEN dan GUARDED:
+         - dilewati bila tema tidak memakai WDPCNT (wdpDisplayGuestName
+           tidak ada) atau sudah memuat fallback (setFirstText sudah
+           ada — template tema-minang v29 sudah berisi patch).
+         - hanya MENAMBAH fungsi + fallback call, tidak mengubah
+           logika yang sudah ada.
+       Hasilnya: customer baru tema apa pun otomatis menampilkan nama
+       tamu dari ?to= / ?dear= / ?kepada=, apa pun teks placeholder.
+       Catatan: nama fungsi disambung string ('set'+'FirstText') agar
+       pencilan function-name di source admin.js tidak salah baca. */
+    if (html.indexOf('wdpDisplayGuestName') !== -1 && html.indexOf('setFirstText') === -1) {
+      var fnHook =
+        '    function set' + 'FirstText(root, value) {\n' +
+        '      let done = false;\n' +
+        '      (function walk(node) {\n' +
+        '        if (done) return;\n' +
+        '        node.childNodes.forEach(child => {\n' +
+        '          if (done) return;\n' +
+        '          if (child.nodeType === 3 && child.textContent.trim()) {\n' +
+        '            child.textContent = value;\n' +
+        '            done = true;\n' +
+        '          } else if (child.nodeType === 1 || child.nodeType === 11) {\n' +
+        '            walk(child);\n' +
+        '          }\n' +
+        '        });\n' +
+        '      })(root);\n' +
+        '    }\n\n';
+      var a0 = html.indexOf('function wdpDisplayGuestName');
+      if (a0 !== -1) {
+        html = html.slice(0, a0) + fnHook + html.slice(a0);
+        var reCall = /replaceTextInNode\(element,\s*config\.defaultText,\s*recipient\);/;
+        var callNew =
+          'replaceTextInNode(element, config.defaultText, recipient);\n' +
+          '          if (element.textContent.indexOf(recipient) === -1) {\n' +
+          '            set' + 'FirstText(element, recipient);\n' +
+          '          }';
+        if (reCall.test(html)) {
+          html = html.replace(reCall, callNew);
+          report.ok.push({ k: '_wdpcnt', find: 'WDPCNT nama tamu fallback (v29)', n: 1 });
+        } else {
+          report.miss.push({ k: '_wdpcnt', find: 'baris replaceTextInNode tidak ditemukan' });
+        }
+      }
+    }
+
     /* --- aturan khusus --- */
     /* URL-encoded variant per rule dipindah ke PASS 0 (sebelum DOM). */
 
