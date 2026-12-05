@@ -378,7 +378,7 @@
       "name": "Yani & Redzlan",
       "title": "Yani & Redzlan",
       "status": "unpaid",
-      "createdAt": "2026-12-04T18:12:20.106Z",
+      "createdAt": "2026-12-05T03:44:12.134Z",
       "eventDate": "13 Januari 2027",
       "rsvp": {
         "mode": "sheet",
@@ -413,7 +413,7 @@
         "resMaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
         "address": "Dusun Tempel Sari RT 01/RW 03, Desa Muntung, Kecamatan Candiroto, Kabupaten Temanggung, Jawa Tengah",
         "gmaps": "https://maps.app.goo.gl/7fw381oA9McZ4SLw7?g_st=ac",
-        "countdownDate": "7 Januari 2027",
+        "countdownDate": "13 Januari 2027",
         "gift1Number": "7112121237",
         "gift1Name": "Redzlan Malindo",
         "gift1Bank": "",
@@ -455,10 +455,10 @@
         "resMonthName": "Januari",
         "resYearNum": "2027",
         "resMonthYear": "Januari 2027",
-        "countdownUnix": "1799283600",
-        "countdownMs": "1799283600000",
-        "countdownIso": "2027-01-07T08:00:00+07:00",
-        "countdownText": "7 Januari 2027"
+        "countdownUnix": "1799802000",
+        "countdownMs": "1799802000000",
+        "countdownIso": "2027-01-13T08:00:00+07:00",
+        "countdownText": "13 Januari 2027"
       },
       "fotoGallery": "/customer/redzlan-yani/foto/galeri-1.jpg\n/customer/redzlan-yani/foto/galeri-2.jpg\n/customer/redzlan-yani/foto/galeri-3.jpg\n/customer/redzlan-yani/foto/galeri-4.jpg\n/customer/redzlan-yani/foto/galeri-5.jpg\n/customer/redzlan-yani/foto/galeri-6.jpg\n/customer/redzlan-yani/foto/galeri-7.jpg\n/customer/redzlan-yani/foto/galeri-8.jpg\n/customer/redzlan-yani/foto/galeri-9.jpg\n/customer/redzlan-yani/foto/galeri-10.jpg\n/customer/redzlan-yani/foto/galeri-11.jpg\n/customer/redzlan-yani/foto/galeri-12.jpg",
       "extra": "",
