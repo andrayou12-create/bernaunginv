@@ -4629,6 +4629,24 @@ Pastikan untuk teks 'Tamu Undangan' css classesnya sudah terisi: 'namatamu'
       }
     }
   
+    function setFirstText(root, value) {
+      /* BNG v29: ganti text node non-kosong PERTAMA di dalam elemen,
+         tanpa menghapus elemen anak (kelas & gaya Elementor tetap utuh). */
+      let done = false;
+      (function walk(node) {
+        if (done) return;
+        node.childNodes.forEach(child => {
+          if (done) return;
+          if (child.nodeType === 3 && child.textContent.trim()) {
+            child.textContent = value;
+            done = true;
+          } else if (child.nodeType === 1 || child.nodeType === 11) {
+            walk(child);
+          }
+        });
+      })(root);
+    }
+
     function wdpDisplayGuestName() {
       const params = new URLSearchParams(window.location.search);
       const recipient = getRecipientName(params, config.urlParams);
@@ -4639,6 +4657,16 @@ Pastikan untuk teks 'Tamu Undangan' css classesnya sudah terisi: 'namatamu'
       targets.forEach(element => {
         if (recipient) {
           replaceTextInNode(element, config.defaultText, recipient);
+          /* BNG v29: fallback — placeholder elemen .namatamu tema-minang
+             adalah "Nama Tamu", bukan "Tamu Undangan", sehingga replace
+             frasa default tidak pernah match dan nama tamu tak pernah
+             tampil. Bila frasa default tidak ditemukan, ganti teks
+             placeholder pertama pada elemen dengan nama tamu. Ini juga
+             otomatis bekerja untuk placeholder apa pun di customer
+             berikutnya yang dibuat dari tema ini. */
+          if (element.textContent.indexOf(recipient) === -1) {
+            setFirstText(element, recipient);
+          }
         } else {
           if (!element.textContent.trim()) {
             element.textContent = config.defaultText;
