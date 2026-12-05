@@ -1394,6 +1394,13 @@ try {
         return keepMaps.indexOf(m0.replace(/^\/_cdn\//, 'https://')) !== -1 ? m0 : data.values.gmaps;
       });
       html = html.replace(/https:\/\/www\.google\.com\/maps\/\?hl=[A-Za-z]+/g, data.values.gmaps);
+      /* BNG v27 FIX: tombol Maps demo tema-minang memakai host telanjang
+         https://maps.google.com (tanpa path) — tidak kena regex di atas, jadi
+         halaman customer hasil regenerate masih menunjuk homepage Google Maps.
+         Ganti juga varian telanjang + varian /?hl=xx, DENGAN batasan bahwa
+         URL lebih panjang (mis. https://maps.google.com/maps?q=...) yang
+         memang sengaja dipakai tema lain TIDAK ikut terganti. */
+      html = html.replace(/https:\/\/maps\.google\.com\/?(\?hl=[a-zA-Z-]+)?(?=["'\s<>)]|$)/g, data.values.gmaps);
     }
 
     /* --- SPECIAL: Multi-line address replacement (HTML-level) ---

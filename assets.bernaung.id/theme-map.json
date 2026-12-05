@@ -2294,7 +2294,7 @@
           "f": "Jalan Raya Bojongsari No.5, <br />\nGunung Putri, Citeureup, Bogor, <br />\nJawa Barat"
         },
         {
-          "k": "countdownDate",
+          "k": "countdownIso",
           "f": "Dec 31 2026 8:00:00"
         },
         {
