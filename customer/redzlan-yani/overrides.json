@@ -17,6 +17,10 @@
     {
       "sel": "[data-id=\"57752f17\"] div:nth-child(1) > span:nth-child(1)",
       "val": ""
+    },
+    {
+      "sel": "[data-id=\"26137c6a\"] div:nth-child(1) > p:nth-child(1)",
+      "val": "Putra Pertama dari"
     }
   ],
   "styleEdits": [
@@ -43,5 +47,5 @@
     "[data-id=\"36aa160\"]"
   ],
   "music": null,
-  "updatedAt": "2026-12-05T07:11:06.066Z"
+  "updatedAt": "2026-12-05T07:16:39.542Z"
 }
